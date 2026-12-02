@@ -73,6 +73,6 @@ tolerable-divergence ceiling is not merely low; it is gone. Cadence owns its sou
 the single point of truth, and upstream ideas are cherry-picked by hand, adjudicated
 one at a time.
 
-*GSD remains the origin and the debt is acknowledged in [`LICENSE`](../LICENSE) and
-[`README.md`](../README.md). This file measures the distance; it does not diminish the
+*GSD remains the origin and the debt is acknowledged in [`LICENSE`](https://github.com/crenshawdev/cadence/blob/main/LICENSE) and
+[`README.md`](https://github.com/crenshawdev/cadence/blob/main/README.md). This file measures the distance; it does not diminish the
 lineage.*
