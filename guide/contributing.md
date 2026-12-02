@@ -8,16 +8,16 @@ The repository's [contribution guide](https://github.com/crenshawdev/cadence/blo
 
 ## Work on the book
 
-The source is Markdown under `docs/guide/`. `SUMMARY.md` controls the navigation, and `docs/book.toml` configures the build. The files remain readable on GitHub.
+The source is Markdown under `guide/`. `SUMMARY.md` controls the navigation, and `book.toml` configures the build. The files remain readable on GitHub.
 
-With mdBook 0.5.4 installed, run from the repository root:
+With mdBook 0.5.4 installed, run from the root of this repository:
 
 ```sh
-mdbook build docs
-mdbook serve docs
+mdbook build
+mdbook serve
 ```
 
-The build writes `docs/book/`, which is ignored by Git. `serve` gives you a local preview. Review the rendered page as well as the Markdown, especially after changing tables or navigation.
+The build writes `book/`, which is ignored by Git. `serve` gives you a local preview. Review the rendered page as well as the Markdown, especially after changing tables or navigation.
 
 Write from the reader's task. Explain what a command does, what it changes and what the result establishes. Link to implementation details when they help; a user shouldn't need the history of an internal parser to start a project.
 
@@ -25,7 +25,7 @@ Configuration descriptions must agree with the schema and the code that consumes
 
 ## Publishing the book
 
-The documentation workflow builds pull requests. Its deployment job is restricted to `main`; it can run after a push there or a manual dispatch on that branch. It uploads only the generated book.
+The book is built and published from the plugin repository. Its documentation workflow clones this repository at the commit `.github/docs-pin` names, so a merged change here reaches the site when that pin moves on the plugin repository's `main`. The workflow builds pull requests. Its deployment job is restricted to `main`; it can run after a push there or a manual dispatch on that branch. It uploads only the generated book.
 
 Before the first deployment, select **GitHub Actions** as the repository's Pages publishing source and review the `github-pages` environment's deployment rules. The workflow doesn't enable Pages itself. Use the deployment's reported URL once the site is live.
 

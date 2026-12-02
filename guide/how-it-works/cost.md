@@ -31,10 +31,10 @@ From a Cadence checkout, the current tree can be measured with:
 node cadence-core/bin/weight.mjs resident --root .
 ```
 
-Don't add command and dispatch weights together and call the result the main session's context. They belong to different contexts. The [measurement reference](https://github.com/crenshawdev/cadence/blob/main/docs/EVIDENCE.md) explains the definitions and available commands.
+Don't add command and dispatch weights together and call the result the main session's context. They belong to different contexts. The [measurement reference](https://github.com/crenshawdev/cadence-docs/blob/main/EVIDENCE.md) explains the definitions and available commands.
 
 ## What the historical figures mean
 
-The [published cost notes](https://github.com/crenshawdev/cadence/blob/main/docs/COST.md) contain dated measurements from my own account. They compare my Cadence sessions with my freeform work; they aren't a controlled experiment or a prediction of your bill.
+The [published cost notes](https://github.com/crenshawdev/cadence-docs/blob/main/COST.md) contain dated measurements from my own account. They compare my Cadence sessions with my freeform work; they aren't a controlled experiment or a prediction of your bill.
 
 For your project, use your own run record. Change a setting for a reason you can name, then see whether it improved the work. More reviewers and higher effort both need to earn their place.

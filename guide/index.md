@@ -19,4 +19,4 @@ If you're new to Cadence, start with [installation](getting-started/install.md).
 | Understand access and publishing | [Permissions and data](reference/permissions.md) |
 | See what the controls can establish | [Controls and their limits](how-it-works/controls.md) |
 
-This guide describes Cadence 3.11.0. The [full contents](https://github.com/crenshawdev/cadence/blob/main/docs/guide/SUMMARY.md) are also readable on GitHub.
+This guide describes Cadence 3.11.0. The [full contents](https://github.com/crenshawdev/cadence-docs/blob/main/guide/SUMMARY.md) are also readable on GitHub.
