@@ -44,4 +44,4 @@ The folder is the one holding `brief.md`, `prd.md`, `spine.md` and `epics.md`. T
 - Its items in `.planning/agile/backlog.json`.
 - A commit, unless records are kept local. Nothing is pushed.
 
-The run ends by naming `/cadence:cad-next` as the next step. The items are still rough, so that step orders the backlog and refines the top of it into stories.
+The run ends by naming `/cadence:cad-next` as the next step. The items are still rough, so that step is to [order the backlog and refine the top of it into stories](backlog.md).

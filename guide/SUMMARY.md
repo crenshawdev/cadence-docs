@@ -12,6 +12,7 @@
 # The agile path
 
 - [Start the agile path](agile/start.md)
+- [The backlog and refinement](agile/backlog.md)
 
 # Working with Cadence
 

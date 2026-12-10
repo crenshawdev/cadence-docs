@@ -1,0 +1,60 @@
+# The backlog and refinement
+
+An epic leaves rough items in the backlog. This page takes you from there to stories that are ready for a sprint: see and order the backlog, add to it, and refine its top entries.
+
+## See and order the backlog
+
+```text
+/cadence:cad-backlog
+```
+
+The backlog shows in order, one numbered line per entry, with the top as 1. An entry is an item or a story. An item shows its ID, its name and its epic, or that it is standalone. A story shows its ID, what it delivers, its status, its size and its epic, or that it is standalone.
+
+To change the order, name one entry and one placement:
+
+```text
+/cadence:cad-backlog <entry> to top
+/cadence:cad-backlog <entry> to <position>
+/cadence:cad-backlog <entry> before <entry>
+/cadence:cad-backlog <entry> after <entry>
+```
+
+A run makes one move, then shows the new order. To take an item out of the order, drop it:
+
+```text
+/cadence:cad-backlog drop <item>
+```
+
+A drop takes one item, never a story. The dropped item's ID is never used again.
+
+A move or a drop is committed, unless records are kept local. Order the backlog through this command and never edit `.planning/agile/backlog.json` by hand.
+
+## Add an item
+
+```text
+/cadence:cad-capture <text>
+```
+
+On an agile project, your sentence becomes one item at the bottom of the backlog. The old path's todo, seed and note kinds and `--phase` don't apply here. Capturing parks the idea and doesn't start work on it. Move the item up with `/cadence:cad-backlog` when you want it sooner.
+
+## Refine the top entries into stories
+
+```text
+/cadence:cad-next
+```
+
+`/cadence:cad-next` takes the agile path's next step. It runs refinement when no sprint is open, no story is ready for sprint planning to offer, and the backlog holds work that isn't cut into stories yet. While a sprint is planned, building or in review, it takes that sprint's next step instead.
+
+Refinement runs on the release branch. The first time, Cadence makes that branch from the main branch and switches to it. Then:
+
+1. It says how many entries at the top it will refine and why, and lets you keep that number or give another.
+2. It reads each entry and the code it touches, then proposes its stories. Each story carries what it delivers, its acceptance lines, the files it will change, the stories it builds on and a size of S, M or L.
+3. It shows every story with its size and asks you to approve the sizes. Nothing is written before you do.
+4. A story sized L is split before it is written.
+5. The approved stories move to ready and are committed, unless records are kept local. The run ends there.
+
+A story the build held comes back through refinement, which splits it or corrects it before it is ready again.
+
+## Next
+
+The stories are ready. The next `/cadence:cad-next` plans the sprint.
