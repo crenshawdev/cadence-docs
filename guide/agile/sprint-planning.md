@@ -6,7 +6,7 @@ Ready stories become a sprint when you pick them. Sprint planning suggests a set
 /cadence:cad-next
 ```
 
-`/cadence:cad-next` runs sprint planning when a story is ready and no sprint is open. Like refinement, it runs on the release branch, and Cadence switches to it first if you're elsewhere.
+`/cadence:cad-next` runs sprint planning when no sprint is open and a ready story can be planned: the story isn't held, and every story it builds on is done or can be planned too. When none can, refinement runs instead. Like refinement, it runs on the release branch, and Cadence switches to it first if you're elsewhere.
 
 ## The listing
 
