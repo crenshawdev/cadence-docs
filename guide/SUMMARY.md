@@ -9,6 +9,10 @@
 - [Bring a design brief](getting-started/brief.md)
 - [Your first phase](getting-started/first-phase.md)
 
+# The agile path
+
+- [Start the agile path](agile/start.md)
+
 # Working with Cadence
 
 - [Plan and execute](working/plan-execute.md)
