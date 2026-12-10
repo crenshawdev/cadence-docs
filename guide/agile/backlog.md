@@ -57,4 +57,4 @@ A story the build held comes back through refinement, which splits it or correct
 
 ## Next
 
-The stories are ready. The next `/cadence:cad-next` plans the sprint.
+The stories are ready. The next `/cadence:cad-next` plans the sprint, as [sprint planning](sprint-planning.md) describes.
