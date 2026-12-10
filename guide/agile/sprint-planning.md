@@ -10,7 +10,7 @@ Ready stories become a sprint when you pick them. Sprint planning suggests a set
 
 ## The listing
 
-Cadence lists every ready story in backlog order. Each line gives the story's ID, what it delivers, its size, its epic or that it is standalone, the stories it builds on and any dependency problem it has.
+Cadence lists every ready story that isn't held, in backlog order. Each line gives the story's ID, what it delivers, its size, its epic or that it is standalone, the stories it builds on and any dependency problem it has.
 
 ## The suggestion
 
