@@ -1,8 +1,21 @@
 # Start or adopt a project
 
-Open Claude Code in the project's directory. The starting command depends on what's already there.
+Open Claude Code in the project's directory. First choose a path, because the starting command depends on it.
+
+## Choose a path
+
+Cadence has two paths, and a project is on one or the other, never both.
+
+- **The agile path** works in epics, a backlog, stories, sprints and releases. `/cadence:cad-agile` starts it, in a new or an existing repository. [Start the agile path](../agile/start.md) covers its setup.
+- **The old path** works in a roadmap of phases, closed as a milestone. `/cadence:cad-new-project` starts it in a new project and `/cadence:cad-adopt` in existing code. The rest of this page is the old path's start.
+
+Both paths can start from a Seldon design with `--brief`: `/cadence:cad-agile --brief <design folder>` on the agile path, and `/cadence:cad-new-project --brief` on the old path, as [Bring a design brief](brief.md) describes.
+
+An old-path project can move to the agile path later by running `/cadence:cad-agile` in it, once its release has landed. After that the old path's commands refuse the project. [Switch or convert a project](../agile/switching.md) covers what moves.
 
 ## Existing code
+
+This section, and the ones after it, are the old path's start.
 
 ```text
 /cadence:cad-adopt

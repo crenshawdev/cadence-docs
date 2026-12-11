@@ -13,6 +13,10 @@ statistic.
 These are measurements of my own real usage, taken from my account's usage data,
 not telemetry the tool collects. Cadence ships no instrumentation and phones
 nothing home. Measured 2026-07-26 across 7,548 requests, 2,845 of them Cadence.
+The Cadence side was the old path, the only path Cadence had then, and v1.3.0
+was the release current that day. The freeform side ran without Cadence, so no
+path or version applies to it. No figure on this page was measured on the
+agile path or on 5.0.
 A request on the main thread inside a Cadence project carries about 92k of
 context and costs about 28 cents. The main thread on my freeform work, same
 machine, same models, same me, carries about 133k and costs about 36 cents.
@@ -28,7 +32,8 @@ behind it, and you stop paying full freight to re-read your own conversation.
 v2.3.0 went at that structurally instead of by measurement, after a month of
 usage data showed the ratio the numbers above only imply: about 108k of resident
 context per assistant turn against 565 tokens of output, with cache reads alone
-at 62.7% of the bill. When cost is context multiplied by turns, thinking harder
+at 62.7% of the bill. The Cadence in that month's usage was the old path,
+releases up to v2.2.0. When cost is context multiplied by turns, thinking harder
 is nearly free and carrying less is where the money is. Three things decide what
 a turn carries, and all three moved. What the twelve main commands load in turn
 one, before they do anything, went from 231,422 bytes to 199,687, and the two
@@ -36,8 +41,8 @@ carrying the most dropped hardest: `/cad-pause` from 18,523 to 8,197,
 `/cad-land` from 36,235 to 31,016. Every figure in that sentence was measured at
 v2.3.0 and stands as a measurement taken then: it is the before-and-after that
 carries the point, not a reading of the tree today, and the tree has moved
-since. For what those numbers are now — the command count, each command's
-turn-one bytes, and what a dispatch carries — run
+since. They were measured on the old path. For what those numbers are now — the
+command count, each command's turn-one bytes, and what a dispatch carries — run
 `node cadence-core/bin/weight.mjs resident --root .` in a checkout;
 [`docs/EVIDENCE.md`](EVIDENCE.md) defines the terms and gives the commands.
 Published figures were dropped in v2.7.0: they were derived data carried in the

@@ -1,5 +1,7 @@
 # Pause and resume
 
+This page describes pausing and resuming as the old path does it, and `/cadence:cad-capture` as the old path uses it. On the agile path, start at [Start the agile path](../agile/start.md).
+
 You should be able to end a session without writing a second account of everything it did. Cadence keeps the roadmap, decisions, plans and results in the repository so the next session can read them.
 
 ## Find your place

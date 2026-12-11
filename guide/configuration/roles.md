@@ -12,7 +12,7 @@ Use `--roles --global` to set your machine-wide answers. The interview explains 
 
 For a model, Cadence uses `roles.<role>.model`. If it is unset, Cadence sends no model parameter and the role uses the session's model. An unsupported model name warns and also uses the session's model; it doesn't quietly select a replacement.
 
-The 3.11.0 resolver recognizes `opus`, `sonnet`, `haiku` and `fable`. The configuration accepts a string, but a string outside that set isn't dispatched as a model. Availability still depends on your Claude Code environment.
+The resolver recognizes `opus`, `sonnet`, `haiku` and `fable`. The configuration accepts a string, but a string outside that set isn't dispatched as a model. Availability still depends on your Claude Code environment.
 
 | Role | Job | Default effort |
 |---|---|---|

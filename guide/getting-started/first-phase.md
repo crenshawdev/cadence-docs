@@ -1,5 +1,7 @@
 # Your first phase
 
+This page describes the old path. On the agile path, start at [Start the agile path](../agile/start.md).
+
 Take one phase from the roadmap and work it through the loop. These examples use phase 1; substitute the phase you're working on.
 
 ## Settle the decisions

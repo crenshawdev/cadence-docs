@@ -1,5 +1,7 @@
 # Plan and execute
 
+This page describes the old path. On the agile path, start at [Start the agile path](../agile/start.md).
+
 A phase starts with a goal from the roadmap. The work before implementation is to make that goal specific enough to build and verify without reopening every decision along the way.
 
 ## Settle the context

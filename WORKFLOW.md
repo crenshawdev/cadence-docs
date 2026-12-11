@@ -1,15 +1,28 @@
 # Cadence: the loop
 
-**One phase, four commands, and every place it can stop you.**
+**Two supported paths, and every place either one can stop you.**
 
-Cadence is a loop with brakes. The four spine commands are the easy part; what
-makes it a method is the set of gates between them, the effort ladder that
-decides how hard each subagent thinks, and the rule that no agent ever grades
-its own work.
+A Cadence project runs on one of two paths. The old path works in phases: one
+phase, four commands. The agile path works in epics, stories and sprints. Both
+are supported, and each has its own section below. Cadence is a loop with
+brakes. The commands are the easy part; what makes it a method is the set of
+gates between them, the effort ladder that decides how hard each subagent
+thinks, and the rule that no agent ever grades its own work.
+
+On either path, run `/clear` between commands and never run `/compact`. Cadence
+is meant to run lean. Each command reads `.planning/` and git back into context,
+so a cleared window loses nothing, while `/compact` keeps a summary of the old
+conversation and carries it forward as spend.
 
 ---
 
-## 1. The phase loop
+## 1. The old path
+
+The old path is a project of phases, defined once with `/cad-new-project` and
+then run with the four commands below. It is supported in full, and the agile
+path follows it as its own section.
+
+### 1.1 The phase loop
 
 Define the project once with `/cad-new-project`. After that every phase runs the
 same four steps, and you clear context between them. The loop closes at
@@ -27,7 +40,7 @@ and the blue line is the loop closing.
 
 ---
 
-## 2. Every decision point, and where each branch lands
+### 1.2 Every decision point, and where each branch lands
 
 Fig. 1 shows four gates because four is what fits. The table lists fifteen, and
 there are more, such as the ask before `/cad-context` buys an analyzer pass. Some
@@ -62,7 +75,7 @@ pick the convenient branch.
 
 ---
 
-## 3. Out of the loop: milestone, then land
+### 1.3 Out of the loop: milestone, then land
 
 Publishing is not part of the per-phase loop. When the last phase in a milestone
 passes its walk, the traceability audit runs before anything is tagged, and the
@@ -75,7 +88,45 @@ after it asks how you want to publish rather than choosing for you.*
 
 ---
 
-## 4. The ladder: how hard a subagent thinks
+## 2. The agile path
+
+The agile path takes work from an epic, through a backlog of stories, to planned
+sprints, a review, a retrospective and a release. It is supported beside the
+old path, with its own commands, and the detail of each step lives in the guide
+page linked from it.
+
+Four commands run it. `/cad-agile` adds an epic, and on its first run asks the
+setup questions. `/cad-backlog` shows the backlog and orders it. `/cad-next`
+takes each next step: refinement, sprint planning, the build, the sprint review
+and the retrospective. `/cad-release` ships what was accepted, and runs only when
+you decide to; `/cad-next` never starts a release.
+
+| Step | Command | Runs on | Where it stops for you |
+|---|---|---|---|
+| [Start](guide/agile/start.md) | `/cad-agile` | No branch. Setup records the release branch's name and doesn't make it. | The setup questions the project hasn't answered, then the epic's name, what it achieves and its rough items. |
+| [The backlog](guide/agile/backlog.md) | `/cad-backlog` | No branch. | Nothing: you name the move, one per run. |
+| [Refinement](guide/agile/backlog.md) | `/cad-next` | The release branch. The first run makes it from the main branch. | How many top entries to refine, then the story sizes. Nothing is written before you approve them. |
+| [Sprint planning](guide/agile/sprint-planning.md) | `/cad-next` | The release branch. | Your pick of ready stories: the suggested set, or IDs from the listing. Nothing is written before it. |
+| [The build](guide/agile/build.md) | `/cad-next` | The sprint's branch. | A plan that needs a file its story doesn't hold: add the files or hold the story. A merge conflict between stories built side by side. |
+| [The sprint review](guide/agile/review.md) | `/cad-next` | The sprint's branch; an accepted sprint is merged into the release branch. | Whether the sprint is accepted, with no answer recommended. |
+| [The retrospective](guide/agile/retrospective.md) | `/cad-next` | The release branch. | Whether to write it as shown. Its Change next lines join the backlog as items. |
+| [The release](guide/agile/release.md) | `/cad-release` | The release branch, then main for the merge and the tag. | The version, typed exactly as the tag will read. |
+
+A story the build holds isn't built, and the sprint's review is where it goes
+back to be split. A sprint you say isn't right is either sent back or fixed
+inside. Sent back, the stories you're satisfied with land on the release branch
+and the rest return to the backlog as ready. Fixed inside, a fix story is added
+and the sprint stays open until it is accepted.
+
+A project is on one path at a time. `/cad-agile` moves an old-path project over
+only after its release has landed, and only after asking you. From then on the
+old path's commands refuse that project, and only `/cad-why` reads what the old
+path left. [Switch or convert a project](guide/agile/switching.md) has the
+detail.
+
+---
+
+## 3. The ladder: how hard a subagent thinks
 
 Model is overridable at dispatch time. Reasoning effort is not; it is frozen in
 the agent file's own frontmatter. That single constraint is why the ladder
@@ -124,7 +175,7 @@ never a silent redirect of spend. A bundle the resolver cannot assemble at all
 returns not-ok, and the caller falls back to the base agent at the session
 default rather than dispatching a half-resolved one.
 
-## 5. Who spawns what
+## 4. Who spawns what
 
 Seven routable roles, each with a contract that lives in exactly one place and is
 preloaded into every rung file for that role. The fan-out is deliberately
@@ -137,7 +188,7 @@ pointer-only stubs so the behaviour is written down exactly once.*
 
 ---
 
-## 6. Review: one function, four triggers
+## 5. Review: one function, four triggers
 
 No command embeds its own reviewer loop. There is a single `fire(trigger)`
 defined in one place, and every review in the system is a call to it.
@@ -192,7 +243,7 @@ Only an adjudicated gate asks you to pick, and nothing you did not name is appli
 
 ---
 
-## 7. Consult is not review
+## 6. Consult is not review
 
 One more agent-shaped thing, deliberately kept outside the loop. A consult is
 decision support at a dead end, never delegation. It is offered only when

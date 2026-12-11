@@ -12,7 +12,7 @@ Production files that tests never import still belong in the measurement. An emp
 
 A wider exclusion changes the policy. It isn't a routine fix for a coverage failure.
 
-## How Cadence 3.11.0 sets up enforcement
+## How Cadence sets up enforcement
 
 The project's coverage tool does the measurement. Cadence uses the tool's own thresholds where available and adds a small report check where needed.
 

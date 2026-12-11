@@ -54,7 +54,7 @@ The mode shapes the `blocking` and `deferred` gates. An `advisory` review report
 
 **Default:** `["claude-subagent"]` · **Type:** list of allowed values · **Scope:** repository or user-global.
 
-**Allowed items:** `"claude-subagent"`, `"openai"`, `"gemini"`, `"deepseek"`.
+**Allowed items:** `"claude-subagent"`, `"openai"`, `"gemini"`, `"deepseek"`, `"deepinfra"`.
 
 Reviewer backends to request. Lists replace across layers. External providers also need explicit user-global authorization, a model and a credential; the repository alone cannot enable them.
 
@@ -84,7 +84,7 @@ Estimated token ceiling for external review and consult payloads, using characte
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `openai` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -92,7 +92,7 @@ The `openai` model ID used when a review or consult requests the `flagship` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `openai` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -100,7 +100,7 @@ The `openai` model ID used when a review or consult requests the `balanced` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `openai` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -108,7 +108,7 @@ The `openai` model ID used when a review or consult requests the `cheap` tier. C
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `gemini` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -116,7 +116,7 @@ The `gemini` model ID used when a review or consult requests the `flagship` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `gemini` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -124,7 +124,7 @@ The `gemini` model ID used when a review or consult requests the `balanced` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `gemini` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -132,7 +132,7 @@ The `gemini` model ID used when a review or consult requests the `cheap` tier. C
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepseek` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -140,7 +140,7 @@ The `deepseek` model ID used when a review or consult requests the `flagship` ti
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepseek` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -148,9 +148,33 @@ The `deepseek` model ID used when a review or consult requests the `balanced` ti
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepseek` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+
+### `review.providers.deepinfra.tiers.flagship`
+
+**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
+
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
+
+The `deepinfra` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+
+### `review.providers.deepinfra.tiers.balanced`
+
+**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
+
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
+
+The `deepinfra` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+
+### `review.providers.deepinfra.tiers.cheap`
+
+**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
+
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
+
+The `deepinfra` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
 ### `review.triggers.plan.gate`
 
@@ -182,7 +206,15 @@ Requested external-provider reasoning effort for reviewing a written plan. The C
 
 **Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a per-task diff. Gate values are explained above.
+Consequence of reviewing a plan's committed diff. Gate values are explained above.
+
+### `review.triggers.diff.when`
+
+**Default:** `"per_plan"` · **Type:** enum · **Scope:** repository or user-global.
+
+**Allowed values:** `"per_plan"`, `"phase_end"`.
+
+When the diff review runs. `per_plan` reviews after each plan's commits. On the agile path that is the review after each story's build, inside the build. `phase_end` skips those and runs one review after the last plan, from the phase's oldest recorded start to HEAD, and needs no other setting turned off. On the agile path it is one review at the sprint's review, over the sprint's branch from where it left the release branch to its tip. Any value but `phase_end` means `per_plan`. The diff review's gate, tier and effort are separate settings.
 
 ### `review.triggers.diff.tier`
 
@@ -190,7 +222,7 @@ Consequence of reviewing a per-task diff. Gate values are explained above.
 
 **Allowed values:** `"flagship"`, `"balanced"`, `"cheap"`.
 
-External-provider model tier for reviewing a per-task diff. The Claude subagent uses its own role model.
+External-provider model tier for reviewing a plan's committed diff. The Claude subagent uses its own role model.
 
 ### `review.triggers.diff.effort`
 
@@ -198,7 +230,7 @@ External-provider model tier for reviewing a per-task diff. The Claude subagent 
 
 **Allowed values:** `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`.
 
-Requested external-provider reasoning effort for reviewing a per-task diff. The Claude subagent uses its agent file's effort.
+Requested external-provider reasoning effort for reviewing a plan's committed diff. The Claude subagent uses its agent file's effort.
 
 ### `review.triggers.risk_surface.gate`
 

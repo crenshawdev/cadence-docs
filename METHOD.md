@@ -219,7 +219,7 @@ clean score means every behavior claim rests on behavior actually observed.
 The verifier starts from the stance that the goal was NOT achieved until code
 evidence proves it, and `SUMMARY.md` is treated as claims to falsify rather than
 as evidence. That is why the executor's goal-check paragraph in
-`cadence-core/workflows/execute.md` requires a `file:line` or command output
+`cadence-core/workflows/execute-close.md` requires a `file:line` or command output
 behind every concrete claim: an evidenced claim closes the loop, an unevidenced
 one is a guess wearing a verdict.
 
@@ -500,6 +500,490 @@ and the restraint is as load-bearing as the feature.
 
 ---
 
+## The agile path shares the contracts and changes what runs around them
+
+`cadence-core/workflows/next.md`
+
+The agile path takes work through a backlog, stories cut from it, sprints that
+build the stories, and a review, a retrospective and a release that close them.
+The sections from here to the next rule say what its commands enforce. They do
+not describe a second set of contracts, because the path has none.
+
+**Both paths share the contracts.** The build plans a story under the planner's
+rules, dispatches the same `cad-executor` and `cad-verifier`, and fires the same
+review triggers that the sections above describe, so none of those rules is
+written twice. The agile path's own rules sit around them: what a sprint is
+made of, how the next step is chosen, who writes the records, and where a human
+decides.
+
+**Only the agile path has these rules:**
+
+- **`/cad-next` takes one step a run.** Each agile workflow ends its run and
+  starts no other step, so every step stops with its records written, and the
+  next `/cad-next` reads them again.
+- **One read-only call names the step.** `cadence-core/bin/agile.mjs` answers
+  `step` from the records alone, and the run acts on the answer and never on its
+  own reading of them. An open sprint comes first, the lowest number when
+  several are open, and it answers build, review or retrospective by where the
+  sprint stands. With none open, a ready story that can be planned answers
+  sprint planning, and an item, a backlog story or a ready story that can't be
+  planned answers refinement. Otherwise nothing is waiting. A project with a
+  setup question unanswered is refused instead, naming each, since no step after
+  the setup asks one.
+- **A script makes every write to the agile records.** The model edits no agile
+  file itself: it hands the script a payload and prints what the answer says.
+  A refused call wrote nothing, so a stopped run leaves records that are whole,
+  which is the one-writer rule of the State section applied to a longer cast of
+  files.
+- **Each step has a branch.** Refinement, sprint planning and the retrospective
+  run on the release branch, which the script makes from main the first time
+  and reuses after. The build and the review run on the sprint's branch.
+
+---
+
+## Refinement cuts where something is unknown
+
+`cadence-core/workflows/refine.md`
+
+Refinement turns the entries at the top of the backlog into stories in `ready`,
+and the run ends there. The entries it takes are the ones at the top that aren't
+ready: items not yet cut into stories, stories still in backlog status, and a
+ready story whose `held` reason is not empty. The build held that story and a
+sent-back sprint returned it, and sprint planning doesn't offer a held story, so
+refinement is the one step that settles it. Before anything is refined the run
+says how many entries it will take and why, and asks once, since no number is
+fixed in advance.
+
+**A story is cut where something is unknown.** The rule is to cut there, never
+to reach a count, and to stop when the next cut would leave a half not worth
+accepting. A count would produce stories that deliver nothing alone, and a rule
+about unknowns produces stories each of which can be accepted by itself.
+
+**Size is the work held.** A story is S, M or L by the work it holds, never by
+hours or days, and L means split. A story sized L is split by the rule before
+anything is written.
+
+**Nothing is written before the user approves the sizes.** Every proposed story
+is shown with its size and the run asks once, so a size in a record is always
+one the user approved.
+
+**A split never cuts a dependency silently.** For a story already in the
+backlog that is being split, the run shows its `built_on_by` stories beside the
+proposed parts, and the user says which of the new parts each needs. The split
+is made with the `rev` of a `story show` taken right before it. When that
+record differs from the one the user approved against, the parts are drafted
+again and the question is asked again, because a split over a changed story
+would cut a dependency nobody saw.
+
+**A held story is settled from its reason, never from the hold alone.** The
+`held` reason says why the build stopped it, and what it needs follows from
+that:
+
+- One the build found too big is split by the rule above, and the reason says
+  where.
+- One that needs work no story delivers is split into that work and the story as
+  it was, which builds on it.
+- One whose `files` fell short with nothing else wrong isn't split: `story edit`
+  gives it its whole `files` list with the missing paths added, and
+  `story unhold` lifts the hold. It is ready already, so it makes no move.
+
+**A refused call doesn't lose the run.** The stories already written stay, the
+run commits what its earlier calls wrote, and the next `/cad-next` picks up the
+rest from the top. The commit is `docs: refine the backlog`, unless
+`planning.commit_docs` is false.
+
+---
+
+## Sprint planning suggests a set and checks it twice
+
+`cadence-core/workflows/sprint-planning.md`
+
+Sprint planning is the step when a ready story can be planned and no sprint is
+open. It lists the ready stories with their sizes, suggests a set and lets the
+user pick the sprint, and the run ends at a planned sprint.
+
+**The model reads no story record.** The `sprint ready` listing is all it has,
+so a suggestion rests on what the script computed, a dependency problem
+included. A story with a dependency problem is left out of the set.
+
+**The suggested set obeys two rules.** The stories that name an epic all name
+the same one, and no story builds on one that is neither done nor in the set.
+No limit applies to how many stories the set holds.
+
+**A set is checked by the script before anyone sees it.** `sprint ready --set`
+refuses a set that breaks either rule, and the run changes the set to meet what
+the refusal names and checks again. Nothing is shown as suggested until a set
+passes, and when none does the run says why and ends with nothing written. The
+check is made a second time on the pick before the sprint is written, whichever
+option the user took, so a free pick gets the scrutiny a suggestion got. The
+epic written is the one that second answer names, never the suggestion's.
+
+**A set's size is a count.** It is how many S stories and how many M stories the
+set holds, with no total and no score, so no figure stands in for how much work
+the sprint is.
+
+**The free pick takes only IDs the listing holds.** An ID outside it is named,
+the run says it isn't in the listing, and it ends with nothing written. A pick
+of zero stories ends the run the same way. Nothing is written until the user
+answers, and then `sprint add` makes the sprint and the run commits
+`docs: plan sprint N`, unless `planning.commit_docs` is false.
+
+---
+
+## The build runs one wave, and no commit reaches a check unreviewed
+
+`cadence-core/workflows/build.md`
+
+The build is the body of `/cad-next`'s `build` arm. It is handed the sprint's
+number, plans, builds and checks each story of one wave, commits the records and
+ends. Its steps that a run doesn't always make sit in five section files,
+`build-wave.md`, `build-unfinished.md`, `build-plan.md`, `build-review.md` and
+`build-check.md`, and each is Read only by the step that sends the run to it.
+
+### One wave a run, from the script's answer
+
+The run switches to the sprint's branch, asks the script for the wave and moves
+a planned sprint to building. The model reads no record to pick or group
+stories: the answer is all it has. A run builds one wave and starts no second
+wave and no review, so what comes next is always the next `/cad-next`, decided
+again from the records.
+
+### Planning is per story, and a plan is made once
+
+Each story is planned just before it is built and never the whole sprint up
+front, except side by side, where every story of the wave is planned first. A
+story the wave lists with `planned: true` was planned, checked and
+reviewed by an earlier run, and is never planned again. The run that plans a
+story ends without building it, so a host that clears on its own can clear
+between the plan and the build. The plan lives in the story's record, written by
+the script and never as a PLAN.md, and the next `/cad-next` builds it.
+
+`workflow.inline_plan_threshold` decides who plans a story. The run estimates
+how many tasks the plan will hold from the story's goal, acceptance lines and
+files. At or under the threshold the session plans it under the planner's rules,
+and over it the planner agent does, and a threshold of 0 sends every story to the
+agent. The story's `size` decides no step: it is only an estimate of the work,
+and no step of the build reads it.
+
+A plan over `workflow.max_plan_tasks` holds the story and doesn't split it. A
+story is one plan, so nothing is dispatched again to split one, and the sprint's
+review is where a held story goes back, for refinement to split. A plan over the
+byte ceiling is said and let through.
+
+### Before any code, the plan is checked and reviewed
+
+The plan checker runs for every story when `workflow.plan_check` is true and for
+none when it is false, and the plan review fires for every story as its gate
+resolves, after the checker. Neither reads a field of the story, so no story
+gets less scrutiny for being labelled small. Every change either one causes goes
+back through the one script call that writes plans, and the size call runs again
+after it, so a plan that a fix pushed over the ceiling is held and not built.
+
+### The range rule ties every commit to a story
+
+Every `cad-executor` dispatch made for a story has a `story range --start` before
+it and a close after it, whatever the executor returned. A close the script
+refuses leaves the story `in-progress` with its range open, and a story never
+moves to `review` on an open range, so no commit made for a story is left out
+of its record. The script keeps the start a stopped
+build left and drops a start no commit followed, so the run never notes a commit
+itself. A close that took in an `unmarked` commit, one whose subject doesn't
+carry the story's commit scope, names it and goes on. The commit is named and
+not hidden because a sent-back sprint's landing would pick it with the story.
+
+### The risk rule: no commit reaches a check without its risk step
+
+Every dispatch made for a story in the main tree whose close recorded a commit is
+followed by the risk step before the story's next check. That covers the build's
+dispatch, a continuation, a fix an adjudicated review asked for and the fix
+round, so no commit made for a story skips it. The risk review fires on a match
+or an inconclusive answer, and it is blocking whatever
+`review.triggers.risk_surface.gate` says: this is the one place the build leaves
+that setting, and a story whose risk status still refuses is not moved to
+`review`. The `diff` review follows the same dispatches for every story unless
+`review.triggers.diff.when` is `phase_end`, which leaves it to the sprint's
+review. A build never fires the sprint's review itself.
+
+### Side by side only when every condition holds
+
+A wave builds in worktrees only when all five conditions hold: two or more
+stories that are all `ready`, `parallelization.enabled` and
+`parallelization.use_worktrees` both true, the `Workflow` tool in the session, no
+story whose files reach a nested repository (a worktree holds no ignored clone,
+and the wave call marks such a story `main_tree`), and a host that forks a
+worktree from HEAD. A missing condition is named in one line, with no question
+asked about the host's setting, and the wave builds one at a time in the main
+tree. A host answer that could not be read is a missing condition, which is the
+rule of the Parallelism section applied here: unproven is never treated as
+proven, so the sequential path is always where doubt lands. That section holds
+the arithmetic, and this one adds only the conditions the build brings.
+
+### Every built story is checked, and a failure gets one fix round
+
+`cad-verifier` checks every story, and the old path's `workflow.verifier` and the
+resolve's `verify` answer are not read here. The run opens no verifier input. It
+hands the verifier's result file to the result call exactly as it was written,
+and the script records the result and moves the story, because the build's files
+hold no move to `done`: the result call is the only way there. An unusable
+check, an empty return, a `blocked:` return, a missing file or a refused result
+call reads as no pass. The story stays in `review`, the run names it and goes to
+the records, and the next wave call answers it first. This is the document's
+thesis applied to a story: an absent check never reads as a passing one.
+
+When stories build one at a time, each is checked before the next is planned, so
+nothing is built on a story that failed. Side by side, every story of the wave
+is planned first, so that ordering does not hold there. A story that fails gets
+one fix round in the run that checked it: `cad-executor` once more, under the
+range rule and the risk step, with the verifier's lines as the lines to fix and
+nothing else. The second result replaces the first. A story that still fails has
+no second round, and a wave's run plans and builds no further story. A run that
+resumes what an earlier run left works its other stories all the same, and the
+next run gives the failed story its round again.
+
+### Stops, resumes and held stories
+
+An open merge on the sprint's branch ends the run before the wave call. It makes
+no script call after that test and no records commit, because a commit would
+conclude the merge, and an executor dispatched into conflict markers would build
+on them.
+
+A held story is never planned again in a build: the wave leaves it out and says
+why. It goes back through the sprint's review, whose send-back returns it to the
+backlog for refinement, or when its fix needs no split, such as a file `story edit` adds to its `files`, `story unhold` lifts the hold and
+the next `/cad-next` plans it. When every story left is held or builds on a held
+one, the run says nothing more builds in this sprint and that the review is next.
+
+An answer of `unfinished` holds the stories an earlier run left `in-progress` or
+in `review`, and no `ready` story beside them, so none is planned or built until
+they are settled. The session that built them is gone, so no start names a base
+for what they left, and the ranges in their records do. Each closed range gets
+its risk status and the `diff` review it still owes before the story is checked.
+An open range, or an `in-progress` story with an empty range and no failed
+line, may be a build still running in another session, so the run asks and ends with nothing changed unless
+the user says plainly that none is.
+
+### The records go in one commit, made last
+
+The run commits the sprint's folder and the stories folder as
+`docs: build sprint <N>`, unless `planning.commit_docs` is false. It is the run's
+last commit, made after every story commit and every `story range` call, so no
+recorded range holds it. Before it, each story this run started a range for and
+never closed gets the close, since an open start would stay under the records
+commit and the story's next close would take that commit as its work.
+
+---
+
+## The sprint review asks the human once and recommends nothing
+
+`cadence-core/workflows/review.md`
+
+The Review section above covers the reviewers. This one covers the human's
+acceptance of a sprint, which is a decision and not a review: the run shows what
+the sprint delivered, asks whether it is accepted, and carries out the answer. It
+is the body of `/cad-next`'s `review` arm, handed the sprint's number, and every
+call runs in the main tree on the sprint's branch.
+
+### The run asks where the review stands first
+
+Its first call is `sprint standing`, and the run acts on the answer and never on
+its own reading of a record, a branch or the landing file. A run that stopped
+after the outcome was recorded is taken up from where it stopped: an accepted
+sprint whose merge didn't finish is merged without asking again, and a sent-back
+sprint whose landing didn't finish goes on from the call the answer names. The
+user already chose, so nothing is asked twice. One rule answers this for both
+this call and the `step` call, so `/cad-next` and the review never disagree about
+whether a sprint is in review or ready for its retrospective.
+
+### The sprint's diff review fires once, or not at all
+
+With `review.triggers.diff.when` at `phase_end`, one `diff` review fires over the
+sprint's branch before anything is shown, so what the human sees already carries
+it. At any other value, `null` included, the sprint review fires nothing,
+because at `per_plan` the build fired each story's review. The one exception is
+a key changed after the build: with `review.triggers.diff.gate` at `deferred`,
+`blocking` or `adjudicated`, a done story with commits and no `diff` fire of this
+sprint was built at `phase_end` and has no review of its own, so the sprint's
+review covers it and says which stories had none. A review that already settled
+over the same range is not fired again. Risk reviews are not fired here, since
+they stay per story in the build.
+
+The run makes no fix. A blocking fire that fails, or findings the user picks to
+fix under `adjudicated`, hold the sprint, and the findings are written to the
+sprint's records as a queue member and not as an adjudication record, because
+that record refuses a surviving `blocker` or `high` with no fix commit and no fix
+commit exists until a fix story is built. A later fire that settles without
+holding the sprint rules the earlier members under a `blocking` or `adjudicated`
+gate, so a finding a fix story closed
+reads as fixed with its commit.
+
+### What is shown comes from one read-only call
+
+The sprint is printed from the answer of `sprint review` alone, and the model
+opens no record and works nothing out from the backlog or the story files. A
+story with no review record is said to have none, never that it had no findings,
+and a record that could not be read is printed as one that could not be read.
+This is the document's thesis in the human's view: an absent check must never
+read as a passing one.
+
+### The acceptance question is asked once, with no answer recommended
+
+The run puts the question, accepted or something isn't right, once and
+recommends neither, as the Review section's triage leaves none as the default: the
+model that did the work does not also get to decide what happens next. It
+isn't asked when the sprint can't be accepted as it stands: a story isn't done,
+or a `blocking` or `adjudicated` gate holds findings, or, under either gate, the
+settled review of the range has a record that can't be read. The run names what stands in the way and goes on to what isn't right,
+except for the unreadable record, where there is nothing to send back or fix and
+the run ends with nothing written until the file is repaired or removed.
+
+**Accepted.** The outcome is recorded and committed on the sprint's branch
+(unless `planning.commit_docs` is false), the
+run switches to the release branch, and the script merges the sprint's branch
+into it. The sprint's branch is not deleted. A merge-back that collides puts no
+question to the user: it is settled on the sprint's branch, where the script
+supplies the backlog, and the run settles no file itself.
+
+**Something isn't right.** What isn't right is the user's to say in their own
+words, and the run takes those words and decides nothing from them. A second
+question, with no recommendation again and asked every time, chooses between
+sending the sprint back and fixing inside it. No setting, earlier answer or
+default answers for the user, even when their words seem to name one. A held
+story is named in the question, with what lifts its hold.
+
+### Send it back lands what stays and returns the rest
+
+The user names the stories that aren't right, every story that isn't done goes
+back whatever they answer, and the script adds any that build on a named one. A
+landing branch takes the picks of the stories that stay, the suite runs on it,
+and the finish merges it into the release branch, with the sprint's branch
+deleted after. The run moves no story and edits no record itself, since the
+finish does both.
+
+Three of the landing's own stops put a question to the user. A pick that collides asks who fixes it, an
+agent or the user, and offers no third option such as sending the colliding story
+back. An agent's fix goes through a `diff` review before the landing goes on. A
+suite that fails asks whether to run it again or to drop the landing and choose
+again between the two ways. A finish that finds the sprint's branch moved since the
+landing started asks whether to start the landing again or to stop, with neither
+recommended, because the moved commits are ones the user never saw in review.
+After a failed suite the run commits nothing on the landing branch and fixes
+nothing there, because a correction made there would land outside every story.
+
+### Fix it inside adds a fix story and reopens nothing
+
+The run drafts the fix stories from what the user said and from the findings the
+sprint's review holds, each S or M, with work that would be an L proposed as more
+than one. A fix story is standalone: it names no epic and comes from no backlog
+item. The user approves the sizes before anything is written, so a size in a
+record is always one the user approved, and one call writes the whole set and
+moves the sprint back to building, which clears its outcome. A run that stops
+during it leaves no fix story or all of them. Done stories are not reopened,
+edited or moved, and the sprint's done-when lines are not touched.
+
+The run makes no fix itself. A fix is a fix story, built and checked like any
+other, so a repair is never made inside the review that found the problem.
+
+---
+
+## The retrospective is written once and promotes only what recurs
+
+`cadence-core/workflows/retrospective.md`
+
+The retrospective is the step when a sprint's review has finished and the sprint
+isn't closed. It works on the release branch, since the sprint's branch is merged
+or deleted by now. After a switch to it the run asks the `step` call again, and
+when the answer isn't the retrospective of this sprint, it says what the answer
+is and ends with nothing written.
+
+**The Evidence is the script's.** The run reads it from the `sprint retro` answer
+alone: it opens no record and no run-record file, and prints no figure the answer
+doesn't hold. The script works the Evidence out and stores it with the write, so
+it never rides the payload, and a figure in a retrospective is always one the
+script worked out.
+
+**The run reads first, so a retrospective is never written twice.** When an
+earlier run wrote it, the run prints what was written, drafts nothing and makes
+no write call. The user is told in the question that it is never rewritten, so
+the draft they approve is the one that stays.
+
+**The user settles the three sections.** What went well, What could we do better
+and Change next are drafted from the Evidence, shown, and nothing is written
+until the user says to write them. Each Change next line is one change to how the
+work is done, worded to stand alone as a backlog item's name, because each joins
+the backlog as an item. No line at all is a valid draft.
+
+**A repeated lesson is a match the user confirms.** The run reads the other
+sprints' lessons and may propose that a Change next line repeats one of them,
+naming its sprint and position. Every proposed match is asked before anything is
+written, and only one the user confirms rides the payload as a link. The model
+proposes and never decides that two lessons are the same.
+
+**A linked lesson is promoted to a rule by the script's test.** For each lesson
+with a confirmed link the run names a commit of the sprint whose diff shows it,
+and `sprint promote` decides. The user isn't asked to confirm the diff, the model
+never edits the rules file, and a lesson with no link gets no call. A promotion
+the script refuses leaves the lesson a backlog item and never stops the close.
+
+**The sprint closes only after the retrospective is written.** The close call
+refuses before that, for an accepted sprint and a sent-back one alike, so a
+sprint can't end without having been looked back on. The call looks for the
+retrospective file and checks no commit, so the records being committed first is
+the workflow's order and not a refusal: it commits them, and then it closes. The
+sprint is still in review until the close, which is what lets a stopped run be
+taken up by the next `/cad-next`: `step` still answers the retrospective, the
+write is skipped, and the commit runs again. Unless `planning.commit_docs` is
+false, the records are committed as `docs: retrospective for sprint <N>`, with
+the rules file when one exists so a rule lands while the sprint is still in
+review. The close is the run's last write, and the closed record is committed
+alone. The run starts no refinement and no sprint planning.
+
+---
+
+## The release is the user's decision and ships what was accepted
+
+`cadence-core/workflows/release.md`
+
+**Only the user starts a release.** `/cad-release` is run when they decide to,
+and `/cad-next` has no release arm: its answers are refinement, sprint planning,
+the build, the review, the retrospective and nothing, so no step the records
+chose ever starts a release.
+
+**It ships every story accepted since the last release.** The run shows them by
+epic, the stories on no epic last, with the requirements each covers, and then a
+requirements report of what shipped and what is still open. Open requirements
+stop nothing, and the report says so, because the release ships what was
+accepted and the report only says what is left. With no story accepted since the
+last release the run says so and asks nothing.
+
+**The version is typed by the user and used exactly as typed.** It is the
+release's folder and its tag. Cadence suggests none and derives none from a tag,
+a manifest or an earlier release, so the version is the user's word and no
+file's. The question is plain prose with no options. A reply holding a single
+quote or a space, or none at all, is refused and asked again before any call.
+
+**The release is made in order, and each call can be finished by the next
+run.** The script writes the record, and the run commits it on the release
+branch before the merge. Then, with HEAD on main, the release branch is merged
+into main, the merge commit is tagged, and the release branch starts again from
+main. A refusal after the write ends the run and says the next `/cad-release`
+finishes the release. When `git.protected_branches` names no
+main, the run stops before the merge.
+
+**A run that stopped after the write is resumed, never restarted.** The gather
+names the version it wrote and the call that comes next, `merge`, `tag` or
+`forward`, and the run asks for no version. It commits the record again when it
+was never committed, switches to the main the gather names and not one of its
+own, and goes on from that call. When the merge is refused `release-changed`,
+the release branch changed after the record was cut, so the run switches back,
+cuts the record again once and goes on. A second `release-changed` ends the run.
+
+**Nothing is pushed, and no epic is closed.** The release merges and tags
+locally and leaves the publish to `/cad-land`, so publishing stays behind the
+single sanctioned seam the Git section describes and a release adds no second
+route to it.
+
+---
+
 ## Nothing silently passes
 
 The thread connecting every subsystem above.
@@ -680,3 +1164,9 @@ codebase; omissions still need a human.
 | Branch guard and publish seam | `cadence-core/references/git-guard.md` and `cadence-core/references/git-publish.md` |
 | State, config, reporting conventions | `cadence-core/references/conventions.md` |
 | Prose-against-code lint and byte budgets | `cadence-core/bin/self-verify.mjs` |
+| Refinement: the splitting rule, approved sizes, held stories | `cadence-core/workflows/refine.md` |
+| Sprint planning: the suggested set and its two checks | `cadence-core/workflows/sprint-planning.md` |
+| The build: one wave, the range rule, the risk rule, the story check | `cadence-core/workflows/build.md`, with `build-wave.md`, `build-unfinished.md`, `build-plan.md`, `build-review.md` and `build-check.md` read only by the step that sends the run to them |
+| The sprint review: where it stands, the diff review, the one question, send back or fix inside | `cadence-core/workflows/review.md` |
+| The retrospective: script-owned Evidence, confirmed lessons, the close | `cadence-core/workflows/retrospective.md` |
+| The release: the user's version, the ordered merge and tag, resume | `cadence-core/workflows/release.md` |

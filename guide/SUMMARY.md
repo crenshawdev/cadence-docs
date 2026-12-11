@@ -9,6 +9,17 @@
 - [Bring a design brief](getting-started/brief.md)
 - [Your first phase](getting-started/first-phase.md)
 
+# The agile path
+
+- [Start the agile path](agile/start.md)
+- [The backlog and refinement](agile/backlog.md)
+- [Plan a sprint](agile/sprint-planning.md)
+- [Build the sprint](agile/build.md)
+- [The sprint review](agile/review.md)
+- [The retrospective](agile/retrospective.md)
+- [Release](agile/release.md)
+- [Switch or convert a project](agile/switching.md)
+
 # Working with Cadence
 
 - [Plan and execute](working/plan-execute.md)

@@ -44,4 +44,4 @@ On GitHub, the policy's landing path checks the required jobs at the branch head
 
 ## Other forges
 
-Cadence 3.11.0 enforces this policy through GitHub Actions. On Forgejo or GitLab, it reports enforcement as unavailable. A required pending check doesn't become optional because that integration is unavailable; it remains required until settled by an automated check or explicitly made optional by you.
+Cadence enforces this policy through GitHub Actions. On Forgejo or GitLab, it reports enforcement as unavailable. A required pending check doesn't become optional because that integration is unavailable; it remains required until settled by an automated check or explicitly made optional by you.

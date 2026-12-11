@@ -1,6 +1,6 @@
 # How settings resolve
 
-You don't need to tune every setting to start using Cadence. Setup asks about the choices the project needs, and `/cadence:cad-config` lets you revisit them. This reference covers every key in the 3.11.0 schema, including settings outside the interactive menu.
+You don't need to tune every setting to start using Cadence. Setup asks about the choices the project needs, and `/cadence:cad-config` lets you revisit them. This reference covers every key in the 5.0.0 schema, including settings outside the interactive menu.
 
 ## Choose the right entry point
 
@@ -53,8 +53,9 @@ An absent setting can inherit a value. An explicit `null` replaces the lower lay
 |---|---|
 | `workflow.test_command`, `workflow.lint_command`, `review.key_file` | Honored only from your user-global configuration. Repository values are ignored. |
 | `testing.*` | Repository-only. Global writes are refused and a hand-edited global testing section is ignored. |
-| `git.forge_repo` | Must be set for this repository; the validated write refuses a global value. |
+| `git.forge_repo`, `git.integration_branch_name`, `git.release_branch_name` | Must be set for this repository; the validated write refuses a global value. |
 | `git.auto_close` | Must be explicitly true in both layers to authorize unattended closing. |
+| `git.guard_bypass` | Must be explicitly true in both layers to turn off the git-guard hook's push and commit rails. |
 | External entries in `review.reviewers` | Must also be authorized in your user-global reviewer list. |
 | `cadence.publishForVerification` | Local Git authorization, outside the schema. Stored only in this clone's `.git/config`. |
 | `worktree.baseRef` | Claude Code host setting, outside the schema. Governs where subagent worktrees start. |
