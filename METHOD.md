@@ -519,8 +519,8 @@ decides.
 **Only the agile path has these rules:**
 
 - **`/cad-next` takes one step a run.** Each agile workflow ends its run and
-  starts no other step, so every step stops where its records are written and
-  committed, and the next `/cad-next` reads them again.
+  starts no other step, so every step stops with its records written, and the
+  next `/cad-next` reads them again.
 - **One read-only call names the step.** `cadence-core/bin/agile.mjs` answers
   `step` from the records alone, and the run acts on the answer and never on its
   own reading of them. An open sprint comes first, the lowest number when
@@ -736,13 +736,16 @@ is planned first, so that ordering does not hold there. A story that fails gets
 one fix round in the run that checked it: `cad-executor` once more, under the
 range rule and the risk step, with the verifier's lines as the lines to fix and
 nothing else. The second result replaces the first. A story that still fails has
-no second round, and the run plans and builds no further story.
+no second round, and a wave's run plans and builds no further story. A run that
+resumes what an earlier run left works its other stories all the same, and the
+next run gives the failed story its round again.
 
 ### Stops, resumes and held stories
 
 An open merge on the sprint's branch ends the run before the wave call. It makes
-no script call and no records commit, because a commit would conclude the merge, and an executor dispatched into conflict markers would
-build on them.
+no script call after that test and no records commit, because a commit would
+conclude the merge, and an executor dispatched into conflict markers would build
+on them.
 
 A held story is never planned again in a build: the wave leaves it out and says
 why. It goes back through the sprint's review, whose send-back returns it to the
@@ -825,8 +828,8 @@ read as a passing one.
 ### The acceptance question is asked once, with no answer recommended
 
 The run puts the question, accepted or something isn't right, once and
-recommends neither, for the reason the Review section gives for its triage: the
-model that ran the build does not also get to decide what the user wanted. It
+recommends neither, as the Review section's triage leaves none as the default: the
+model that did the work does not also get to decide what happens next. It
 isn't asked when the sprint can't be accepted as it stands: a story isn't done,
 or a `blocking` or `adjudicated` gate holds findings, or, under either gate, the
 settled review of the range has a record that can't be read. The run names what stands in the way and goes on to what isn't right,
@@ -856,15 +859,15 @@ and the finish merges it into the release branch, with the sprint's branch
 deleted after. The run moves no story and edits no record itself, since the
 finish does both.
 
-Three things put a question to the user. A pick that collides asks who fixes it, an
+Three of the landing's own stops put a question to the user. A pick that collides asks who fixes it, an
 agent or the user, and offers no third option such as sending the colliding story
 back. An agent's fix goes through a `diff` review before the landing goes on. A
 suite that fails asks whether to run it again or to drop the landing and choose
 again between the two ways. A finish that finds the sprint's branch moved since the
 landing started asks whether to start the landing again or to stop, with neither
 recommended, because the moved commits are ones the user never saw in review.
-The run commits nothing on the landing branch and fixes nothing there, because a
-correction made there would land outside every story.
+After a failed suite the run commits nothing on the landing branch and fixes
+nothing there, because a correction made there would land outside every story.
 
 ### Fix it inside adds a fix story and reopens nothing
 
@@ -921,11 +924,13 @@ and `sprint promote` decides. The user isn't asked to confirm the diff, the mode
 never edits the rules file, and a lesson with no link gets no call. A promotion
 the script refuses leaves the lesson a backlog item and never stops the close.
 
-**The sprint closes only after the retrospective is written and its records are
-committed.** The close call refuses before that, for an accepted sprint and a
-sent-back one alike, so a sprint can't end without having been looked back on.
-The sprint is still in review until the close, which is what lets a stopped run
-be taken up by the next `/cad-next`: `step` still answers the retrospective, the
+**The sprint closes only after the retrospective is written.** The close call
+refuses before that, for an accepted sprint and a sent-back one alike, so a
+sprint can't end without having been looked back on. The call looks for the
+retrospective file and checks no commit, so the records being committed first is
+the workflow's order and not a refusal: it commits them, and then it closes. The
+sprint is still in review until the close, which is what lets a stopped run be
+taken up by the next `/cad-next`: `step` still answers the retrospective, the
 write is skipped, and the commit runs again. Unless `planning.commit_docs` is
 false, the records are committed as `docs: retrospective for sprint <N>`, with
 the rules file when one exists so a rule lands while the sprint is still in
@@ -960,8 +965,8 @@ quote or a space, or none at all, is refused and asked again before any call.
 run.** The script writes the record, and the run commits it on the release
 branch before the merge. Then, with HEAD on main, the release branch is merged
 into main, the merge commit is tagged, and the release branch starts again from
-main. Each refusal ends the run and says the next `/cad-release` finishes the
-release. When `git.protected_branches` names no
+main. A refusal after the write ends the run and says the next `/cad-release`
+finishes the release. When `git.protected_branches` names no
 main, the run stops before the merge.
 
 **A run that stopped after the write is resumed, never restarted.** The gather
