@@ -10,9 +10,18 @@ Verification publishing uses a different permission: `cadence.publishForVerifica
 
 That local Git setting isn't a Cadence schema key and doesn't travel with a clone. See [required CI jobs](../testing/ci.md) for the pending-CI workflow.
 
+## The agile path's branches
+
+A 5.0 agile project runs on four kinds of branch. To move a project onto them, see [Switch or convert a project](../agile/switching.md).
+
+- **Main.** It is the first branch in `git.protected_branches`, and it holds releases and urgent fixes. `/cadence:cad-release` merges the release branch into it and tags the merge. Nothing is pushed until `/cadence:cad-land`.
+- **The release branch.** `git.release_branch_name` names it, and the first step that needs it makes it from main. Refinement, sprint planning and the retrospective run on it, and each accepted sprint merges into it. After a release it starts again from main. It isn't a protected branch.
+- **A sprint's branch.** It is `cadence/sprint-<N>`, made at the release branch's commit. The build and the review run on it, and an accepted sprint merges into the release branch. [Build the sprint](../agile/build.md) and [The sprint review](../agile/review.md) describe the per-story and landing branches.
+- **An urgent fix.** On an agile project a `/cadence:cad-task` is an urgent fix. Its branch is `cadence/fix-<slug>`, made at main's commit. When the task is done and committed, it merges into main. Main is then pulled into the release branch, whether or not that merge happened. When the two collide, Cadence lists the files and asks who settles it, an agent or you. Work that isn't urgent goes to `/cadence:cad-capture`.
+
 ## Branch and forge choices
 
-A milestone integration branch gives the cycle a shared destination for completed work. Trunk mode uses the base branch, subject to the protected-branch rule. Worktree starting points remain a separate host setting, explained under [execution](execution.md).
+On the old path, a milestone integration branch gives the cycle a shared destination for completed work, and trunk mode uses the base branch, subject to the protected-branch rule. Worktree starting points remain a separate host setting, explained under [execution](execution.md).
 
 Forge setup records the provider and the repository it should address. For Forgejo, the host is the web/API host, optionally with its port; an SSH endpoint may be different. `git.forge_repo` is repository-only because a global repository identity would point unrelated projects at the same target.
 
@@ -38,7 +47,7 @@ Branch names governed by `git.on_protected` for direct commits. Verification pub
 
 **Allowed values:** `"milestone"`, `"trunk"`.
 
-`milestone` uses a per-milestone integration branch. `trunk` creates no integration branch and places work on the base, subject to the protected-branch rule.
+`milestone` uses a per-milestone integration branch. `trunk` creates no integration branch and places work on the base, subject to the protected-branch rule. Both are the old path's. On an agile project this setting reads as `milestone`, so it doesn't exempt the release branch.
 
 ### `git.auto_branch`
 
@@ -46,7 +55,7 @@ Branch names governed by `git.on_protected` for direct commits. Verification pub
 
 **Allowed values:** `"ask"`, `"auto"`, `"off"`.
 
-`ask` prompts before creating or switching to the integration branch at cycle start. `auto` does so without that prompt. `off` stays on the current branch.
+`ask` prompts before creating or switching to the integration branch at cycle start. `auto` does so without that prompt. `off` stays on the current branch. On an agile project `off` reads as `ask`, so it doesn't exempt the release branch either, and `auto` still applies.
 
 ### `git.integration_branch_name`
 
@@ -74,7 +83,7 @@ Base branch for new work. `null` uses the current branch.
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-Create the release tag at landing, on the pulled base after the merge is confirmed. It does not govern manifest version bumps.
+Create the release tag at landing, on the pulled base after the merge is confirmed. It does not govern manifest version bumps. On an agile project this setting doesn't govern the tag: `/cadence:cad-release` makes it, on main's merge commit, and landing makes none.
 
 ### `git.on_land_cleanup`
 
