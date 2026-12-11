@@ -9,6 +9,11 @@ brakes. The commands are the easy part; what makes it a method is the set of
 gates between them, the effort ladder that decides how hard each subagent
 thinks, and the rule that no agent ever grades its own work.
 
+On either path, run `/clear` between commands and never run `/compact`. Cadence
+is meant to run lean. Each command reads `.planning/` and git back into context,
+so a cleared window loses nothing, while `/compact` keeps a summary of the old
+conversation and carries it forward as spend.
+
 ---
 
 ## 1. The old path

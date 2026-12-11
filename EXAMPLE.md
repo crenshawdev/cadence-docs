@@ -6,6 +6,10 @@ Cadence has two supported paths, the old path of phases and the agile path of
 epics, stories and sprints, so there is one example for each. They follow the
 same small CLI tool, and a project runs on one of them at a time.
 
+On either path you `/clear` between commands and never run `/compact`, because
+Cadence is meant to run lean. `/compact` keeps a summary of the old conversation
+as spend, and the old-path example below says why a clear costs nothing.
+
 ## The old path, in phases
 
 Say you're starting a small CLI tool. You run `/cad-new-project` and answer the
