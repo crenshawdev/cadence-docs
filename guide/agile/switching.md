@@ -1,6 +1,6 @@
 # Switch or convert a project
 
-This page takes an old-path project over to the agile path: what the switch waits for, what it shows, what it moves, what it copies and what it leaves where it is.
+This page covers two moves onto the agile path: switching an old-path project, and converting a project the agile path of Cadence 4.5.0 to 4.7.0 made. It takes each through what the run shows, what it moves and what it leaves where it is.
 
 ```text
 /cadence:cad-agile
@@ -77,3 +77,28 @@ Five of those files carry open work, and the switch copies it into `.planning/ag
 A switch stopped partway is finished by the next `/cadence:cad-agile`.
 
 The old path's commands refuse the project from then on, and only `/cadence:cad-why` reads the archive. The run goes on to add the project's first epic, as [Start the agile path](start.md) describes.
+
+## Convert a project the 4.5.0 to 4.7.0 agile path made
+
+A project the agile path of Cadence 4.5.0 to 4.7.0 made isn't an old-path project, so the switch above doesn't apply to it. Every other command refuses it until it is converted, and `/cadence:cad-agile` is the command that offers the conversion.
+
+The run says in one line what converting does, then asks once and recommends neither answer:
+
+```text
+Convert this project to the agile path of this Cadence? Its other commands refuse it until you do.
+```
+
+The answers are **Convert - as described** and **Stop - nothing is written**. Stop ends the run with nothing changed. After you answer Convert, any setup question the project hasn't answered is asked before anything is written, as [Start the agile path](start.md) describes.
+
+Converting makes this:
+
+- The open release becomes one epic.
+- Each unfinished story becomes an item in the backlog.
+- Each unfinished epic that isn't yet cut into stories becomes an item in the backlog.
+- Finished work is archived at `.planning/agile/_archive-4.5/`, with names and layout unchanged.
+
+If `.planning/agile/_archive-4.5/` is already there, the run refuses and writes nothing. Move that folder aside and run it again.
+
+The conversion is committed as `docs: convert to the agile path`, unless records are kept local. Nothing is pushed. The run reports the epic it made, how many backlog items it made and how many paths it archived.
+
+A conversion stopped partway is finished by the next `/cadence:cad-agile`.
