@@ -1,6 +1,6 @@
 # How settings resolve
 
-You don't need to tune every setting to start using Cadence. Setup asks about the choices the project needs, and `/cadence:cad-config` lets you revisit them. This reference covers every key in the 3.11.0 schema, including settings outside the interactive menu.
+You don't need to tune every setting to start using Cadence. Setup asks about the choices the project needs, and `/cadence:cad-config` lets you revisit them. This reference covers every key in the 5.0.0 schema, including settings outside the interactive menu.
 
 ## Choose the right entry point
 

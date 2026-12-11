@@ -11,6 +11,7 @@ They're off by default. The shipped reviewer is the Claude subagent, which needs
 | OpenAI | `https://api.openai.com` | `OPENAI_API_KEY` |
 | Gemini | `https://generativelanguage.googleapis.com` | `GEMINI_API_KEY` |
 | DeepSeek | `https://api.deepseek.com` | `DEEPSEEK_API_KEY` |
+| DeepInfra | `https://api.deepinfra.com/v1/openai` | `DEEPINFRA_API_KEY` |
 
 The key comes from the environment first. When the variable isn't set, `cadence-core/bin/review-provider.mjs` reads it from `~/.config/cadence/providers.env` (under `$XDG_CONFIG_HOME` when that's set), or from the file `review.key_file` names in your user-global config. That's a script reading a credential off your machine, which is what the plugin directory flags, and it stays that way on purpose: a plugin `userConfig` secret only reaches hooks and MCP servers, and the review calls run through Bash. The key is never written to a config file or printed, and each key goes only to its own provider's host.
 

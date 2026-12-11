@@ -54,7 +54,7 @@ The mode shapes the `blocking` and `deferred` gates. An `advisory` review report
 
 **Default:** `["claude-subagent"]` · **Type:** list of allowed values · **Scope:** repository or user-global.
 
-**Allowed items:** `"claude-subagent"`, `"openai"`, `"gemini"`, `"deepseek"`.
+**Allowed items:** `"claude-subagent"`, `"openai"`, `"gemini"`, `"deepseek"`, `"deepinfra"`.
 
 Reviewer backends to request. Lists replace across layers. External providers also need explicit user-global authorization, a model and a credential; the repository alone cannot enable them.
 
@@ -151,6 +151,30 @@ The `deepseek` model ID used when a review or consult requests the `balanced` ti
 **Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
 
 The `deepseek` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+
+### `review.providers.deepinfra.tiers.flagship`
+
+**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
+
+**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+
+The `deepinfra` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+
+### `review.providers.deepinfra.tiers.balanced`
+
+**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
+
+**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+
+The `deepinfra` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+
+### `review.providers.deepinfra.tiers.cheap`
+
+**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
+
+**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+
+The `deepinfra` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
 ### `review.triggers.plan.gate`
 
