@@ -28,7 +28,7 @@ Commit planning documents alongside code. `false` tells Cadence not to commit th
 
 **Range:** 1 or greater.
 
-Reporting threshold for substantive Todos, Seeds and Notes in `.planning/CAPTURE.md`, excluding the empty placeholder. A crossing is reported; capture writers continue accepting items.
+Reporting threshold for substantive Todos, Seeds and Notes in `.planning/CAPTURE.md`, excluding the empty placeholder. A crossing is reported; capture writers continue accepting items. On the agile path a capture is a backlog item and there's no capture file, so this key bounds nothing there.
 
 ### `memory.backend`
 

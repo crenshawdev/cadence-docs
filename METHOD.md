@@ -369,7 +369,9 @@ overstatements, and re-rank by grounded severity. One checker agent per
 reviewer does that checking, and the main session merges what comes back,
 groups findings that share a root cause, runs the triage and owns the record.
 When the `Workflow` tool isn't available, the main session does the checking
-itself. Either way reviewers critique and something other than the reviewer
+itself. With the `Workflow` tool there, the checker agents also rule on a
+`risk_surface` fire at `blocking` and on `/cad-verify`'s fire, which has no
+resolved gate. Either way reviewers critique and something other than the reviewer
 grounds the finding, which is the claim this section makes.
 
 The one signal treated as strong is convergence. A defect found independently by
@@ -522,8 +524,11 @@ decides.
   starts no other step, so every step stops with its records written, and the
   next `/cad-next` reads them again.
 - **One read-only call names the step.** `cadence-core/bin/agile.mjs` answers
-  `step` from the records alone, and the run acts on the answer and never on its
-  own reading of them. An open sprint comes first, the lowest number when
+  `step` from the records, the config layers and git, and the run acts on the
+  answer and never on its own reading of them. Git says whether an identity is
+  set, which is a setup question, and whether a sprint's review has finished,
+  from the sprint branch's tip, the sprint's record as that commit holds it and
+  whether the release branch holds that tip. An open sprint comes first, the lowest number when
   several are open, and it answers build, review or retrospective by where the
   sprint stands. With none open, a ready story that can be planned answers
   sprint planning, and an item, a backlog story or a ready story that can't be
@@ -534,7 +539,8 @@ decides.
   file itself: it hands the script a payload and prints what the answer says.
   A refused call wrote nothing, so a stopped run leaves records that are whole,
   which is the one-writer rule of the State section applied to a longer cast of
-  files.
+  files. `sprint landing-finish` is the exception: it can refuse after its merge
+  is made and some stories have moved, and running it again finishes the rest.
 - **Each step has a branch.** Refinement, sprint planning and the retrospective
   run on the release branch, which the script makes from main the first time
   and reuses after. The build and the review run on the sprint's branch.
@@ -681,9 +687,14 @@ after it, so a plan that a fix pushed over the ceiling is held and not built.
 
 ### The range rule ties every commit to a story
 
-Every `cad-executor` dispatch made for a story has a `story range --start` before
-it and a close after it, whatever the executor returned. A close the script
-refuses leaves the story `in-progress` with its range open, and a story never
+Every `cad-executor` dispatch made for a story in the main tree has a
+`story range --start` before it and a close after it, whatever the executor
+returned. A story built side by side gets no range call at its dispatch: after
+its merge, `story range --first` with the pre-wave HEAD and `--last` with its
+branch's tip record its range as a pair. The range is kept per repository. The
+start's answer lists `repos`, the ignored nested clones the story's `files`
+reach, and each gets the same start and close with `--repo <dir>`, where `HEAD`
+is the clone's. A close the script refuses leaves the story `in-progress` with its range open, and a story never
 moves to `review` on an open range, so no commit made for a story is left out
 of its record. The script keeps the start a stopped
 build left and drops a start no commit followed, so the run never notes a commit
@@ -699,10 +710,14 @@ dispatch, a continuation, a fix an adjudicated review asked for and the fix
 round, so no commit made for a story skips it. The risk review fires on a match
 or an inconclusive answer, and it is blocking whatever
 `review.triggers.risk_surface.gate` says: this is the one place the build leaves
-that setting, and a story whose risk status still refuses is not moved to
-`review`. The `diff` review follows the same dispatches for every story unless
-`review.triggers.diff.when` is `phase_end`, which leaves it to the sprint's
-review. A build never fires the sprint's review itself.
+that setting. The step runs in each repository the story's range holds an entry
+for, a clone's with `risk-check run` and `risk-check status` given `--repo <dir>`,
+and a story whose risk status still refuses in any of them is not moved to
+`review`. The `diff` review follows the same dispatches for every story as its
+gate resolves, unless `review.triggers.diff.when` is `phase_end`, which leaves it
+to the sprint's review. `review.triggers.diff.gate` is `off` until a config layer
+writes another value, and at `off` it fires nothing. A clone's entry gets its own
+`diff` fire, over that entry's ends. A build never fires the sprint's review itself.
 
 ### Side by side only when every condition holds
 
@@ -769,7 +784,8 @@ The run commits the sprint's folder and the stories folder as
 last commit, made after every story commit and every `story range` call, so no
 recorded range holds it. Before it, each story this run started a range for and
 never closed gets the close, since an open start would stay under the records
-commit and the story's next close would take that commit as its work.
+commit and the story's next close would take that commit as its work. A clone's
+open range gets the same close with its `--repo`.
 
 ---
 
@@ -781,7 +797,10 @@ The Review section above covers the reviewers. This one covers the human's
 acceptance of a sprint, which is a decision and not a review: the run shows what
 the sprint delivered, asks whether it is accepted, and carries out the answer. It
 is the body of `/cad-next`'s `review` arm, handed the sprint's number, and every
-call runs in the main tree on the sprint's branch.
+call runs in the main tree. The run starts on the sprint's branch and switches as
+the outcome is carried out: `sprint merge-back` and `sprint landing-finish` run on
+the release branch, and `sprint landing-pick` and `sprint landing-suite` on the
+landing branch.
 
 ### The run asks where the review stands first
 
@@ -790,16 +809,21 @@ its own reading of a record, a branch or the landing file. A run that stopped
 after the outcome was recorded is taken up from where it stopped: an accepted
 sprint whose merge didn't finish is merged without asking again, and a sent-back
 sprint whose landing didn't finish goes on from the call the answer names. The
-user already chose, so nothing is asked twice. One rule answers this for both
+user already chose, so the acceptance isn't asked again. When the answer names
+`landing-start`, no landing is under way, whether none was started or one was
+dropped, and the run asks again whether to send the sprint back or fix it inside,
+and on a send-back which stories go. One rule answers this for both
 this call and the `step` call, so `/cad-next` and the review never disagree about
 whether a sprint is in review or ready for its retrospective.
 
 ### The sprint's diff review fires once, or not at all
 
 With `review.triggers.diff.when` at `phase_end`, one `diff` review fires over the
-sprint's branch before anything is shown, so what the human sees already carries
-it. At any other value, `null` included, the sprint review fires nothing,
-because at `per_plan` the build fired each story's review. The one exception is
+sprint's branch as its gate resolves, before anything is shown, so what the human
+sees already carries it. At `off`, the default of `review.triggers.diff.gate`, it
+fires nothing. At any other value of the `when` key, `null` included, the sprint
+review fires nothing, because at `per_plan` each story's review was the build's
+to fire. The one exception is
 a key changed after the build: with `review.triggers.diff.gate` at `deferred`,
 `blocking` or `adjudicated`, a done story with commits and no `diff` fire of this
 sprint was built at `phase_end` and has no review of its own, so the sprint's
@@ -861,7 +885,8 @@ finish does both.
 
 Three of the landing's own stops put a question to the user. A pick that collides asks who fixes it, an
 agent or the user, and offers no third option such as sending the colliding story
-back. An agent's fix goes through a `diff` review before the landing goes on. A
+back. An agent's fix gets a `diff` review before the landing goes on, fired as its
+gate resolves, so at `off` none fires. A
 suite that fails asks whether to run it again or to drop the landing and choose
 again between the two ways. A finish that finds the sprint's branch moved since the
 landing started asks whether to start the landing again or to stop, with neither

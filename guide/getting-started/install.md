@@ -43,6 +43,8 @@ The [permissions and data reference](../reference/permissions.md) describes prov
 /plugin update cadence@foundation
 ```
 
+After an update, a project the agile path of Cadence 4.5.0 to 4.7.0 made is refused until `/cadence:cad-agile` converts it, as [Switch or convert a project](../agile/switching.md) describes.
+
 ```text
 /plugin uninstall cadence@foundation
 ```

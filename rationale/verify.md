@@ -1,11 +1,14 @@
 # Why /cad-verify is shaped this way
 
-Companion to `cadence-core/workflows/verify.md`. **Not read at runtime** - no
+Companion to `cadence-core/workflows/verify.md` and the section files it reads
+at the step that needs them. **Not read at runtime** - no
 workflow, skill or agent loads this file, and it is outside every budgeted
 prose surface (`weight.mjs` measures `cadence-core/workflows/*.md` top-level
 only).
 
-Read it before EDITING that workflow. Anchors match the step names.
+Read it before EDITING that workflow. Anchors match the step names. `deep_check`
+is in `verify.md` itself, `walk` in `verify-walk.md`, `route_failures` in
+`verify-failures.md` and `complete` in `verify-complete.md`.
 
 ---
 

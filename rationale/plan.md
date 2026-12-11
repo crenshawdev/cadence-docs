@@ -1,6 +1,7 @@
 # Why /cad-plan is shaped this way
 
-Companion to `cadence-core/workflows/plan.md`. **Not read at runtime** - no
+Companion to `cadence-core/workflows/plan.md` and the three section files it
+reads at the step that needs them. **Not read at runtime** - no
 workflow, skill or agent loads this file, and it is outside every budgeted
 prose surface (`weight.mjs` measures `cadence-core/workflows/*.md` top-level
 only).
@@ -9,7 +10,10 @@ Read it before EDITING that workflow. Every step below survived a measured
 failure or a rejected alternative, and a step removed for looking redundant
 takes its failure back with it.
 
-Anchors match the step names in the workflow.
+Anchors match the step names in the workflow. `spawn_planner` is in
+`plan-spawn.md`. `check_size`, `check_census`, `count_planned` and `check_gate`
+are in `plan-checks.md`, and `review` is in `plan-review.md`. `parse`,
+`count_committed` and `done` are in `plan.md` itself.
 
 ---
 

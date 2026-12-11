@@ -63,7 +63,7 @@ Branch names governed by `git.on_protected` for direct commits. Verification pub
 
 **Format:** letters, digits, `.`, `_`, `-` and `/`, starting with a letter or digit. No `..`, no trailing `/` or `.`, no `.lock` ending and no path part starting with a dot. `null` leaves it unset.
 
-The whole name of the integration branch, such as `seldon/hardin`. `null` keeps `cadence/<version>`. This is the old path's setting: an agile project's release branch is named by `git.release_branch_name`, and nothing reads this key there. A version that is already tagged still asks instead of creating a branch under that name. It stops applying after the land, so the next cycle cannot reuse the name. The one exception is a squash merge you land by hand: `git branch --merged` can't see a squash, so the key stays set until you clear it with `/cad-config git.integration_branch_name=null`. User-global config cannot set it, because that value would name every repository's branch.
+The whole name of the integration branch, such as `seldon/hardin`. `null` keeps `cadence/<version>`. This is the old path's setting: on an agile project it names no branch, and the release branch is named by `git.release_branch_name`. A version that is already tagged still asks instead of creating a branch under that name. It stops applying after the land, so the next cycle cannot reuse the name. The one exception is a squash merge you land by hand: `git branch --merged` can't see a squash, so the key stays set until you clear it with `/cad-config git.integration_branch_name=null`. User-global config cannot set it, because that value would name every repository's branch.
 
 ### `git.release_branch_name`
 
@@ -83,13 +83,13 @@ Base branch for new work. `null` uses the current branch.
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-Create the release tag at landing, on the pulled base after the merge is confirmed. It does not govern manifest version bumps. On an agile project this setting doesn't govern the tag: `/cadence:cad-release` makes it, on main's merge commit, and landing makes none.
+Create the release tag at landing, on the pulled base after the merge is confirmed. It does not govern manifest version bumps. On an agile project this setting doesn't govern the tag: `/cadence:cad-release` makes it, on main's merge commit, and landing makes no release tag of its own. Landing's Tag a release option, offered when HEAD is the base, still makes a tag you name.
 
 ### `git.on_land_cleanup`
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-After a successful merge, return to the base branch, pull and remove the merged integration branch.
+After a successful merge, return to the base branch, pull and remove the merged integration branch. On an agile project the branch it removes is the release branch, and only when git lists it as merged into the base.
 
 ### `git.issue_check`
 
@@ -125,7 +125,7 @@ The confirmed Forgejo web/API hostname, optionally with a port. It is asked sepa
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and before a merge into a protected branch. It counts only when both the repository and user-global configuration set it to `true`; with either one unset the hook works as before. New projects get the repository half from the config template, so setting the user-global half turns those two rails off there. Existing projects keep them until both halves are set.
+Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. It counts only when both the repository and user-global configuration set it to `true`; with either one unset the hook works as before. A project set up by `/cadence:cad-new-project` or `/cadence:cad-adopt` gets the repository half from the config template, so setting the user-global half turns those two rails off there. `/cadence:cad-agile` doesn't copy the template, so a new agile project doesn't get it. Existing projects keep them until both halves are set.
 
 ### `git.auto_close`
 

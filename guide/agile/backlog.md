@@ -27,7 +27,7 @@ A run makes one move, then shows the new order. To take an item out of the order
 
 A drop takes one item, never a story. The dropped item's ID is never used again.
 
-A move or a drop is committed, unless records are kept local. Order the backlog through this command and never edit `.planning/agile/backlog.json` by hand.
+A move or a drop is committed, unless records are kept local, and on a protected branch Cadence asks first, as it does for [the epic's commit](start.md#what-the-run-leaves). Order the backlog through this command and never edit `.planning/agile/backlog.json` by hand.
 
 ## Add an item
 
@@ -53,7 +53,7 @@ Refinement runs on the release branch. The first time, Cadence makes that branch
 4. A story sized L is split before it is written.
 5. The approved stories move to ready and are committed, unless records are kept local. The run ends there.
 
-A story the build held comes back through refinement, which splits it or corrects it before it is ready again.
+A story the build held stays ready, with the reason it was held on its record, and sprint planning doesn't offer it. Once its sprint's review sends it back, a later refinement takes it up: it splits the story, or, when only its `files` fell short, adds the missing files and lifts the hold. A hold whose fix needs no split can also be lifted during the sprint, as [Build the sprint](build.md#a-held-story) describes.
 
 ## Next
 

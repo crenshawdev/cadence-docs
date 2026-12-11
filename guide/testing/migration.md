@@ -1,5 +1,7 @@
 # Existing projects and migration
 
+This page describes migration as the old path does it. On the agile path, `/cadence:cad-agile` offers the testing policy during setup, and no step plans the task that installs a missing CI gate.
+
 Updating Cadence doesn't silently accept a testing policy for every repository. With `testing.scope` unset, the project keeps its previous behavior.
 
 To adopt the policy in a project already using Cadence:

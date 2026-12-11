@@ -18,7 +18,7 @@ Before it asks, Cadence prints the sprint from its records:
 - The done-when lines, each under the backlog item it belongs to.
 - Each story with what it delivers and its status. Under it come its acceptance lines, each with its ruling and what its check showed, and its hold reason when it is held.
 - The stories that aren't done, named together as what the sprint doesn't deliver as it stands.
-- The review findings of each story and of the sprint, each with its file and line, its severity, its claim and its mark. A finding a fix closed reads fixed, with the commit that closed it. A finding the sprint's review holds reads deferred and is printed as open. A story with no review record is said to have none, never that it had no findings.
+- The review findings of each story and of the sprint, each with its file and line, its severity, its claim and its mark. A finding a fix closed reads fixed, with the commit that closed it. A finding the sprint's review holds reads deferred and is printed as open. An advisory review's findings are printed as raised and not ruled on. A review that ran with no recorded outcome is printed as one that ran and was never settled. A story with no review record is said to have none, never that it had no findings.
 
 ## The question
 
@@ -56,11 +56,11 @@ A held story is named in this question: it can't be built in this sprint while i
 
 Cadence asks which stories aren't right, by their IDs from what it showed. Every story that isn't done goes back whatever you answer, and so does any story that builds on one you named. An ID the sprint doesn't list is named back to you and asked for again, and nothing is written until the list stands.
 
-Cadence records the outcome, commits it as `docs: review sprint <N>` unless records are kept local, and lands the stories that stay on a landing branch. It runs the suite there, merges the landing branch into the release branch and commits the records as `docs: send sprint <N> back`. The report names the stories that landed and the merge commit, and the stories that went back, which wait at the top of the backlog as ready. A held story is named as held, and refinement is where its hold is settled. The sprint's branch is deleted, and the sprint stays in review as sent back.
+Cadence records the outcome, commits it as `docs: review sprint <N>` unless records are kept local, and lands the stories that stay on a landing branch. It runs the suite there, merges the landing branch into the release branch and commits the records as `docs: send sprint <N> back`, unless records are kept local. The suite is the command `workflow.test_command` names, which only your user-global config can set and which has no default. While it's unset, the landing stops before the suite runs, and once you set it `/cadence:cad-next` takes the landing up. The report names the stories that landed and the merge commit, and the stories that went back, which wait at the top of the backlog as ready. A held story is named as held, and refinement is where its hold is settled. The sprint's branch is deleted, and the sprint stays in review as sent back.
 
 Two things can stop the landing, and each puts one question to you:
 
-- **A collision.** The landing's picks and the release branch both changed the same lines. Cadence prints the files and asks who fixes it. An agent cherry-picks the picks, settles those files and commits, and its fix is reviewed before the landing goes on. Or you fix it, and Cadence prints the git lines that redo the picks by hand. Either way, `/cadence:cad-next` takes the landing up once it is settled.
+- **A collision.** The landing's picks and the release branch both changed the same lines. Cadence prints the files and asks who fixes it. An agent cherry-picks the picks, settles those files and commits, and its fix is reviewed before the landing goes on in the same run. Or you fix it, and Cadence prints the git lines that redo the picks by hand. When you fix it, or when the agent's run ends on a pick left open, a review that holds the landing or a refusal, `/cadence:cad-next` takes the landing up once it is settled.
 - **A failed suite.** Cadence prints the end of the suite's output and asks whether to run the suite again or drop the landing. Dropping it removes the landing branch and asks you to choose again between sending stories back and fixing inside the sprint.
 
 When the release branch or the sprint's branch changed under the landing, Cadence drops it and starts it again. A sprint's branch that gained commits you never saw in review is asked about first, with "Start again" and "Stop".
@@ -73,7 +73,7 @@ On approval the sprint goes back to building with the fix stories last, and its 
 
 ## A run that stops
 
-A run that stops partway is taken up by the next `/cadence:cad-next` from where it stopped. A sprint accepted whose merge didn't finish is merged without asking again, and a sent-back sprint whose landing didn't finish goes on from its next landing step without asking which choice again, unless its landing was dropped, which asks both choices again. A sprint whose review has finished is told so, and the run ends.
+A run that stops partway is taken up by the next `/cadence:cad-next` from where it stopped. A sprint accepted whose merge didn't finish is merged without asking again, and a sent-back sprint whose landing didn't finish goes on from its next landing step without asking which choice again, unless its landing was dropped or never started, which asks both choices again. A sprint whose review has finished is told so, and the run ends.
 
 ## Next
 

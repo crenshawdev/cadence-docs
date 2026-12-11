@@ -28,7 +28,7 @@ Store model IDs and credential-file paths in configuration, never API keys. Cred
 
 `review.mode` controls how reviewers combine at the `blocking` and `deferred` gates. An `advisory` review reports its findings as raised, and a gate set to `adjudicated` requires adjudication regardless of the mode. The one exception is the blocking risk review, `risk_surface` at `blocking`, when it runs as a workflow: it runs every reviewer with a checker per reviewer whatever the mode says.
 
-Under `adjudicated`, the reviewers run as agents of one workflow, and one checker agent per reviewer checks that reviewer's findings. The main session still merges the results, groups findings that share a root cause and runs your triage. The blocking risk review, `risk_surface` at `blocking`, runs as that workflow too, and a surviving blocker or high still stops the run. A plan review of a phase with more than one plan gives each plan its own reviewer, plus one lighter reviewer that checks the plans fit together, while a cross-model provider is still called once over all of them. A workflow burns usage faster than one session doing the same review. When Claude Code's `Workflow` tool isn't available, the main session checks each finding itself.
+At the `adjudicated` gate, the reviewers run as agents of one workflow, and one checker agent per reviewer checks that reviewer's findings. The main session still merges the results, groups findings that share a root cause and runs your triage. The blocking risk review, `risk_surface` at `blocking`, runs as that workflow too, and a surviving blocker or high still stops the run. A plan review of a phase with more than one plan gives each plan its own reviewer, plus one lighter reviewer that checks the plans fit together, while a cross-model provider is still called once over all of them. A workflow burns usage faster than one session doing the same review. When Claude Code's `Workflow` tool isn't available, the main session checks each finding itself.
 
 Triage shows each survivor with what breaks, why it matters, what is still uncertain and a recommendation. Ask for any survivor and you also get what triggers it and what proves it. The review file holds all six. A finding the check could neither prove nor refute shows as suspected, with the next check that would settle it.
 
@@ -46,7 +46,7 @@ Waiving a surface's routing floor withholds those plan-time effects for that sur
 
 **Allowed values:** `"single"`, `"panel"`, `"adjudicated"`.
 
-`single` uses the first available reviewer. `panel` combines and deduplicates findings. `adjudicated` runs reviewers independently, then checks each finding against the cited code before merging survivors. The check is one checker agent per reviewer, or one main-session pass when the `Workflow` tool isn't available.
+`single` uses the first available reviewer. `panel` combines and deduplicates findings. `adjudicated` runs reviewers independently, then checks each finding against the cited code before merging survivors. The check is one checker agent per reviewer only when the review runs as a workflow: at the `adjudicated` gate, at `/cadence:cad-verify`'s review or at a blocking `risk_surface` review, with the `Workflow` tool available. Everywhere else, a `blocking` gate on another trigger and every `deferred` gate included, the main session checks the findings itself, even with the tool.
 
 The mode shapes the `blocking` and `deferred` gates. An `advisory` review reports its findings as raised, a gate set to `adjudicated` always checks each finding, and a blocking `risk_surface` review that runs as a workflow runs every reviewer with a checker per reviewer whatever the mode says.
 
@@ -238,7 +238,7 @@ Requested external-provider reasoning effort for reviewing a plan's committed di
 
 **Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a detected risk-surface match. Gate values are explained above.
+Consequence of reviewing a detected risk-surface match. Gate values are explained above. On the agile path a story's risk-surface review is `blocking` whatever this key holds, and `off` doesn't skip it.
 
 ### `review.triggers.risk_surface.tier`
 

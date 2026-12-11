@@ -4,8 +4,8 @@ Cadence's methodology descends from [GSD ("Get Shit Done")](https://github.com/o
 
 **Provenance.** Figures below are counted from GSD at commit `d010ea1` (2026-07-10)
 and Cadence at the same date, except the Agents and Skills rows, whose
-Cadence cells were re-counted (Skills on 2026-08-19, Agents on 2026-10-04) so
-they agree with the counts `README.md` publishes. They are reproducible: clone both trees and re-run the
+Cadence cells were re-counted (Skills on 2026-08-19, Agents on 2026-10-04).
+They are reproducible: clone both trees and re-run the
 counts (`find`/`wc` over `agents/`, `skills/`, `gsd-core/workflows/`, `*.md`).
 
 ## The distance

@@ -1,6 +1,7 @@
 # Why /cad-execute is shaped this way
 
-Companion to `cadence-core/workflows/execute.md`. **Not read at runtime** - no
+Companion to `cadence-core/workflows/execute.md` and the three section files it
+reads at the step that needs them. **Not read at runtime** - no
 workflow, skill or agent loads this file, and it is outside every budgeted
 prose surface (`weight.mjs` measures `cadence-core/workflows/*.md` top-level
 only).
@@ -9,7 +10,10 @@ Read it before EDITING that workflow. Every step below survived a measured
 failure or a rejected alternative, and a step removed for looking redundant
 takes its failure back with it.
 
-Anchors match the step names in the workflow.
+Anchors match the step names in the workflow. The `execute_sequential` sections
+from the risk-check seam call through the diff trigger's default explain
+`execute-review.md`, which that step reads. `handle_checkpoint` is in
+`execute-checkpoint.md`, and `summary` and `state` are in `execute-close.md`.
 
 ---
 
@@ -29,7 +33,7 @@ branch question and written a lifecycle event for a run that never happens.
 ## locate - why the replay stop is here and not in derivePhases
 
 A phase whose plans all committed but whose `SUMMARY.md` never landed derives
-`planned` (`bin/planning/core.mjs:191-206` reads artifacts, and committed work
+`planned` (`bin/planning/core.mjs:162-175` reads artifacts, and committed work
 moves nothing), so the `executed`/`complete` refusal above never fires and the
 next run re-dispatches finished work.
 
