@@ -18,6 +18,7 @@
 - [The sprint review](agile/review.md)
 - [The retrospective](agile/retrospective.md)
 - [Release](agile/release.md)
+- [Switch or convert a project](agile/switching.md)
 
 # Working with Cadence
 
