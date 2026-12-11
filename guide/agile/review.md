@@ -79,5 +79,5 @@ A run that stops partway is taken up by the next `/cadence:cad-next` from where 
 
 `/cadence:cad-next` takes the next step, and which step it is depends on how the review ended:
 
-- **Accepted** or **sent back**: the retrospective.
+- **Accepted** or **sent back**: the [retrospective](retrospective.md).
 - **Fixed inside**: the [build](build.md). The sprint comes to its review again once its fix stories are done.
