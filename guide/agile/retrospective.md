@@ -60,4 +60,4 @@ A run that stops partway is taken up by the next `/cadence:cad-next`, which writ
 
 The next `/cadence:cad-next` goes back to [refinement](backlog.md) or to [sprint planning](sprint-planning.md).
 
-A release is cut whenever you decide to, with `/cadence:cad-release`.
+A release is cut whenever you decide to, with `/cadence:cad-release`, as the [release page](release.md) describes.

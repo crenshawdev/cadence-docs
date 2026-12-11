@@ -17,6 +17,7 @@
 - [Build the sprint](agile/build.md)
 - [The sprint review](agile/review.md)
 - [The retrospective](agile/retrospective.md)
+- [Release](agile/release.md)
 
 # Working with Cadence
 
