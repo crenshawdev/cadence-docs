@@ -500,6 +500,136 @@ and the restraint is as load-bearing as the feature.
 
 ---
 
+## The agile path shares the contracts and changes what runs around them
+
+`cadence-core/workflows/next.md`
+
+The agile path takes work through a backlog, stories cut from it, sprints that
+build the stories, and a review, a retrospective and a release that close them.
+The sections from here to the next rule say what its commands enforce. They do
+not describe a second set of contracts, because the path has none.
+
+**Both paths share the contracts.** The build plans a story under the planner's
+rules, dispatches the same `cad-executor` and `cad-verifier`, and fires the same
+review triggers that the sections above describe, so none of those rules is
+written twice. The agile path's own rules sit around them: what a sprint is
+made of, how the next step is chosen, who writes the records, and where a human
+decides.
+
+**Only the agile path has these rules:**
+
+- **`/cad-next` takes one step a run.** Each agile workflow ends its run and
+  starts no other step, so every step stops where its records are written and
+  committed, and the next `/cad-next` reads them again.
+- **One read-only call names the step.** `cadence-core/bin/agile.mjs` answers
+  `step` from the records alone, and the run acts on the answer and never on its
+  own reading of them. An open sprint comes first, the lowest number when
+  several are open, and it answers build, review or retrospective by where the
+  sprint stands. With none open, a ready story that can be planned answers
+  sprint planning, and an item, a backlog story or a ready story that can't be
+  planned answers refinement. Otherwise nothing is waiting. A project with a
+  setup question unanswered is refused instead, naming each, since no step after
+  the setup asks one.
+- **A script makes every write to the agile records.** The model edits no agile
+  file itself: it hands the script a payload and prints what the answer says.
+  A refused call wrote nothing, so a stopped run leaves records that are whole,
+  which is the one-writer rule of the State section applied to a longer cast of
+  files.
+- **Each step has a branch.** Refinement, sprint planning and the retrospective
+  run on the release branch, which the script makes from main the first time
+  and reuses after. The build and the review run on the sprint's branch.
+
+---
+
+## Refinement cuts where something is unknown
+
+`cadence-core/workflows/refine.md`
+
+Refinement turns the entries at the top of the backlog into stories in `ready`,
+and the run ends there. The entries it takes are the ones at the top that aren't
+ready: items not yet cut into stories, stories still in backlog status, and a
+ready story whose `held` reason is not empty. The build held that story and a
+sent-back sprint returned it, and sprint planning doesn't offer a held story, so
+refinement is the one step that settles it. Before anything is refined the run
+says how many entries it will take and why, and asks once, since no number is
+fixed in advance.
+
+**A story is cut where something is unknown.** The rule is to cut there, never
+to reach a count, and to stop when the next cut would leave a half not worth
+accepting. A count would produce stories that deliver nothing alone, and a rule
+about unknowns produces stories each of which can be accepted by itself.
+
+**Size is the work held.** A story is S, M or L by the work it holds, never by
+hours or days, and L means split. A story sized L is split by the rule before
+anything is written.
+
+**Nothing is written before the user approves the sizes.** Every proposed story
+is shown with its size and the run asks once, so a size in a record is always
+one the user approved.
+
+**A split never cuts a dependency silently.** For a story already in the
+backlog that is being split, the run shows its `built_on_by` stories beside the
+proposed parts, and the user says which of the new parts each needs. The split
+is made with the `rev` of a `story show` taken right before it. When that
+record differs from the one the user approved against, the parts are drafted
+again and the question is asked again, because a split over a changed story
+would cut a dependency nobody saw.
+
+**A held story is settled from its reason, never from the hold alone.** The
+`held` reason says why the build stopped it, and what it needs follows from
+that:
+
+- One the build found too big is split by the rule above, and the reason says
+  where.
+- One that needs work no story delivers is split into that work and the story as
+  it was, which builds on it.
+- One whose `files` fell short with nothing else wrong isn't split: `story edit`
+  gives it its whole `files` list with the missing paths added, and
+  `story unhold` lifts the hold. It is ready already, so it makes no move.
+
+**A refused call doesn't lose the run.** The stories already written stay, the
+run commits what its earlier calls wrote, and the next `/cad-next` picks up the
+rest from the top. The commit is `docs: refine the backlog`, unless
+`planning.commit_docs` is false.
+
+---
+
+## Sprint planning suggests a set and checks it twice
+
+`cadence-core/workflows/sprint-planning.md`
+
+Sprint planning is the step when a ready story can be planned and no sprint is
+open. It lists the ready stories with their sizes, suggests a set and lets the
+user pick the sprint, and the run ends at a planned sprint.
+
+**The model reads no story record.** The `sprint ready` listing is all it has,
+so a suggestion rests on what the script computed, a dependency problem
+included. A story with a dependency problem is left out of the set.
+
+**The suggested set obeys two rules.** The stories that name an epic all name
+the same one, and no story builds on one that is neither done nor in the set.
+No limit applies to how many stories the set holds.
+
+**A set is checked by the script before anyone sees it.** `sprint ready --set`
+refuses a set that breaks either rule, and the run changes the set to meet what
+the refusal names and checks again. Nothing is shown as suggested until a set
+passes, and when none does the run says why and ends with nothing written. The
+check is made a second time on the pick before the sprint is written, whichever
+option the user took, so a free pick gets the scrutiny a suggestion got. The
+epic written is the one that second answer names, never the suggestion's.
+
+**A set's size is a count.** It is how many S stories and how many M stories the
+set holds, with no total and no score, so no figure stands in for how much work
+the sprint is.
+
+**The free pick takes only IDs the listing holds.** An ID outside it is named,
+the run says it isn't in the listing, and it ends with nothing written. A pick
+of zero stories ends the run the same way. Nothing is written until the user
+answers, and then `sprint add` makes the sprint and the run commits
+`docs: plan sprint N`, unless `planning.commit_docs` is false.
+
+---
+
 ## Nothing silently passes
 
 The thread connecting every subsystem above.
@@ -680,3 +810,5 @@ codebase; omissions still need a human.
 | Branch guard and publish seam | `cadence-core/references/git-guard.md` and `cadence-core/references/git-publish.md` |
 | State, config, reporting conventions | `cadence-core/references/conventions.md` |
 | Prose-against-code lint and byte budgets | `cadence-core/bin/self-verify.mjs` |
+| Refinement: the splitting rule, approved sizes, held stories | `cadence-core/workflows/refine.md` |
+| Sprint planning: the suggested set and its two checks | `cadence-core/workflows/sprint-planning.md` |
