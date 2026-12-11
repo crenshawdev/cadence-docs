@@ -208,6 +208,14 @@ Requested external-provider reasoning effort for reviewing a written plan. The C
 
 Consequence of reviewing a per-task diff. Gate values are explained above.
 
+### `review.triggers.diff.when`
+
+**Default:** `"per_plan"` · **Type:** enum · **Scope:** repository or user-global.
+
+**Allowed values:** `"per_plan"`, `"phase_end"`.
+
+When the diff review runs. `per_plan` reviews after each plan's commits. On the agile path that is the review after each story's build, inside the build. `phase_end` skips those and runs one review after the last plan, from the phase's oldest recorded start to HEAD, and needs no other setting turned off. On the agile path it is one review at the sprint's review, over the sprint's branch from where it left the release branch to its tip. Any value but `phase_end` means `per_plan`. The diff review's gate, tier and effort are separate settings.
+
 ### `review.triggers.diff.tier`
 
 **Default:** `"cheap"` · **Type:** enum · **Scope:** repository or user-global.
