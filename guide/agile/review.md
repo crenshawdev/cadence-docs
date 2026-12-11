@@ -8,7 +8,7 @@ The sprint review shows what the sprint delivered and asks you whether it is acc
 
 `/cadence:cad-next` takes the review once every story that can be built is done. That includes a sprint whose only stories left are held or build on a held one. The run is on the sprint's branch and switches to it first if you're elsewhere. It moves a building sprint to in-review, once.
 
-With `review.triggers.diff.when` at `phase_end`, one diff review runs over the sprint's branch first, before anything is shown. At any other value the build already reviewed each story, and nothing runs here. The risk reviews stay with each story's build. [Review findings](../working/reviews.md) describes the reviews themselves. Under a `blocking` gate a failing review holds the sprint, and under an `adjudicated` gate so do the findings you pick to fix. The run makes no fix itself: a fix is a fix story, as the section on fixing inside the sprint describes.
+With `review.triggers.diff.when` at `phase_end`, one diff review runs over the sprint's branch first, before anything is shown. At any other value the build already reviewed each story, and nothing runs here, unless a setting changed after the build and left a done story with commits and no diff review of this sprint, with the gate at `deferred`, `blocking` or `adjudicated`. Then the run fires one over the whole sprint, as at `phase_end`, and says which stories had none. The risk reviews stay with each story's build. [Review findings](../working/reviews.md) describes the reviews themselves. Under a `blocking` gate a failing review holds the sprint, and under an `adjudicated` gate so do the findings you pick to fix. The run makes no fix itself: a fix is a fix story, as the section on fixing inside the sprint describes.
 
 ## What the run shows
 
@@ -31,7 +31,7 @@ Review: Is sprint <N> accepted, or is something not right? Nothing more is writt
 - **Accepted.** The sprint is what you wanted.
 - **Something isn't right.** You'll say what.
 
-The question isn't asked when the sprint can't be accepted as it stands. That is the case when any story isn't done, and when the sprint's diff review holds findings under a `blocking` or `adjudicated` gate. Cadence names the stories or findings, says sprint N can't be accepted while they stand, and goes to "Something isn't right". When the sprint's diff review settled but its record can't be read, Cadence names the file, says the sprint can't be accepted yet and ends with nothing written. Repair or remove the file, and the next run fires the review again.
+The question isn't asked when the sprint can't be accepted as it stands. That is the case when any story isn't done, and when the sprint's diff review holds findings under a `blocking` or `adjudicated` gate. Cadence names the stories or findings, says sprint N can't be accepted while they stand, and goes to "Something isn't right". Under a `blocking` or `adjudicated` gate, when the sprint's diff review settled but its record can't be read, Cadence names the file, says the sprint can't be accepted yet and ends with nothing written. Repair or remove the file, and the next run fires the review again. At `deferred`, `advisory` and `off` the question is still asked.
 
 ## Accepted
 
