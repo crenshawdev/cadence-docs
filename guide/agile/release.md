@@ -24,6 +24,10 @@ Which version is this release? It is used exactly as you type it, as the release
 
 Cadence suggests none and derives none from a tag, a manifest or an earlier release. A version with a space or a single quote in it, or no text at all, is refused, and Cadence asks again.
 
+A version git won't take as a tag, or one that is already a tag or a folder under `.planning/agile/releases/`, is refused too, and then the run ends with nothing written. A version starts with a letter or a digit, holds only letters, digits and `.`, `_`, `+` and `-`, is at most 64 characters long, holds no `..`, and doesn't end in `.` or `.lock`.
+
+`/cadence:cad-release` doesn't change `.claude-plugin/plugin.json`, `package.json` or `CHANGELOG.md`. Set the version and write the changelog entry yourself, and commit them on the release branch before you run it.
+
 ## The release branch, the merge and the tag
 
 The release happens in this order:
@@ -32,6 +36,8 @@ The release happens in this order:
 2. Cadence switches to main and merges the release branch into it.
 3. It tags the merge commit with the version you typed.
 4. It starts the release branch again from main.
+
+Main is the first branch `git.protected_branches` names, `main` unless you've changed it. When that setting names no branch, the run ends before the merge, and the next `/cadence:cad-release` finishes the release once it names one.
 
 When a stopped release is finished and the release branch changed after its record was cut, the record is cut again, once, before the merge.
 
@@ -47,4 +53,4 @@ A refused commit, a switch to main git refuses, a merge that conflicts, a failed
 
 The next `/cadence:cad-release` asks for no version. It says which version was stopped and which step comes next, commits the record if it was written and never committed, and finishes the release from the merge, the tag or the restart of the release branch, whichever is next.
 
-The release ends the agile path. The next `/cadence:cad-next` continues from the backlog.
+After a release the project stays on the agile path, and the next `/cadence:cad-next` continues from the backlog.

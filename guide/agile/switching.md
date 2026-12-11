@@ -95,10 +95,14 @@ Converting makes this:
 - The open release becomes one epic.
 - Each unfinished story becomes an item in the backlog.
 - Each unfinished epic that isn't yet cut into stories becomes an item in the backlog.
-- Finished work is archived at `.planning/agile/_archive-4.5/`, with names and layout unchanged.
+- Each open capture in the old capture file, `.planning/agile/backlog.md`, becomes an item in the backlog.
+- A new `.planning/agile/REQUIREMENTS.md` holds the requirements still open, with the highest ID of each prefix the project used, so a new requirement's ID counts past it.
+- The 4.5.0 to 4.7.0 files are archived at `.planning/agile/_archive-4.5/`, with names and layout unchanged: `epics/`, `releases/`, `release.md`, `project.md`, the old capture file `backlog.md` and the old `REQUIREMENTS.md`.
+
+No new `project.md` is written. `tasks/`, `filed.md` and `declined.md` stay where they are.
 
 If `.planning/agile/_archive-4.5/` is already there, the run refuses and writes nothing. Move that folder aside and run it again.
 
-The conversion is committed as `docs: convert to the agile path`, unless records are kept local. Nothing is pushed. The run reports the epic it made, how many backlog items it made and how many paths it archived.
+The conversion is committed as `docs: convert to the agile path`, unless records are kept local. Nothing is pushed. The run reports the epic it made, how many backlog items it made and how many paths it archived. The run then goes on to add an epic, as after a switch.
 
-A conversion stopped partway is finished by the next `/cadence:cad-agile`.
+A conversion stopped partway is finished by the next `/cadence:cad-agile`. When it stopped before the project was marked as on the agile path, that run asks the Convert question again first, and Convert finishes it.

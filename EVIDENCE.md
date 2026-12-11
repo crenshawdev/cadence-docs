@@ -30,9 +30,10 @@ worth writing down.
   "load in turn one".
 - **reachable** — the eager set plus every `cadence-core/{references,templates,workflows}/<file>`
   the text of the eager files names and that exists on disk. **One hop**, never
-  a transitive closure. Reachable bytes are what the command *may* read at some
-  step, not what it carries from the start; they are not turn-one bytes and are
-  never labelled as such.
+  a transitive closure. Reachable bytes are part of what the command *may* read
+  at some step, not what it carries from the start: a file only the named files
+  name, such as a section file a workflow reads, is not counted, though the
+  command may read it. They are not turn-one bytes and are never labelled as such.
 - **dispatch (per role)** — one `agents/<file>.md` plus the SKILL.md of every
   contract it preloads. These bytes land in a **fresh subagent context**, not in
   the orchestrator's.
@@ -78,11 +79,13 @@ and needs no re-pin.
 
 ## What this file does not carry
 
-No published phase-trace evidence. `.planning/records/trace.jsonl` is written per phase
+No published phase-trace evidence. `.planning/records/trace.jsonl` is written
 by `planning.mjs trace append` and the seam scripts (`route.mjs` writes the
-routing event and, per dispatch site, the bracket's dispatch half),
-and rendered by `/cad-progress --trace`; the intent was to publish one from a
-project that is not Cadence itself.
+routing event and, per dispatch site, the bracket's dispatch half), per phase on
+the old path and per sprint and story on the agile path. `/cad-progress --trace`
+renders an old-path project's; `/cad-progress` refuses an agile project, so
+nothing renders its trace. The intent was to publish one from a project that is
+not Cadence itself.
 
 Checked 2026-08-09 across every project on this machine with a `.planning/`
 directory — `atmos`, `burnrate`, `hindsight`, `jcrenshaw.dev`, `placer`,

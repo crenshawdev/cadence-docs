@@ -12,6 +12,9 @@ The main session coordinates. Subagents do bounded jobs and return results that 
 | Executor | Implement a plan, run checks and record task commits. |
 | Reviewer | Challenge a plan, diff or decision with findings tied to evidence. |
 | Verifier | Work backward from the goal to examine whether it was achieved. |
+| Mapper | Read one module of the repository for the code map while `planning.code_map` is on. |
+
+On the agile path the planner, plan checker, executor and verifier each take one story per dispatch, and the assumptions analyzer isn't dispatched.
 
 These are separate contexts, not a guarantee that the judgments will be independent or correct. A fresh reviewer can miss a defect or repeat an assumption. Its findings still need grounding in the code, and behavioral claims still need evidence.
 

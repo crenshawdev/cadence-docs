@@ -22,6 +22,10 @@ So there is a second way in:
 A repo that already has code takes the other door: `/cad-adopt` derives
 `.planning/` from the code and the git history instead of from a brief.
 
+The agile path has a door of its own: `/cad-agile` asks its setup questions once,
+then adds an epic, from its own questions or from a Seldon design with
+`--brief <design folder>`.
+
 ## What a good brief answers
 
 Four things, in whatever order and whatever prose the conversation produced:
@@ -104,4 +108,10 @@ no config file.
 
 A project that already exists takes a design through
 `/cad-phase add --brief <design folder>`, which adds the design's requirements
-and phases after the ones it has.
+and phases after the ones it has. `/cad-phase` refuses a project on the agile
+path.
+
+On the agile path the design goes in through `/cad-agile --brief <design folder>`,
+which makes it one epic: the design's title is its name, the brief's Solution
+section its outcome, and each section of `epics.md` one item, in order. A design
+with a problem in it, or one already added, is refused with nothing written.

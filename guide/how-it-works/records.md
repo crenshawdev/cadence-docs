@@ -16,11 +16,16 @@ An agile project keeps its records under `.planning/agile/`:
 | `.planning/agile/sprints/<N>/sprint.json` | A sprint's record. |
 | `landing.json` and `landing-suite.log`, beside `sprint.json` | A landing's working file and what the last run of its test command printed. Git ignores both. |
 | `retro.json`, beside `sprint.json` | The sprint's retrospective, written once. |
+| `sprint.json.records/`, beside `sprint.json` | What the reviews of the whole sprint leave, such as the diff review at the sprint's review. |
+| `sprint.json.left-behind/`, beside `sprint.json` | The sprint's own held findings and their review files, which a send-back moves here because they were about the sprint's branch, which is gone. No queue read lists them. |
 | `.planning/agile/rules.json` | The standing rules. Only a retrospective's promotion writes it. |
 | `.planning/agile/releases/<version>/` | A release's record, which its notes are rendered from. One folder per version. |
 | `.planning/agile/declined.md` | The findings the project's reviews raised and you said no to. |
 | `.planning/agile/filed.md` | The findings the project's reviews filed as issues. |
 | `.planning/agile/tasks/` | Each task's own folder. On an agile project every `/cadence:cad-task` is an urgent fix. |
+| `.planning/agile/spikes/<slug>/SPIKE.md` | A `/cadence:cad-spike` experiment's question, criteria, observed results, verdict and recommendation. |
+| `.planning/agile/debug/<slug>.md` | A `/cadence:cad-debug` investigation's symptom, hypotheses, observations and resolution, which a resume after `/clear` reads. |
+| `.planning/agile/pending.json` | The journal a write that spans several files keeps while it runs. When the write is interrupted, the next agile call finishes it before anything else. |
 
 Order the backlog through `/cadence:cad-backlog` and never edit `backlog.json` by hand. The [agile section](../agile/start.md) says which step writes each record, and [release](../agile/release.md) covers the release records.
 

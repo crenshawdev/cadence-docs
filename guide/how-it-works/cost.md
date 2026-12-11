@@ -11,7 +11,7 @@ Cadence gives you separate choices for role models, effort, review gates and ext
 /cadence:cad-report --all
 ```
 
-The report brings together dispatch costs and recorded outcomes. Use `/cadence:cad-suggest` when you want configuration suggestions tied to that evidence. It proposes changes; it doesn't apply them itself.
+The report brings together dispatch costs and recorded outcomes. Use `/cadence:cad-suggest` when you want configuration suggestions tied to that evidence. It proposes changes; it doesn't apply them itself. `/cadence:cad-report` and `/cadence:cad-suggest` are old-path commands, and both refuse an agile project.
 
 The trace can be incomplete, and a reported cost is only as good as the data available for that dispatch. Treat gaps as gaps.
 

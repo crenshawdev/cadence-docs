@@ -6,7 +6,7 @@ You accept it for the project. Planning, implementation, review, debugging, cove
 
 ## Set it up
 
-New-project setup and adoption offer a recommendation before the roadmap. For a project already using Cadence, run:
+New-project setup and adoption offer a recommendation before the roadmap, and `/cadence:cad-agile` offers one with its setup questions on its first run. For a project already using Cadence, run:
 
 ```text
 /cadence:cad-config --testing
@@ -38,6 +38,6 @@ Required acceptance criteria stay required. Cadence can't make one optional beca
 
 ## Publishing is a separate choice
 
-Accepting the policy doesn't authorize a push. The `--testing` command asks separately whether verification may publish the current non-protected branch so GitHub Actions can run. Setup leaves that authorization off.
+Accepting the policy doesn't authorize a push. The `--testing` command asks separately whether the old path's `/cadence:cad-verify` may publish the current non-protected branch so GitHub Actions can run. Setup leaves that authorization off.
 
 See [required CI jobs](ci.md) for what happens when a check needs CI and the branch hasn't been published.

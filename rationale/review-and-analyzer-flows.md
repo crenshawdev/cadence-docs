@@ -23,9 +23,11 @@ flowchart TD
   planreview --> execute["/cad-execute"]
   execute --> codereview["Diff and risk reviews"]
   execute --> verify["/cad-verify: its always-triaged fire"]
+  nextcmd["/cad-next"] --> buildreview["A build's plan, risk and diff reviews"]
   planreview --> panel["Review panel flow"]
   codereview --> panel
   verify --> panel
+  buildreview --> panel
   panel --> triage["Triage: the user picks what to act on"]
 ```
 
@@ -39,14 +41,16 @@ John's call: "i'm thinking the one agent for analyzer".
 
 ## Review panel flow
 
-The branch is the gate being `adjudicated`, or `/cad-verify`'s always-triaged fire, and then the `Workflow` tool. `off`, `advisory`, `deferred` and `blocking` keep today's path, `risk_surface` at `blocking` included. They end on their own path and never reach the record and triage steps below.
+The branch is the gate being `adjudicated`, or `/cad-verify`'s always-triaged fire, and then the `Workflow` tool. `off`, `advisory`, `deferred` and `blocking` keep today's path, except `risk_surface` at `blocking`, which runs the workflow when the tool is available and then takes the blocking gate in place of triage. They end on their own path and never reach the record and triage steps below.
 
 ```mermaid
 %%{init: {'theme':'dark'}}%%
 flowchart TD
   fire["fire(trigger), steps 1 to 3"] --> resolve["Main session: route.mjs resolve gives gate, reviewers, tier and effort"]
   resolve --> gate{"Gate is adjudicated, or the always-triaged fire from /cad-verify?"}
-  gate -->|no| gatepath["Today's path for that gate, with no triage step after it"]
+  gate -->|no| riskgate{"risk_surface at blocking, with the Workflow tool available?"}
+  riskgate -->|no| gatepath["Today's path for that gate, with no triage step after it"]
+  riskgate -->|yes| riskflow["The workflow script runs, then the review file is written and the blocking gate holds a blocker or high survivor until a fix or an override, with no triage step"]
   gate -->|yes| available{"Workflow tool available?"}
   available -->|no| oldpath
   available -->|yes| payload["Main session composes each provider payload"]
@@ -113,7 +117,7 @@ Triage answers stay advisory. The recommendation preselects nothing, NONE stays 
 
 ## Cost
 
-An agent checking findings costs far more tokens than the main session opening the file, per `.planning/spikes/per-finding-agent-cost/SPIKE.md`. It was chosen on technical grounds: independence from the session running the work, schema-enforced output and a smaller main session. It began as one agent per finding, which also kept findings apart from each other. Each of those agents read the same artifact again, so one checker now takes all of a reviewer's findings and is told to judge each on its own evidence. A checker that dies leaves all of that reviewer's findings for the main session.
+An agent checking findings costs far more tokens than the main session opening the file, per `.planning/_archive-old-path/spikes/per-finding-agent-cost/SPIKE.md`. It was chosen on technical grounds: independence from the session running the work, schema-enforced output and a smaller main session. It began as one agent per finding, which also kept findings apart from each other. Each of those agents read the same artifact again, so one checker now takes all of a reviewer's findings and is told to judge each on its own evidence. A checker that dies leaves all of that reviewer's findings for the main session.
 
 ## The minimalism review
 

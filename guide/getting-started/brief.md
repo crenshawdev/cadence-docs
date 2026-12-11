@@ -1,5 +1,7 @@
 # Bring a design brief
 
+This page describes the old path. On the agile path, start at [Start the agile path](../agile/start.md), where a finished Seldon design becomes one epic through `/cadence:cad-agile --brief <design folder>`, which takes a design folder and no brief file.
+
 You may have already spent an evening working through the idea. Save what you settled and let Cadence start there.
 
 ```text
