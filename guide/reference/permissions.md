@@ -19,7 +19,7 @@ The key comes from the environment first. When the variable isn't set, `cadence-
 
 - `review` sends the review instruction and the artifact under review, a plan or a diff, after credential redaction. It runs when a review gate fires with that provider in the reviewer set, and at `/cadence:cad-decision-review`.
 - `consult` sends a short description of a dead end, the goal, what was tried and the exact failing signal, after the same redaction. It runs only with `review.consult.enabled` true, and only after you say yes to an offer that names the provider and model. `/cadence:cad-debug`, `/cadence:cad-execute` and `/cadence:cad-plan` make that offer.
-- `detect-models` sends no project content, only the key as the request's credential, to list the provider's models when you run `/cadence:cad-config --review`.
+- `detect-models` sends no project content, only the key as the request's credential, to list the provider's models. It runs when you run `/cadence:cad-config --review` or take the offer of provider setup from that command's menu or walk, which detects all four providers, and in `/cadence:cad-agile`'s setup when no config layer has answered `review.reviewers` yet, which detects `openai`, `gemini` and `deepseek` to offer the Reviewers question.
 
 Redaction catches a credential by its shape, not by a list of known prefixes, and it picks its rules by file. In a diff, a config file (a name starting `.env`, `*.yml`, `*.yaml`, `*.toml`, `*.ini`, `*.cfg`, `*.conf`, `*.properties`, `.npmrc`, `.netrc`, `Dockerfile` or `*.sh`) loses every credential-shaped name and value, its YAML `env:` spelling and a `|` block under a credential name included, and a quoted value that spans lines goes as one mark. Every other file, and the review instruction or consult text, loses four shapes, each on one line: an env assignment like `OPENAI_API_KEY=...` with a literal value, a URL's userinfo, an `Authorization: Bearer` header, and a quoted `"api_key"` pair. Everything else, ordinary code included, goes out as written. A bare key sitting in a diff with nothing naming it goes out as written too, so don't point a reviewer at a secrets file.
 
@@ -29,15 +29,16 @@ Every forge write goes through your own `tea`, `gh` or `glab`, signed in as you:
 
 - `repo create --private`, once, at `/cadence:cad-new-project` or in the setup of `/cadence:cad-agile`, after you confirm the owner and name;
 - `issue create`, with an `issue list` first to find a duplicate, when you send a review finding to the tracker instead of fixing it now;
-- PR or MR create and merge at `/cadence:cad-land`, when you pick that arm, or unattended when `git.auto_close` is true in both the repository's config and your user-global config.
+- PR or MR create and merge at `/cadence:cad-land`, when you pick that arm, or unattended when `git.auto_close` is true in both the repository's config and your user-global config. On GitHub and GitLab the merge also deletes the request's source branch on the forge (`gh pr merge --delete-branch`, `glab mr merge --remove-source-branch`).
 - under an accepted testing policy, `gh api` reads the check runs of one commit, and `/cadence:cad-verify` pushes a non-protected branch so those jobs can run, only when `cadence.publishForVerification` is true in the repository's `.git/config`.
 
 ## Optional MCP tool
 
 Context7 is used when it's installed and skipped when it's not, and Cadence doesn't install it. Without Context7, `/cadence:cad-decision-review` checks library and API claims against the installed package source, the lockfile or vendored docs, and lists every claim it couldn't check.
 
-## The two hooks that watch
+## The three hooks that watch
 
+- `git-guard` runs before each Bash call, inside a Cadence project only. It reads the project's config, your user-global config and the repository's git settings, and writes nothing. What it asks about or refuses is under "Shell commands" below.
 - `subagent-trace` reads the stopped subagent's own transcript, the file the host keeps for that agent, to price the dispatch in `.planning/records/trace.jsonl`.
 - `read-trace` logs the path of each project file a tool call opens to `.planning/records/reads.jsonl`. Paths only, never contents. A file inside the plugin is recorded relative to the plugin, and any other path outside the project is recorded only as `outside`.
 
@@ -58,9 +59,11 @@ What Cadence writes outside your repository:
 - `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when a setup interview or `/cadence:cad-config` saves a machine-wide answer;
 - `CAPTURE.md` beside that config, from `/cadence:cad-capture --cadence`;
 - the `worktree.baseRef` key, merged into `.claude/settings.json` or `~/.claude/settings.json`, only after you pick the file at `/cadence:cad-config`;
-- scratch directories from `mktemp` under `TMPDIR`, or `/tmp` when it's unset.
+- scratch directories from `mktemp` under `TMPDIR`, or `/tmp` when it's unset;
+- scratch directories the scripts make under the system temp directory and remove when done: `config.mjs preview` copies your repository and user-global configs into one to try a change on, and, when your commits are signed, `/cadence:cad-agile`'s check that git can sign here makes another;
+- a temporary file beside each write to your user-global config or to `CAPTURE.md`, renamed into place, and a `CAPTURE.md.lock` file beside the queue while `/cadence:cad-capture --cadence` appends.
 
-What it reads outside it: your user-global config, the host's workflow run file under the session directory and, for a review workflow, the run's journal beside it (`subagents/workflows/<run id>/journal.jsonl`, the findings and rulings with the full text each reviewer and checker returned, read-only and kept on this machine), `providers.env` or the `review.key_file` file during a provider call, and `~/.claude/settings.json` and the platform's `managed-settings.json` to learn `worktree.baseRef` before running plans in parallel worktrees, and an executor's brief from a scratch directory the run made.
+What it reads outside it: the plugin's own files under `CLAUDE_PLUGIN_ROOT`, your user-global config, the host's workflow run file under the session directory and, for a review workflow, the run's journal beside it (`subagents/workflows/<run id>/journal.jsonl`, the findings and rulings with the full text each reviewer and checker returned, read-only and kept on this machine), `providers.env` or the `review.key_file` file during a provider call, and `~/.claude/settings.json` and the platform's `managed-settings.json` to learn `worktree.baseRef` before running plans in parallel worktrees, and an executor's brief from a scratch directory the run made.
 
 ## Shell commands
 
@@ -69,7 +72,8 @@ No Cadence command lists `Bash` in `allowed-tools`, so every shell command a wor
 - Cadence's own scripts, as `node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/<script>.mjs"`;
 - `git`, and in `/cadence:cad-land` the forge CLI, `gh`, `glab` or `tea`;
 - scratch lines that make a directory with `mktemp -d` and read it back with `node -e`;
-- `workflow.test_command` or a detected test runner during execution, task work, coverage and verification, experiment code in `/cadence:cad-spike`, and reproductions in `/cadence:cad-debug`.
+- `workflow.test_command` or a detected test runner during execution, task work, coverage and verification, experiment code in `/cadence:cad-spike`, and reproductions in `/cadence:cad-debug`;
+- `workflow.test_command` again at a sprint's landing in `/cadence:cad-next`, where `agile.mjs sprint landing-suite` starts it through the platform's shell from the repository's top, inside that one `node` call.
 
 To stop the prompts, add rules for the commands you trust with `/permissions`. The unattended `/cadence:cad-milestone` into `/cadence:cad-land` chain stops at the first command your settings don't approve, so set those rules before you turn on `git.auto_close`.
 
