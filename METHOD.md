@@ -770,6 +770,116 @@ commit and the story's next close would take that commit as its work.
 
 ---
 
+## The sprint review asks the human once and recommends nothing
+
+`cadence-core/workflows/review.md`
+
+The Review section above covers the reviewers. This one covers the human's
+acceptance of a sprint, which is a decision and not a review: the run shows what
+the sprint delivered, asks whether it is accepted, and carries out the answer. It
+is the body of `/cad-next`'s `review` arm, handed the sprint's number, and every
+call runs in the main tree on the sprint's branch.
+
+### The run asks where the review stands first
+
+Its first call is `sprint standing`, and the run acts on the answer and never on
+its own reading of a record, a branch or the landing file. A run that stopped
+after the outcome was recorded is taken up from where it stopped: an accepted
+sprint whose merge didn't finish is merged without asking again, and a sent-back
+sprint whose landing didn't finish goes on from the call the answer names. The
+user already chose, so nothing is asked twice. One rule answers this for both
+this call and the `step` call, so `/cad-next` and the review never disagree about
+whether a sprint is in review or ready for its retrospective.
+
+### The sprint's diff review fires once, or not at all
+
+With `review.triggers.diff.when` at `phase_end`, one `diff` review fires over the
+sprint's branch before anything is shown, so what the human sees already carries
+it. At any other value, `null` included, the sprint review fires nothing,
+because at `per_plan` the build fired each story's review. The one exception is
+a key changed after the build: with `review.triggers.diff.gate` at `deferred`,
+`blocking` or `adjudicated`, a done story with commits and no `diff` fire of this
+sprint was built at `phase_end` and has no review of its own, so the sprint's
+review covers it and says which stories had none. A review that already settled
+over the same range is not fired again. Risk reviews are not fired here, since
+they stay per story in the build.
+
+The run makes no fix. A blocking fire that fails, or findings the user picks to
+fix under `adjudicated`, hold the sprint, and the findings are written to the
+sprint's records as a queue member and not as an adjudication record, because
+that record refuses a surviving `blocker` or `high` with no fix commit and no fix
+commit exists until a fix story is built. A later fire that settles without
+holding the sprint rules the earlier members under a `blocking` or `adjudicated`
+gate, so a finding a fix story closed
+reads as fixed with its commit.
+
+### What is shown comes from one read-only call
+
+The sprint is printed from the answer of `sprint review` alone, and the model
+opens no record and works nothing out from the backlog or the story files. A
+story with no review record is said to have none, never that it had no findings,
+and a record that could not be read is printed as one that could not be read.
+This is the document's thesis in the human's view: an absent check must never
+read as a passing one.
+
+### The acceptance question is asked once, with no answer recommended
+
+The run puts the question, accepted or something isn't right, once and
+recommends neither, for the reason the Review section gives for its triage: the
+model that ran the build does not also get to decide what the user wanted. It
+isn't asked when the sprint can't be accepted as it stands: a story isn't done,
+or a `blocking` or `adjudicated` gate holds findings, or, under either gate, the
+settled review of the range has a record that can't be read. The run names what stands in the way and goes on to what isn't right,
+except for the unreadable record, where there is nothing to send back or fix and
+the run ends with nothing written until the file is repaired or removed.
+
+**Accepted.** The outcome is recorded and committed on the sprint's branch
+(unless `planning.commit_docs` is false), the
+run switches to the release branch, and the script merges the sprint's branch
+into it. The sprint's branch is not deleted. A merge-back that collides puts no
+question to the user: it is settled on the sprint's branch, where the script
+supplies the backlog, and the run settles no file itself.
+
+**Something isn't right.** What isn't right is the user's to say in their own
+words, and the run takes those words and decides nothing from them. A second
+question, with no recommendation again and asked every time, chooses between
+sending the sprint back and fixing inside it. No setting, earlier answer or
+default answers for the user, even when their words seem to name one. A held
+story is named in the question, with what lifts its hold.
+
+### Send it back lands what stays and returns the rest
+
+The user names the stories that aren't right, every story that isn't done goes
+back whatever they answer, and the script adds any that build on a named one. A
+landing branch takes the picks of the stories that stay, the suite runs on it,
+and the finish merges it into the release branch, with the sprint's branch
+deleted after. The run moves no story and edits no record itself, since the
+finish does both.
+
+Two things put a question to the user. A pick that collides asks who fixes it, an
+agent or the user, and offers no third option such as sending the colliding story
+back. An agent's fix goes through a `diff` review before the landing goes on. A
+suite that fails asks whether to run it again or to drop the landing and choose
+again between the two ways. The run commits nothing on the landing branch and
+fixes nothing there, because a correction made there would land outside every
+story.
+
+### Fix it inside adds a fix story and reopens nothing
+
+The run drafts the fix stories from what the user said and from the findings the
+sprint's review holds, each S or M, with work that would be an L proposed as more
+than one. A fix story is standalone: it names no epic and comes from no backlog
+item. The user approves the sizes before anything is written, so a size in a
+record is always one the user approved, and one call writes the whole set and
+moves the sprint back to building, which clears its outcome. A run that stops
+during it leaves no fix story or all of them. Done stories are not reopened,
+edited or moved, and the sprint's done-when lines are not touched.
+
+The run makes no fix itself. A fix is a fix story, built and checked like any
+other, so a repair is never made inside the review that found the problem.
+
+---
+
 ## Nothing silently passes
 
 The thread connecting every subsystem above.
@@ -953,3 +1063,4 @@ codebase; omissions still need a human.
 | Refinement: the splitting rule, approved sizes, held stories | `cadence-core/workflows/refine.md` |
 | Sprint planning: the suggested set and its two checks | `cadence-core/workflows/sprint-planning.md` |
 | The build: one wave, the range rule, the risk rule, the story check | `cadence-core/workflows/build.md`, with `build-wave.md`, `build-unfinished.md`, `build-plan.md`, `build-review.md` and `build-check.md` read only by the step that sends the run to them |
+| The sprint review: where it stands, the diff review, the one question, send back or fix inside | `cadence-core/workflows/review.md` |
