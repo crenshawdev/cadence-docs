@@ -856,13 +856,15 @@ and the finish merges it into the release branch, with the sprint's branch
 deleted after. The run moves no story and edits no record itself, since the
 finish does both.
 
-Two things put a question to the user. A pick that collides asks who fixes it, an
+Three things put a question to the user. A pick that collides asks who fixes it, an
 agent or the user, and offers no third option such as sending the colliding story
 back. An agent's fix goes through a `diff` review before the landing goes on. A
 suite that fails asks whether to run it again or to drop the landing and choose
-again between the two ways. The run commits nothing on the landing branch and
-fixes nothing there, because a correction made there would land outside every
-story.
+again between the two ways. A finish that finds the sprint's branch moved since the
+landing started asks whether to start the landing again or to stop, with neither
+recommended, because the moved commits are ones the user never saw in review.
+The run commits nothing on the landing branch and fixes nothing there, because a
+correction made there would land outside every story.
 
 ### Fix it inside adds a fix story and reopens nothing
 
