@@ -27,7 +27,7 @@ Redaction catches a credential by its shape, not by a list of known prefixes, an
 
 Every forge write goes through your own `tea`, `gh` or `glab`, signed in as you:
 
-- `repo create --private`, once, at `/cadence:cad-new-project`, after you confirm the owner and name;
+- `repo create --private`, once, at `/cadence:cad-new-project` or in the setup of `/cadence:cad-agile`, after you confirm the owner and name;
 - `issue create`, with an `issue list` first to find a duplicate, when you send a review finding to the tracker instead of fixing it now;
 - PR or MR create and merge at `/cadence:cad-land`, when you pick that arm, or unattended when `git.auto_close` is true in both the repository's config and your user-global config.
 - under an accepted testing policy, `gh api` reads the check runs of one commit, and `/cadence:cad-verify` pushes a non-protected branch so those jobs can run, only when `cadence.publishForVerification` is true in the repository's `.git/config`.
@@ -73,7 +73,7 @@ No Cadence command lists `Bash` in `allowed-tools`, so every shell command a wor
 
 To stop the prompts, add rules for the commands you trust with `/permissions`. The unattended `/cadence:cad-milestone` into `/cadence:cad-land` chain stops at the first command your settings don't approve, so set those rules before you turn on `git.auto_close`.
 
-git-guard, a hook that only asks or refuses and never approves, asks before a push that can reach a protected branch (`git.protected_branches`) or that it can't rule clear of one, such as a refspec with a quote or a glob in it, a push after a `git switch` in the same command, or one whose destination your git config picks. A push of your own branch or a tag goes through. It also asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and before a merge into a protected branch, even with `git.guard_bypass` set. What it never sees is the unattended close above, whose push, open and merge run through `git-publish.mjs`, and the verification publish, which a repository authorizes for itself in `.git/config`.
+git-guard, a hook that only asks or refuses and never approves, asks before a push that can reach a protected branch (`git.protected_branches`) or that it can't rule clear of one, such as a refspec with a quote or a glob in it, a push after a `git switch` in the same command, or one whose destination your git config picks. A push of your own branch or a tag goes through. It also asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and before a merge into a protected branch, even with `git.guard_bypass` set. What it never sees is the unattended close above, whose push, open and merge run through `git-publish.mjs`, the verification publish, which a repository authorizes for itself in `.git/config`, and `/cadence:cad-release`'s merge of the release branch into main, which runs inside `agile.mjs release merge`. The only thing `/cadence:cad-release` asks you before that merge is the version, and a run that finishes a stopped release asks nothing.
 
 ## Privacy
 

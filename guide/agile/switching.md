@@ -80,7 +80,7 @@ The old path's commands refuse the project from then on, and only `/cadence:cad-
 
 ## Convert a project the 4.5.0 to 4.7.0 agile path made
 
-A project the agile path of Cadence 4.5.0 to 4.7.0 made isn't an old-path project, so the switch above doesn't apply to it. Every other command refuses it until it is converted, and `/cadence:cad-agile` is the command that offers the conversion.
+A project the agile path of Cadence 4.5.0 to 4.7.0 made isn't an old-path project, so the switch above doesn't apply to it. The old path's commands and `/cadence:cad-release` refuse it until it is converted, and `/cadence:cad-agile` is the command that offers the conversion.
 
 The run says in one line what converting does, then asks once and recommends neither answer:
 
