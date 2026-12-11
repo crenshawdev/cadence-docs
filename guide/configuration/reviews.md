@@ -84,7 +84,7 @@ Estimated token ceiling for external review and consult payloads, using characte
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `openai` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -92,7 +92,7 @@ The `openai` model ID used when a review or consult requests the `flagship` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `openai` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -100,7 +100,7 @@ The `openai` model ID used when a review or consult requests the `balanced` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `openai` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -108,7 +108,7 @@ The `openai` model ID used when a review or consult requests the `cheap` tier. C
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `gemini` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -116,7 +116,7 @@ The `gemini` model ID used when a review or consult requests the `flagship` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `gemini` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -124,7 +124,7 @@ The `gemini` model ID used when a review or consult requests the `balanced` tier
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `gemini` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -132,7 +132,7 @@ The `gemini` model ID used when a review or consult requests the `cheap` tier. C
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepseek` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -140,7 +140,7 @@ The `deepseek` model ID used when a review or consult requests the `flagship` ti
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepseek` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -148,7 +148,7 @@ The `deepseek` model ID used when a review or consult requests the `balanced` ti
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepseek` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -156,7 +156,7 @@ The `deepseek` model ID used when a review or consult requests the `cheap` tier.
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepinfra` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -164,7 +164,7 @@ The `deepinfra` model ID used when a review or consult requests the `flagship` t
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepinfra` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
@@ -172,7 +172,7 @@ The `deepinfra` model ID used when a review or consult requests the `balanced` t
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** 1–128 letters, digits, `.`, `_`, `:` or `-`, beginning with a letter or digit; or `null`.
+**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
 
 The `deepinfra` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
 
