@@ -630,6 +630,146 @@ answers, and then `sprint add` makes the sprint and the run commits
 
 ---
 
+## The build runs one wave, and no commit reaches a check unreviewed
+
+`cadence-core/workflows/build.md`
+
+The build is the body of `/cad-next`'s `build` arm. It is handed the sprint's
+number, plans, builds and checks each story of one wave, commits the records and
+ends. Its steps that a run doesn't always make sit in five section files,
+`build-wave.md`, `build-unfinished.md`, `build-plan.md`, `build-review.md` and
+`build-check.md`, and each is Read only by the step that sends the run to it.
+
+### One wave a run, from the script's answer
+
+The run switches to the sprint's branch, asks the script for the wave and moves
+a planned sprint to building. The model reads no record to pick or group
+stories: the answer is all it has. A run builds one wave and starts no second
+wave and no review, so what comes next is always the next `/cad-next`, decided
+again from the records.
+
+### Planning is per story, and a plan is made once
+
+Each story is planned just before it is built and never the whole sprint up
+front, except side by side, where every story of the wave is planned first. A
+story the wave lists with `planned: true` was planned, checked and
+reviewed by an earlier run, and is never planned again. The run that plans a
+story ends without building it, so a host that clears on its own can clear
+between the plan and the build. The plan lives in the story's record, written by
+the script and never as a PLAN.md, and the next `/cad-next` builds it.
+
+`workflow.inline_plan_threshold` decides who plans a story. The run estimates
+how many tasks the plan will hold from the story's goal, acceptance lines and
+files. At or under the threshold the session plans it under the planner's rules,
+and over it the planner agent does, and a threshold of 0 sends every story to the
+agent. The story's `size` decides no step: it is only an estimate of the work,
+and no step of the build reads it.
+
+A plan over `workflow.max_plan_tasks` holds the story and doesn't split it. A
+story is one plan, so nothing is dispatched again to split one, and the sprint's
+review is where a held story goes back to be split. A plan over the byte ceiling
+is said and let through.
+
+### Before any code, the plan is checked and reviewed
+
+The plan checker runs for every story when `workflow.plan_check` is true and for
+none when it is false, and the plan review fires for every story as its gate
+resolves, after the checker. Neither reads a field of the story, so no story
+gets less scrutiny for being labelled small. Every change either one causes goes
+back through the one script call that writes plans, and the size call runs again
+after it, so a plan that a fix pushed over the ceiling is held and not built.
+
+### The range rule ties every commit to a story
+
+Every `cad-executor` dispatch made for a story has a `story range --start` before
+it and a close after it, whatever the executor returned. A close the script
+refuses leaves the story `in-progress` with its range open, and a story never
+moves to `review` on an open range, so no commit made for a story is left out
+of its record. The script keeps the start a stopped
+build left and drops a start no commit followed, so the run never notes a commit
+itself. A close that took in an `unmarked` commit, one whose subject doesn't
+carry the story's commit scope, names it and goes on. The commit is named and
+not hidden because a sent-back sprint's landing would pick it with the story.
+
+### The risk rule: no commit reaches a check without its risk step
+
+Every dispatch made for a story in the main tree whose close recorded a commit is
+followed by the risk step before the story's next check. That covers the build's
+dispatch, a continuation, a fix an adjudicated review asked for and the fix
+round, so no commit made for a story skips it. The risk review fires on a match
+or an inconclusive answer, and it is blocking whatever
+`review.triggers.risk_surface.gate` says: this is the one place the build leaves
+that setting, and a story whose risk status still refuses is not moved to
+`review`. The `diff` review follows the same dispatches for every story unless
+`review.triggers.diff.when` is `phase_end`, which leaves it to the sprint's
+review. A build never fires the sprint's review itself.
+
+### Side by side only when every condition holds
+
+A wave builds in worktrees only when all five conditions hold: two or more
+stories that are all `ready`, `parallelization.enabled` and
+`parallelization.use_worktrees` both true, the `Workflow` tool in the session, no
+story whose files reach a nested repository (a worktree holds no ignored clone,
+and the wave call marks such a story `main_tree`), and a host that forks a
+worktree from HEAD. A missing condition is named in one line, with no question
+asked about the host's setting, and the wave builds one at a time in the main
+tree. A host answer that could not be read is a missing condition, which is the
+rule of the Parallelism section applied here: unproven is never treated as
+proven, so the sequential path is always where doubt lands. That section holds
+the arithmetic, and this one adds only the conditions the build brings.
+
+### Every built story is checked, and a failure gets one fix round
+
+`cad-verifier` checks every story, and the old path's `workflow.verifier` and the
+resolve's `verify` answer are not read here. The run opens no verifier input. It
+hands the verifier's result file to the result call exactly as it was written,
+and the script records the result and moves the story, because the build's files
+hold no move to `done`: the result call is the only way there. An unusable
+check, an empty return, a `blocked:` return, a missing file or a refused result
+call reads as no pass. The story stays in `review`, the run names it and goes to
+the records, and the next wave call answers it first. This is the document's
+thesis applied to a story: an absent check never reads as a passing one.
+
+When stories build one at a time, each is checked before the next is planned, so
+nothing is built on a story that failed. Side by side, every story of the wave
+is planned first, so that ordering does not hold there. A story that fails gets
+one fix round in the run that checked it: `cad-executor` once more, under the
+range rule and the risk step, with the verifier's lines as the lines to fix and
+nothing else. The second result replaces the first. A story that still fails has
+no second round, and the run plans and builds no further story.
+
+### Stops, resumes and held stories
+
+An open merge on the sprint's branch ends the run before the wave call. It makes
+no script call and no records commit, because a commit would conclude the merge, and an executor dispatched into conflict markers would
+build on them.
+
+A held story is never planned again in a build: the wave leaves it out and says
+why. It goes to the sprint's review to be split, or when its fix needs no split,
+such as a file `story edit` adds to its `files`, `story unhold` lifts the hold and
+the next `/cad-next` plans it. When every story left is held or builds on a held
+one, the run says nothing more builds in this sprint and that the review is next.
+
+An answer of `unfinished` holds the stories an earlier run left `in-progress` or
+in `review`, and no `ready` story beside them, so none is planned or built until
+they are settled. The session that built them is gone, so no start names a base
+for what they left, and the ranges in their records do. Each closed range gets
+its risk status and the `diff` review it still owes before the story is checked.
+An open range, or an `in-progress` story with an empty range and no failed
+line, may be a build still running in another session, so the run asks and ends with nothing changed unless
+the user says plainly that none is.
+
+### The records go in one commit, made last
+
+The run commits the sprint's folder and the stories folder as
+`docs: build sprint <N>`, unless `planning.commit_docs` is false. It is the run's
+last commit, made after every story commit and every `story range` call, so no
+recorded range holds it. Before it, each story this run started a range for and
+never closed gets the close, since an open start would stay under the records
+commit and the story's next close would take that commit as its work.
+
+---
+
 ## Nothing silently passes
 
 The thread connecting every subsystem above.
@@ -812,3 +952,4 @@ codebase; omissions still need a human.
 | Prose-against-code lint and byte budgets | `cadence-core/bin/self-verify.mjs` |
 | Refinement: the splitting rule, approved sizes, held stories | `cadence-core/workflows/refine.md` |
 | Sprint planning: the suggested set and its two checks | `cadence-core/workflows/sprint-planning.md` |
+| The build: one wave, the range rule, the risk rule, the story check | `cadence-core/workflows/build.md`, with `build-wave.md`, `build-unfinished.md`, `build-plan.md`, `build-review.md` and `build-check.md` read only by the step that sends the run to them |
