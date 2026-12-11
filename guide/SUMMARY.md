@@ -15,6 +15,7 @@
 - [The backlog and refinement](agile/backlog.md)
 - [Plan a sprint](agile/sprint-planning.md)
 - [Build the sprint](agile/build.md)
+- [The sprint review](agile/review.md)
 
 # Working with Cadence
 

@@ -76,4 +76,4 @@ The report names the sprint and its branch, and each story of the run as done, f
 
 ## Next
 
-Run `/cadence:cad-next` again while a story that isn't held is still to be built. The sprint's review comes once every story is done, and `/cadence:cad-next` takes it.
+Run `/cadence:cad-next` again while a story that isn't held is still to be built. The [sprint's review](review.md) comes once every story is done, and `/cadence:cad-next` takes it.
