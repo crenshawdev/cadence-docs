@@ -206,7 +206,7 @@ Requested external-provider reasoning effort for reviewing a written plan. The C
 
 **Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a per-task diff. Gate values are explained above.
+Consequence of reviewing a plan's committed diff. Gate values are explained above.
 
 ### `review.triggers.diff.when`
 
@@ -222,7 +222,7 @@ When the diff review runs. `per_plan` reviews after each plan's commits. On the 
 
 **Allowed values:** `"flagship"`, `"balanced"`, `"cheap"`.
 
-External-provider model tier for reviewing a per-task diff. The Claude subagent uses its own role model.
+External-provider model tier for reviewing a plan's committed diff. The Claude subagent uses its own role model.
 
 ### `review.triggers.diff.effort`
 
@@ -230,7 +230,7 @@ External-provider model tier for reviewing a per-task diff. The Claude subagent 
 
 **Allowed values:** `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`.
 
-Requested external-provider reasoning effort for reviewing a per-task diff. The Claude subagent uses its agent file's effort.
+Requested external-provider reasoning effort for reviewing a plan's committed diff. The Claude subagent uses its agent file's effort.
 
 ### `review.triggers.risk_surface.gate`
 

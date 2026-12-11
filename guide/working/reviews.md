@@ -4,14 +4,14 @@ This page describes the reviews as the old path uses them. On the agile path, st
 
 A review is a second opinion about a particular plan, change or decision. Its value depends on the finding surviving contact with the code.
 
-Cadence can use a fresh-context Claude reviewer and explicitly enabled external providers. Under the default adjudicated mode, the main session checks each finding against its cited code before combining the survivors. Agreement between reviewers helps prioritize a finding; it doesn't replace that check.
+Cadence can use a fresh-context Claude reviewer and explicitly enabled external providers. Under the default adjudicated mode, each finding is checked against its cited code before the survivors are combined: one checker agent per reviewer when the review runs as a workflow, otherwise the main session. Agreement between reviewers helps prioritize a finding; it doesn't replace that check.
 
 ## When reviews run
 
 | Trigger | What it reviews | Default gate |
 |---|---|---|
 | Plan | A written plan before implementation. | Advisory |
-| Diff | A per-task diff. | Off |
+| Diff | A plan's committed diff (on the agile path, each story's build). | Off |
 | Risk surface | A change matching one of the project's watched risk surfaces. | Blocking |
 | Phase diff | The merged phase diff after parallel execution. | Off |
 
