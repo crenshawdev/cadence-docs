@@ -219,7 +219,7 @@ clean score means every behavior claim rests on behavior actually observed.
 The verifier starts from the stance that the goal was NOT achieved until code
 evidence proves it, and `SUMMARY.md` is treated as claims to falsify rather than
 as evidence. That is why the executor's goal-check paragraph in
-`cadence-core/workflows/execute.md` requires a `file:line` or command output
+`cadence-core/workflows/execute-close.md` requires a `file:line` or command output
 behind every concrete claim: an evidenced claim closes the loop, an unevidenced
 one is a guess wearing a verdict.
 
