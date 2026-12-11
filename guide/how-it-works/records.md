@@ -2,7 +2,35 @@
 
 Cadence keeps enough on disk for a new session to work out what the project intended, what changed and what remains. Git history preserves earlier versions of that record.
 
+## The agile path's files
+
+An agile project keeps its records under `.planning/agile/`:
+
+| Record | Purpose |
+|---|---|
+| `.planning/agile/project.md` | What the project is and its constraints. |
+| `.planning/agile/REQUIREMENTS.md` | The release's requirements and the deferred ones. |
+| `.planning/agile/backlog.json` | The one ordered backlog and its rough items. |
+| `.planning/agile/epics/<epic>/epic.json` | An epic's record. |
+| `.planning/agile/stories/<story>.json` | A story's record, one file each, whether or not it belongs to an epic. A `.records` folder beside it holds what the reviews of that story leave. |
+| `.planning/agile/sprints/<N>/sprint.json` | A sprint's record. |
+| `landing.json` and `landing-suite.log`, beside `sprint.json` | A landing's working file and what the last run of its test command printed. Git ignores both. |
+| `retro.json`, beside `sprint.json` | The sprint's retrospective, written once. |
+| `.planning/agile/rules.json` | The standing rules. Only a retrospective's promotion writes it. |
+| `.planning/agile/releases/<version>/` | A release's record, which its notes are rendered from. One folder per version. |
+| `.planning/agile/declined.md` | The findings the project's reviews raised and you said no to. |
+| `.planning/agile/filed.md` | The findings the project's reviews filed as issues. |
+| `.planning/agile/tasks/` | Each task's own folder. On an agile project every `/cadence:cad-task` is an urgent fix. |
+
+Order the backlog through `/cadence:cad-backlog` and never edit `backlog.json` by hand. The [agile section](../agile/start.md) says which step writes each record, and [release](../agile/release.md) covers the release records.
+
+A project switched from the old path has its old files in `.planning/_archive-old-path/`, with their names and layout unchanged, and the open work copied into the agile files above. [Switch or convert a project](../agile/switching.md) covers what moves. A project converted from the agile path of Cadence 4.5.0 to 4.7.0 keeps its finished work in `.planning/agile/_archive-4.5/`.
+
+Two records are shared. The run records, `.planning/records/trace.jsonl` and `.planning/records/reads.jsonl`, are written on both paths, as [run evidence](#run-evidence) describes. The state file, `.planning/records/state.json`, holds no phase status on an agile project, only a marker that the project is on the agile path, and the old path's commands refuse a project that carries it.
+
 ## The project and phase files
+
+This section, and the next, describe the old path.
 
 | Record | Purpose |
 |---|---|
@@ -26,7 +54,7 @@ A summary says a run finished reporting. It doesn't by itself prove that the pha
 
 ## Records have different jobs
 
-The workflows assign ownership of updates. Executors report task work; the coordinator writes the phase summary and updates the cursor. Verification records acceptance results and updates completion state. Progress derives status and can reconcile a stale cursor.
+On the old path, the workflows assign ownership of updates. Executors report task work; the coordinator writes the phase summary and updates the cursor. Verification records acceptance results and updates completion state. Progress derives status and can reconcile a stale cursor.
 
 That separation matters when files disagree. The answer is to examine the underlying plans, reports, checks and commits, not to pick whichever status looks most complete.
 
