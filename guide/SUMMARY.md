@@ -14,6 +14,7 @@
 - [Start the agile path](agile/start.md)
 - [The backlog and refinement](agile/backlog.md)
 - [Plan a sprint](agile/sprint-planning.md)
+- [Build the sprint](agile/build.md)
 
 # Working with Cadence
 

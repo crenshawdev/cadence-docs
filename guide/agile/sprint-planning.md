@@ -33,4 +33,4 @@ A planned sprint, recorded under `.planning/agile/sprints/<N>/`, and a commit, u
 
 ## Next
 
-The build is the next step, and `/cadence:cad-next` takes it.
+The [build](build.md) is the next step, and `/cadence:cad-next` takes it.
