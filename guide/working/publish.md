@@ -1,5 +1,7 @@
 # Finish and publish
 
+This page describes finishing and publishing as the old path does it. On the agile path, start at [Release](../agile/release.md).
+
 Closing a milestone updates the project record. Landing publishes the work. They are separate steps, with an explicitly authorized unattended path when you want them connected.
 
 ## Close the milestone

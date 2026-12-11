@@ -1,5 +1,7 @@
 # Review findings
 
+This page describes the reviews as the old path uses them. On the agile path, start at [The sprint review](../agile/review.md).
+
 A review is a second opinion about a particular plan, change or decision. Its value depends on the finding surviving contact with the code.
 
 Cadence can use a fresh-context Claude reviewer and explicitly enabled external providers. Under the default adjudicated mode, the main session checks each finding against its cited code before combining the survivors. Agreement between reviewers helps prioritize a finding; it doesn't replace that check.

@@ -1,5 +1,7 @@
 # Verify results
 
+This page describes the old path. On the agile path, start at [Start the agile path](../agile/start.md).
+
 ```text
 /cadence:cad-verify 1
 ```
