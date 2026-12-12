@@ -40,6 +40,8 @@ Each story can get a diff review too, before its check, at the diff review's gat
 
 Then the story's acceptance lines are checked, and the story is done when each one passes. When a line fails, the story gets one fix round in the same run: the executor fixes those lines only, and the story is checked again. A story that still fails stays in progress. The run builds nothing more, names the story with its failing lines and ends. The next run takes that story again before any story starts.
 
+Before it rules any line, the check looks at the working tree outside `.planning/`. A changed tracked file or an untracked file git doesn't ignore stops it, since a file the executor made and never committed could make a line pass. Your own work doesn't stop it: when a story moves to in progress, Cadence records what was already changed or untracked there, and the check passes a path that is still as it was then. A path the build changed, or one that appeared after it started, still stops it. So does a file your editor keeps rewriting, such as one under `.idea/`. Commit it, ignore it or move it out of the way.
+
 ## One at a time or side by side
 
 A set of stories is built side by side, each in its own worktree off the sprint branch's head, only when all of these hold:
