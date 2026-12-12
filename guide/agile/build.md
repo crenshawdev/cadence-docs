@@ -23,6 +23,8 @@ A story that is already planned is never planned again, and the sprint's stories
 
 The planner agent plans the story from what it delivers, its acceptance lines and its files. The plan is checked when `workflow.plan_check` is true, which it isn't by default, and reviewed at the plan review's gate, `review.triggers.plan.gate`. Its default, `advisory`, fires the review and doesn't wait for it. A plan that comes out over `workflow.max_plan_tasks` holds the story.
 
+Every story's planning runs as one workflow, `cadence:plan-wave`, whether the stories are planned side by side or one at a time: the planner, the plan written into the story's record and sized, the executor's brief checked with one revision if it's refused, the checker with one revision and a narrowed re-check on a blocker, and the plan review. The session makes one call to start it and one to read where each story stands. A story comes back to the session only when it needs you or a step the workflow doesn't take: files to add, a plan too big or over the task ceiling, a blocker still standing after the re-check, a plan review gate other than `advisory` with the Claude reviewer alone, or an agent that returned nothing usable. Once you settle it, that story goes back into the workflow from the step that follows. Planning needs the `Workflow` tool, and without it no story is planned.
+
 A plan can need a file the story's `files` doesn't hold. Cadence prints each file with why and asks once:
 
 - **Add them.** The story takes these files and its plan goes on.
