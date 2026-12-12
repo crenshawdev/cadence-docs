@@ -37,6 +37,14 @@ A move or a drop is committed, unless records are kept local, and on a protected
 
 On an agile project, your sentence becomes one item at the bottom of the backlog. The old path's todo, seed and note kinds and `--phase` don't apply here. Capturing parks the idea and doesn't start work on it. Move the item up with `/cadence:cad-backlog` when you want it sooner.
 
+## Change an item's done-when lines
+
+```text
+node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/agile.mjs" backlog edit --id <item> --payload <file>
+```
+
+The file holds `{"done_when": ["...", "..."]}`, the item's whole new list. Sprint planning copies an item's lines into the sprint, so the same call rewrites that copy in every sprint file that holds one, and an empty list takes the copy out. Nothing else on the item changes.
+
 ## Refine the top entries into stories
 
 ```text
