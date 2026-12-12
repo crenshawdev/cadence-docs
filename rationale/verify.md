@@ -33,10 +33,6 @@ the walk still verifies the phase. So a dispatch has two arms only, `merge` and
 A failure path per branch. A failed dispatch and an `ok:false` merge both land
 in `fall_through`, so neither can grow a private error path.
 
-A close in `fall_through`. `dispatch` closes the bracket the moment the return
-is in hand, whichever arm follows, so a second close there would close it twice
-when a merge fails after a usable return.
-
 ## walk - the defect the two-pass split exists to prevent
 
 Interrogating the user with a command the model can run itself. Pass 1 exists so

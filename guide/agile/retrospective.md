@@ -15,7 +15,6 @@ Before it drafts anything, Cadence shows the evidence it worked out from the spr
 - Each story's acceptance lines with their rulings and what each check showed, its marks, its commit count and its findings.
 - The stories that went back and the stories that were held, when the sprint was sent back.
 - The sprint's own findings, and anything that couldn't be read.
-- The dispatch figures, with what the records say when a run record is absent, capped, rotated or cut.
 
 It also shows the lessons of earlier sprints' retrospectives, each with its sprint, its position and its line.
 

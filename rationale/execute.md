@@ -49,7 +49,7 @@ there.
 The spike (`.planning/spikes/execute-replay-blast-radius/SPIKE.md`, now only in
 git history at bd052ac3) dispatched
 two real executors at already-committed work and measured zero commits and zero
-byte changes. The cost is money and a false run record, not a corrupted tree -
+byte changes. The cost is money and a misleading report, not a corrupted tree -
 which is why this is a guard and not a resume path. Both probes had
 `records/reports/plan-<k>.md` on disk with no `SUMMARY.md` beside it, so the report file
 alone separates the two states and `locate` cross-checks it against no git read.
@@ -101,25 +101,24 @@ which direction is safe in each.
 Re-inlining the table returns the bytes the file exists to move out, on the most
 expensive path there is - a dispatch prompt.
 
-## execute_sequential - why `--role` rides the close beside `--plan`
-
-`--plan`/`--bracket-plan` is the worker key that pairs a dispatch with its close;
-`--role` is what the per-role totals group on. Keyed on the plan number alone,
-`cad-executor` - the single largest spender in a phase - is the one line the
-totals could never print.
-
 ## execute_sequential - why phase_start takes no --role
 
-It is the correlation-id anchor, not a worker bracket. Keying it into the role
-table would invent a role that never ran.
+It is the correlation-id anchor, not a record of a worker. A role on it would
+name a role that never ran.
 
-## execute_sequential - why a worktree executor emits nothing
+## execute_sequential - why the orchestrator records a plan's range
 
-The bracket AROUND a worker is what makes it attributable: the orchestrator
-writes both halves, and the host's `SubagentStop` hook writes a close of its own
-for a dispatch whose hand-written close never ran. What happened INSIDE a worker
-is its report file's job, and inner tool-level detail is deliberately not
-captured.
+What happened inside a worker is its report file's job, and the run record holds
+no per-worker entry. The orchestrator records each plan's commit range with
+`planning.mjs plan-range` into `phases/<N>/records/ranges.json`, which is
+committed, and `risk-check status` owes every range written since the phase's last
+sign-off a risk check, so gap plans run after SUMMARY.md still owe theirs. A plan
+the user stops partway is recorded too. The run record that holds the checks is local to one
+machine, so a committed report alone couldn't say which checks this machine owes;
+a recorded range carries both ends, so a missing check can always be run again.
+On the agile path the same gate counts the closed ranges of every `in-progress`
+or `review` story in the sprint: a move to review proves nothing about a skipped
+status, and a done story's check already passed.
 
 ## execute_sequential - why risk-check is a seam call, not a diff read
 
@@ -194,12 +193,3 @@ With `planning.commit_docs` false the reports stay uncommitted exactly like
 SUMMARY.md, because a report IS a planning doc and that key is the user's
 standing answer for all of them. The worktree path commits anyway, not as a docs
 decision but because the commit is the only transport across the merge.
-
-## guardrails - why the hand-written close is kept beside the hook
-
-`/cad-task`'s phase-0 bracket has no subagent behind it for any hook to close,
-and a hook-only design goes silently quiet on a host rename, where a missing
-close renders as the visible `unpaired` defect instead. Two closes of one
-dispatch render as ONE bracket: the worker-key dedup in
-`cadence-core/bin/lib/trace.mjs` folds whichever arrived second into the row the
-first opened.

@@ -82,8 +82,7 @@ flowchart TD
   survived --> notice
   suspected --> notice
   tomain --> notice
-  notice --> figures["Seam: reads the run file and writes one bracket per agent, or one bracket with the notice's totals"]
-  figures --> build["Seam: builds the adjudication payload and the review input from the result on disk"]
+  notice --> build["Seam: builds the adjudication payload and the review input from the result on disk"]
   build --> today2["Record and triage steps, which apply on both paths"]
   oldpath --> today2
   today2 --> merge["Main session merges and groups root causes after the rulings"]

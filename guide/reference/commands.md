@@ -68,9 +68,9 @@ See [finish and publish](../working/publish.md) before using the closing command
 
 | Command | Path | Arguments | What it does |
 |---|---|---|---|
-| `/cadence:cad-progress` | Old | `[--stats or --trace]` | Derive the project state and offer the next action. The normal path can reconcile the cursor; `--stats` and `--trace` are read-only views. |
-| `/cadence:cad-report` | Old | `[N] [--all]` | Read a phase's run record, including dispatch costs and review outcomes. `--all` gives the milestone view. |
-| `/cadence:cad-suggest` | Old | `[N]` | Propose configuration changes supported by the run record. With no phase, read the whole record. Applies no changes itself. |
+| `/cadence:cad-progress` | Old | `[--stats]` | Derive the project state and offer the next action. The normal path can reconcile the cursor; `--stats` is a read-only view. |
+| `/cadence:cad-report` | Old | None | Deprecated. Prints one line saying so and reads nothing. |
+| `/cadence:cad-suggest` | Old | None | Deprecated. Prints one line saying so and reads nothing. |
 | `/cadence:cad-capture` | Both | `[todo, seed or note] <text> [--phase N] [--cadence]` | Save an idea without changing the current task's scope. On an agile project it adds the text as an item at the bottom of the backlog, and the kinds and `--phase` don't apply. `--cadence` writes to the Cadence-wide queue beside your global configuration. |
 | `/cadence:cad-config` | Both | `[key=value ...]`, `<a sentence>`, `--walk`, `--review [redetect]`, `--surfaces`, `--testing`, or `--roles [--global]` | Configure the project through the full `--walk`, a direct setting or a guided setup. With the menu on (`workflow.config_menu=true`, off by default), no arguments opens six groups of settings and a sentence says what to change; with it off, no arguments opens the walk. See the [configuration reference](../configuration/index.md). |
 | `/cadence:cad-health` | Old | None | Report structural problems in `.planning/`, configuration and the active testing-policy setup. |

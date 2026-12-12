@@ -15,8 +15,8 @@ carrying its weight rather than defending itself.
 
 ## load_priors - why prior SUMMARY deviations are read
 
-`workflows/report.md` already reads deviations out of SUMMARY for its `Refuted:`
-line, so this is the same source, not a new artifact. Without them `spend_gate`
+SUMMARY already records each phase's deviations, so this is an existing source,
+not a new artifact. Without them `spend_gate`
 can't weigh whether prior phases' SUMMARY deviations already settled the ground
 this phase reopens, and it is left with the requirement count and the surfaces
 the ROADMAP entry names.
@@ -55,32 +55,6 @@ leading milestone label means, which is why `references/recall.md` explains it.
 A requirement-count threshold was measured on the committed verbatim fixture and
 orders its two phases backwards. The `size_check` step already bans splitting
 frameworks for the same reason, and a ranking seam here would be one.
-
-## spend_gate - why the gate sits above analyze
-
-`analyze`'s `route.mjs resolve` writes the lifecycle dispatch half
-unconditionally - before any Task spawn, before any answer. So "before the
-spawn" is not far enough: a gate anywhere below that line leaves an unpaired
-bracket on every phase that skips the analyzer, which renders as a worker that
-never came back and inverts the record-health signal `/cad-report` reads.
-
-`prose-agreement.test.mjs` pins this as an ORDER, not a sentence: the gate step
-must open above both `<step name="analyze">` and the `--bracket-read` resolve.
-The step name is read off the deferred-read register rather than hardcoded, so
-renaming the step in one place fails the test instead of quietly passing against
-a step that no longer exists.
-
-## analyze - why the bracket read-set is one path
-
-This is the single most expensive dispatch in the whole spine. The read-set
-records what the SITE causes the worker to read, which is not what the prompt
-names - the prompt names no planning path at all, and the analyzer's contract is
-what sends it to the roadmap entry.
-
-Prior phases' decisions reach it as a distilled `<prior_decisions>` summary
-rather than as files. The contract opens a prior CONTEXT.md itself only when the
-code contradicts a cited decision, so the sweep of every prior phase's file that
-used to grow with N is gone from both the contract and this record.
 
 ## analyze - why recalled snippets ride the prompt
 

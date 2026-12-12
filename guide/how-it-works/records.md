@@ -31,7 +31,7 @@ Order the backlog through `/cadence:cad-backlog` and never edit `backlog.json` b
 
 A project switched from the old path has its old files in `.planning/_archive-old-path/`, with their names and layout unchanged, and the open work copied into the agile files above. [Switch or convert a project](../agile/switching.md) covers what moves. A project converted from the agile path of Cadence 4.5.0 to 4.7.0 keeps its finished work in `.planning/agile/_archive-4.5/`.
 
-Two records are shared. The run records, `.planning/records/trace.jsonl` and `.planning/records/reads.jsonl`, are written on both paths, as [run evidence](#run-evidence) describes. The state file, `.planning/records/state.json`, holds no phase status on an agile project, only a marker that the project is on the agile path, and the old path's commands refuse a project that carries it.
+Two records are shared. The run record, `.planning/records/trace.jsonl`, is written on both paths, as [run evidence](#run-evidence) describes. The state file, `.planning/records/state.json`, holds no phase status on an agile project, only a marker that the project is on the agile path, and the old path's commands refuse a project that carries it.
 
 ## The project and phase files
 
@@ -49,7 +49,7 @@ This section, and the next, describe the old path.
 | Its `SUMMARY.md` | What the execution run delivered, deviations and open items. |
 | Its `UAT.md` | Verification results, including pending CI and recorded CI verification. |
 
-A person's documents sit at the top of `.planning/` and of each phase. What scripts and gates keep sits under a `records/` folder at both levels: at the top, the run and read records, the ledgers, the deferred queue carried out of closed phases, the carried risk rulings and the code map; in a phase, the executor reports, the review, adjudication and deferred files and the findings files.
+A person's documents sit at the top of `.planning/` and of each phase. What scripts and gates keep sits under a `records/` folder at both levels: at the top, the run record, the ledgers, the deferred queue carried out of closed phases, the carried risk rulings and the code map; in a phase, the executor reports, the review, adjudication and deferred files and the findings files.
 
 Phase, plan and requirement status, the cursor and whether a cycle is open live in one state file, `.planning/records/state.json`, and only Cadence's scripts write it. Three things are generated from it: the `## Phases` list in `ROADMAP.md`, the `## Traceability` table in `REQUIREMENTS.md`, and `STATE.md`. Don't edit those by hand, because the next state write overwrites them. If the state file stops parsing, run `/cadence:cad-progress`, which rebuilds it from the project's files.
 
@@ -65,9 +65,9 @@ That separation matters when files disagree. The answer is to examine the underl
 
 ## Run evidence
 
-`.planning/records/trace.jsonl` records dispatch and workflow events, including the information used for cost and review-outcome reporting. `.planning/records/reads.jsonl` records file paths read by tools, not file contents. Each agent a review starts through a workflow appears in the run record as one bracket with its own tokens, turns and duration. If the host's run file can't be read, the run appears as one bracket with the totals from its completion notice. These are local records, not telemetry sent to Cadence's author.
+`.planning/records/trace.jsonl` records the outcomes the gates read: risk checks and their skips, review settles and re-arms, deferrals, verification verdicts, and the anchors that mark where a phase or a cycle starts. It holds no per-agent cost figures; Claude Code's own session logs hold token use. These are local records, not telemetry sent to Cadence's author.
 
-`/cadence:cad-report` reads the run record. `/cadence:cad-suggest` uses it to propose changes that the evidence supports. A missing or incomplete record limits what either can establish.
+`/cadence:cad-report` and `/cadence:cad-suggest` are deprecated and print one line saying so.
 
 Deferred reviews have a durable queue because landing must still find them after a session ends. They don't become resolved because a conversation or a local trace disappeared.
 
