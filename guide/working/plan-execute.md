@@ -22,7 +22,7 @@ You don't have to explain an earlier decision again just because the session cha
 /cadence:cad-plan 1
 ```
 
-The planner divides the phase into executable tasks. Each task names its files, actions and verification. A phase can have several plans; reaching a plan-size limit should split the work, not remove requirements.
+The planner divides the phase into executable tasks. Each task names its files, actions and verification. The planner runs each verification command once before it returns the plan, so a command that can't fail for the right reason gets fixed first, and it checks what a task assumes about an outside tool, library or service against that tool's current docs. A phase can have several plans; reaching a plan-size limit should split the work, not remove requirements.
 
 When you read the result, check that it delivers the intended behavior and respects the decisions already made. Under an accepted testing policy, its `Verify:` fields also define a [bounded testing scope](../testing/scope.md): what existing checks cover, what must be added and what will be enough to finish.
 

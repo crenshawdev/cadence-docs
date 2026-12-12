@@ -34,7 +34,7 @@ Every forge write goes through your own `tea`, `gh` or `glab`, signed in as you:
 
 ## Optional MCP tool
 
-Context7 is used when it's installed and skipped when it's not, and Cadence doesn't install it. Without Context7, `/cadence:cad-decision-review` checks library and API claims against the installed package source, the lockfile or vendored docs, and lists every claim it couldn't check.
+Context7 is used when it's installed and skipped when it's not, and Cadence doesn't install it. The planner agents list its tools under both names, `mcp__plugin_context7_context7__*` for the plugin install and `mcp__context7__*` for a standalone server, and a planner launches with its other tools when neither is installed. Without Context7 the planner checks a task's claims about an outside tool against the tool's docs page or its `--help`, and `/cadence:cad-decision-review` checks library and API claims against the installed package source, the lockfile or vendored docs, and lists every claim it couldn't check.
 
 ## The hook that watches
 
