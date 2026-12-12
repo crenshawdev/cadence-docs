@@ -40,10 +40,10 @@ On an agile project, your sentence becomes one item at the bottom of the backlog
 ## Change an item's done-when lines
 
 ```text
-node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/agile.mjs" backlog edit --id <item> --payload <file>
+/cadence:cad-backlog edit <item> <done-when lines>
 ```
 
-The file holds `{"done_when": ["...", "..."]}`, the item's whole new list. Sprint planning copies an item's lines into the sprint, so the same call rewrites that copy in every sprint file that holds one, and an empty list takes the copy out. Nothing else on the item changes.
+Name one item, never a story, and its new done-when lines, the whole new list. Cadence writes them to a file and calls `agile.mjs backlog edit --id <item> --payload <file>`, where the file holds `{"done_when": ["...", "..."]}`. Sprint planning copies an item's lines into the sprint, so the same call rewrites that copy in every open sprint that holds one, and an empty list takes the copy out. A closed sprint keeps its copy, the lines it was judged against. Nothing else on the item changes, and the edit is committed as a move is.
 
 ## Refine the top entries into stories
 
