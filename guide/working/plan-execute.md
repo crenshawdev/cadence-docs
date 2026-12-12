@@ -28,6 +28,8 @@ When you read the result, check that it delivers the intended behavior and respe
 
 Plan review provides a second opinion. The optional plan checker is separate and is off by default. Its presence isn't a reason to turn a small change into a longer process.
 
+The whole plan runs as one workflow, `cadence:plan-phase`: the planner, the size, brief and census checks with one fix each, the checker with one revision and a narrowed re-check on a blocker, the plan review, then the requirement rows, the position in `STATE.md` and the commit. The questions that need you come first, before it starts: which phase, whether to replace plans already there, and whether to commit on a protected branch. After that the session hears back once, unless the run needs you again: a phase too big for one plan, a lease the census check still refuses, a blocker still standing after the re-check, a checker that returned nothing usable, or a plan review gate that waits (`blocking` or `adjudicated`, or an advisory review with a cross-model reviewer). Once you settle it, the run picks up from the step that follows. Planning needs the `Workflow` tool, and without it no phase is planned.
+
 ## Execute when you're ready for commits
 
 ```text

@@ -50,6 +50,8 @@ Context7 is used when it's installed and skipped when it's not, and Cadence does
 
 `/cadence:cad-next` plans every story through the `cadence:plan-wave` workflow, side by side or one at a time. Its agents run in the main tree: the planner, which writes the story's plan to a file in the run's scratch directory, a clerk agent that runs Cadence's own plan, size, brief, resolve, review and mark calls and returns their output, the plan checker when `workflow.plan_check` is true, and an advisory plan reviewer. None of them commits code. Its return names each story as planned or handed back with a reason, and the build goes on from there.
 
+`/cadence:cad-plan` plans every phase through the `cadence:plan-phase` workflow. Its agents run in the main tree: the planner, which writes the phase's plan files, a clerk agent that runs Cadence's own size, brief, census, count, resolve, review, seed, position and commit calls and returns their output, the plan checker when `workflow.plan_check` is true, and an advisory plan reviewer. With `planning.commit_docs` on, the clerk's commit call commits the plan files, `STATE.md`, `.planning/records/state.json` and, when rows were added, `.planning/REQUIREMENTS.md`, as `docs: plan phase <N> - <name>`; on a protected branch it commits only after you said to. Its return names the phase as planned or handed back with a reason.
+
 `/cadence:cad-map` also lists `Workflow`, to run the code map's readers. It runs only with `planning.code_map` on and only after you type a yes to a prompt that names the readers it would start, so a repository's committed setting alone can't start one.
 
 ## Outside the project
