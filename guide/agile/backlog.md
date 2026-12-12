@@ -49,7 +49,7 @@ Refinement runs on the release branch. The first time, Cadence makes that branch
 
 1. It says how many entries at the top it will refine and why, and lets you keep that number or give another.
 2. It reads each entry and the code it touches, then proposes its stories. Each story carries what it delivers, its acceptance lines, the files it will change, the stories it builds on and a size of S, M or L.
-3. It shows every story with its size and asks you to approve the sizes. Nothing is written before you do.
+3. When an acceptance line needs a paid model run to check, such as `claude -p` or a live eval run, it says so and how many runs one check takes. Then it asks you to approve the sizes, with every story and its size in the question itself. Nothing is written before you do.
 4. A story sized L is split before it is written.
 5. The approved stories move to ready and are committed, unless records are kept local. The run ends there.
 
