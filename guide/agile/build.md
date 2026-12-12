@@ -50,6 +50,7 @@ A set of stories is built side by side, each in its own worktree off the sprint 
 - `parallelization.enabled` and `parallelization.use_worktrees` are both true.
 - The session has the `Workflow` tool.
 - No story's files reach a nested repository, a git repository inside the project that the project ignores. A worktree holds no ignored clone, so such a story builds in the main tree.
+- No story's plan sets `main_tree: true`. The planner and the plan reviewer are told whether the story builds in a worktree, where a command that leaves it or a write into the main checkout is refused, and the planner sets the field only when a task truly must work outside the worktree.
 - Claude Code's `worktree.baseRef` setting is `head`, so the host forks each worktree from HEAD. Unset, it means `fresh`, which doesn't count. `/cadence:cad-config` offers to set it, as [Execution and parallelism](../configuration/execution.md) describes.
 
 When one is missing, Cadence prints one line naming it, and the stories are built one at a time in the main tree. A set of one always is.
