@@ -69,7 +69,7 @@ The next `/cadence:cad-next` then plans it. When every story left is held or bui
 
 ## A run that stops
 
-A story a stopped run left in progress or in review is unfinished. The next `/cadence:cad-next` finishes unfinished stories before it starts any new story, and no ready story starts while one waits. If an earlier build of a story never came back, Cadence first asks whether another session is still building it. Unless you say plainly that none is, the run ends with nothing changed.
+A story a stopped run left in progress or in review is unfinished. The next `/cadence:cad-next` finishes unfinished stories before it starts any new story, and no ready story starts while one waits. If an earlier build of a story never came back, Cadence first asks whether another session is still building it. Unless you say plainly that none is, the run ends with nothing changed. A finished story's diff review isn't run again over a range it already covered: the review's file in the story's records folder is named by that range, and Cadence looks for it first.
 
 ## What the run leaves
 
