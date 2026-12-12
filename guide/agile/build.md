@@ -21,7 +21,7 @@ A story that is already planned is never planned again, and the sprint's stories
 
 ## Plan a story
 
-Cadence plans the story from what it delivers, its acceptance lines and its files. The plan is checked when `workflow.plan_check` is true, which it isn't by default, and reviewed at the plan review's gate, `review.triggers.plan.gate`. Its default, `advisory`, fires the review and doesn't wait for it. A plan that comes out over `workflow.max_plan_tasks` holds the story.
+The planner agent plans the story from what it delivers, its acceptance lines and its files. The plan is checked when `workflow.plan_check` is true, which it isn't by default, and reviewed at the plan review's gate, `review.triggers.plan.gate`. Its default, `advisory`, fires the review and doesn't wait for it. A plan that comes out over `workflow.max_plan_tasks` holds the story.
 
 A plan can need a file the story's `files` doesn't hold. Cadence prints each file with why and asks once:
 

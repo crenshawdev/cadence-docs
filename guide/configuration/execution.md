@@ -50,14 +50,6 @@ Enable the goal-backward deep-verification path. The risk floor can request it a
 
 Change the next-step suggestion for an unplanned phase in `/cad-progress`, and the `Next:` step `/cad-phase add` writes when it adds a phase and no other phase is unfinished. It suggests planning instead of context gathering; it does not skip a workflow step.
 
-### `workflow.inline_plan_threshold`
-
-**Default:** `3` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 0 or greater.
-
-Task count at or below which `/cadence:cad-plan --inline` plans the phase in the session rather than dispatching the planner. On the agile path it decides who plans each story, with no flag: at or under it the session plans the story and over it the planner does, and no PLAN.md is written either way.
-
 ### `workflow.max_plan_tasks`
 
 **Default:** `8` · **Type:** integer · **Scope:** repository or user-global.
