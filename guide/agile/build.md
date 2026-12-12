@@ -50,7 +50,7 @@ A set of stories is built side by side, each in its own worktree off the sprint 
 
 When one is missing, Cadence prints one line naming it, and the stories are built one at a time in the main tree. A set of one always is.
 
-Side by side, the run before the build plans every story. In the next run Cadence builds them together, merges each story's branch into the sprint's branch one at a time, and runs the suite once. The reviews and checks then run in the main tree, as above. When fewer than two planned stories are left, they are built one at a time.
+Side by side, the run before the build plans every story. In the next run one workflow builds them together, merges each story's branch into the sprint's branch one at a time, runs the suite once, and runs each story's risk check, advisory review and check in the main tree, as above. A story that needs you, or a review gate other than advisory, comes back to the session and goes on from there one step at a time. When fewer than two planned stories are left, they are built one at a time.
 
 A merge conflict stops the run. Cadence names the story and the conflicting paths and asks you. It never aborts or settles the merge. Once it is settled, the next `/cadence:cad-next` takes the sprint up again.
 
