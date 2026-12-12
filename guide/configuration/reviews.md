@@ -30,6 +30,8 @@ Store model IDs and credential-file paths in configuration, never API keys. Cred
 
 At the `adjudicated` gate, the reviewers run as agents of one workflow, and one checker agent per reviewer checks that reviewer's findings. The main session still merges the results, groups findings that share a root cause and runs your triage. The blocking risk review, `risk_surface` at `blocking`, runs as that workflow too, and a surviving blocker or high still stops the run. A plan review of a phase with more than one plan gives each plan its own reviewer, plus one lighter reviewer that checks the plans fit together, while a cross-model provider is still called once over all of them. A workflow burns usage faster than one session doing the same review. When Claude Code's `Workflow` tool isn't available, the main session checks each finding itself.
 
+When you choose to fix a survivor, the finding is recorded with the commit that fixes it. A fix to a record that isn't committed, such as a story's plan under `.planning/` on a project with `planning.commit_docs` false and `.planning/` ignored, has no commit to make, so the finding is recorded with that record's path and no commit is attempted.
+
 Triage shows each survivor with what breaks, why it matters, what is still uncertain and a recommendation. Ask for any survivor and you also get what triggers it and what proves it. The review file holds all six. A finding the check could neither prove nor refute shows as suspected, with the next check that would settle it.
 
 ## Risk surfaces
