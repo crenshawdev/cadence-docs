@@ -21,7 +21,9 @@ A story that is already planned is never planned again, and the sprint's stories
 
 ## Plan a story
 
-Cadence plans the story from what it delivers, its acceptance lines and its files. The plan is checked when `workflow.plan_check` is true, which it isn't by default, and reviewed at the plan review's gate, `review.triggers.plan.gate`. Its default, `advisory`, fires the review and doesn't wait for it. A plan that comes out over `workflow.max_plan_tasks` holds the story.
+The planner agent plans the story from what it delivers, its acceptance lines and its files. The plan is checked when `workflow.plan_check` is true, which it isn't by default, and reviewed at the plan review's gate, `review.triggers.plan.gate`. Its default, `advisory`, fires the review and doesn't wait for it. A plan that comes out over `workflow.max_plan_tasks` holds the story.
+
+Every story's planning runs as one workflow, `cadence:plan-wave`, whether the stories are planned side by side or one at a time: the planner, the plan written into the story's record and sized, the executor's brief checked with one revision if it's refused, the checker with one revision and a narrowed re-check on a blocker, and the plan review. The session makes one call to start it and one to read where each story stands. A story comes back to the session only when it needs you or a step the workflow doesn't take: files to add, a plan too big or over the task ceiling, a blocker still standing after the re-check, a plan review gate other than `advisory` with the Claude reviewer alone, or an agent that returned nothing usable. Once you settle it, that story goes back into the workflow from the step that follows. Planning needs the `Workflow` tool, and without it no story is planned.
 
 A plan can need a file the story's `files` doesn't hold. Cadence prints each file with why and asks once:
 
@@ -38,6 +40,8 @@ Each story can get a diff review too, before its check, at the diff review's gat
 
 Then the story's acceptance lines are checked, and the story is done when each one passes. When a line fails, the story gets one fix round in the same run: the executor fixes those lines only, and the story is checked again. A story that still fails stays in progress. The run builds nothing more, names the story with its failing lines and ends. The next run takes that story again before any story starts.
 
+Before it rules any line, the check looks at the working tree outside `.planning/`. A changed tracked file or an untracked file git doesn't ignore stops it, since a file the executor made and never committed could make a line pass. Your own work doesn't stop it: when a story moves to in progress, Cadence records what was already changed or untracked there, and the check passes a path that is still as it was then. That record lives in git's own folder, in `cadence/<story>-tree.snapshot` under `git rev-parse --git-common-dir`, so every worktree of the repository reads it and it never gets committed. It's taken once: a resumed build keeps the first one. With no record, every change outside `.planning/` stops the check. A path the build changed, or one that appeared after it started, still stops it. So does a file your editor keeps rewriting, such as one under `.idea/`. Commit it, ignore it or move it out of the way.
+
 ## One at a time or side by side
 
 A set of stories is built side by side, each in its own worktree off the sprint branch's head, only when all of these hold:
@@ -46,11 +50,12 @@ A set of stories is built side by side, each in its own worktree off the sprint 
 - `parallelization.enabled` and `parallelization.use_worktrees` are both true.
 - The session has the `Workflow` tool.
 - No story's files reach a nested repository, a git repository inside the project that the project ignores. A worktree holds no ignored clone, so such a story builds in the main tree.
+- No story's plan sets `main_tree: true`. The planner and the plan reviewer are told whether the story builds in a worktree, where a command that leaves it or a write into the main checkout is refused, and the planner sets the field only when a task truly must work outside the worktree.
 - Claude Code's `worktree.baseRef` setting is `head`, so the host forks each worktree from HEAD. Unset, it means `fresh`, which doesn't count. `/cadence:cad-config` offers to set it, as [Execution and parallelism](../configuration/execution.md) describes.
 
 When one is missing, Cadence prints one line naming it, and the stories are built one at a time in the main tree. A set of one always is.
 
-Side by side, the run before the build plans every story. In the next run Cadence builds them together, merges each story's branch into the sprint's branch one at a time, and runs the suite once. The reviews and checks then run in the main tree, as above. When fewer than two planned stories are left, they are built one at a time.
+Side by side, the run before the build plans every story. In the next run one workflow builds them together, merges each story's branch into the sprint's branch one at a time, runs the suite once, and runs each story's risk check, advisory review and check in the main tree, as above. A story that needs you, or a review gate other than advisory, comes back to the session and goes on from there one step at a time. When fewer than two planned stories are left, they are built one at a time.
 
 A merge conflict stops the run. Cadence names the story and the conflicting paths and asks you. It never aborts or settles the merge. Once it is settled, the next `/cadence:cad-next` takes the sprint up again.
 
@@ -69,7 +74,7 @@ The next `/cadence:cad-next` then plans it. When every story left is held or bui
 
 ## A run that stops
 
-A story a stopped run left in progress or in review is unfinished. The next `/cadence:cad-next` finishes unfinished stories before it starts any new story, and no ready story starts while one waits. If an earlier build of a story never came back, Cadence first asks whether another session is still building it. Unless you say plainly that none is, the run ends with nothing changed.
+A story a stopped run left in progress or in review is unfinished. The next `/cadence:cad-next` finishes unfinished stories before it starts any new story, and no ready story starts while one waits. If an earlier build of a story never came back, Cadence first asks whether another session is still building it. Unless you say plainly that none is, the run ends with nothing changed. A finished story's diff review isn't run again over a range it already covered: the review's file in the story's records folder is named by that range, and Cadence looks for it first.
 
 ## What the run leaves
 

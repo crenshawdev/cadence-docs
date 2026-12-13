@@ -22,11 +22,13 @@ You don't have to explain an earlier decision again just because the session cha
 /cadence:cad-plan 1
 ```
 
-The planner divides the phase into executable tasks. Each task names its files, actions and verification. A phase can have several plans; reaching a plan-size limit should split the work, not remove requirements.
+The planner divides the phase into executable tasks. Each task names its files, actions and verification. The planner runs each verification command once before it returns the plan, so a command that can't fail for the right reason gets fixed first, and it checks what a task assumes about an outside tool, library or service against that tool's current docs. A phase can have several plans; reaching a plan-size limit should split the work, not remove requirements.
 
 When you read the result, check that it delivers the intended behavior and respects the decisions already made. Under an accepted testing policy, its `Verify:` fields also define a [bounded testing scope](../testing/scope.md): what existing checks cover, what must be added and what will be enough to finish.
 
 Plan review provides a second opinion. The optional plan checker is separate and is off by default. Its presence isn't a reason to turn a small change into a longer process.
+
+The whole plan runs as one workflow, `cadence:plan-phase`: the planner, the size, brief and census checks with one fix each, the checker with one revision and a narrowed re-check on a blocker, the plan review, then the requirement rows, the position in `STATE.md` and the commit. The questions that need you come first, before it starts: which phase, whether to replace plans already there, and whether to commit on a protected branch. After that the session hears back once, unless the run needs you again: a phase too big for one plan, a lease the census check still refuses, a blocker still standing after the re-check, a checker that returned nothing usable, or a plan review gate that waits (`blocking` or `adjudicated`, or an advisory review with a cross-model reviewer). Once you settle it, the run picks up from the step that follows. Planning needs the `Workflow` tool, and without it no phase is planned.
 
 ## Execute when you're ready for commits
 

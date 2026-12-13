@@ -21,7 +21,7 @@ Progress derives the state from phase artifacts and Git, using the state cursor 
 
 A summary isn't proof that every later gap plan has run. Progress also checks for outstanding plans and deferred reviews.
 
-The normal progress command can reconcile a stale state cursor. For a read-only summary, use `/cadence:cad-progress --stats`; `--trace` gives a read-only view of what the current phase's run did.
+The normal progress command can reconcile a stale state cursor. For a read-only summary, use `/cadence:cad-progress --stats`.
 
 ## Leave a deliberate pause
 

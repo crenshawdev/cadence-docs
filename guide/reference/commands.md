@@ -28,7 +28,7 @@ A project is on this path or on the old path, one or the other. The tables below
 | `/cadence:cad-new-project` | Old | `[--research] [--brief <file or design folder>]` | Establish the project, requirements and roadmap. `--research` requests research; `--brief` starts from decisions already written down. A Seldon design folder after `--brief` starts the project from the design. |
 | `/cadence:cad-adopt` | Old | None | Read an existing repository and establish its project record and remaining-work roadmap. |
 | `/cadence:cad-context` | Old | `[N]` | Settle phase decisions and acceptance criteria. Writes `CONTEXT.md`; optional before planning. |
-| `/cadence:cad-plan` | Old | `[N] [--skip-check] [--inline] [--gaps]` | Create executable plans. `--skip-check` bypasses the optional checker, `--inline` requests the inline path, and `--gaps` plans outstanding verification gaps. Plan review is separate. |
+| `/cadence:cad-plan` | Old | `[N] [--skip-check] [--inline] [--gaps]` | Create executable plans. `--skip-check` bypasses the optional checker, `--inline` is retired and only prints that the planner writes every plan, and `--gaps` plans outstanding verification gaps. Plan review is separate. |
 | `/cadence:cad-map` | Both | None | Build or refresh the code map: what the code is, what touches what and which tests pin it. Runs only with `planning.code_map` on, and starts nothing until you type a yes, on a refresh too. To cut the modules afresh, remove the stored list with `rm .planning/records/codemap/index.json`. |
 | `/cadence:cad-execute` | Old | `[N] [--rerun]` | Execute plans, run checks and commit tasks. Normally it checks for already completed work; `--rerun` explicitly requests replay. |
 | `/cadence:cad-verify` | Old | `[N] [--sweep] [--deep]` | Verify acceptance criteria and record results. With a testing policy, required checks are automated and CI-only work stays pending. `--deep` requests the goal-backward pass; `--sweep` checks across phases. |
@@ -68,9 +68,9 @@ See [finish and publish](../working/publish.md) before using the closing command
 
 | Command | Path | Arguments | What it does |
 |---|---|---|---|
-| `/cadence:cad-progress` | Old | `[--stats or --trace]` | Derive the project state and offer the next action. The normal path can reconcile the cursor; `--stats` and `--trace` are read-only views. |
-| `/cadence:cad-report` | Old | `[N] [--all]` | Read a phase's run record, including dispatch costs and review outcomes. `--all` gives the milestone view. |
-| `/cadence:cad-suggest` | Old | `[N]` | Propose configuration changes supported by the run record. With no phase, read the whole record. Applies no changes itself. |
+| `/cadence:cad-progress` | Old | `[--stats]` | Derive the project state and offer the next action. The normal path can reconcile the cursor; `--stats` is a read-only view. |
+| `/cadence:cad-report` | Old | None | Deprecated. Prints one line saying so and reads nothing. |
+| `/cadence:cad-suggest` | Old | None | Deprecated. Prints one line saying so and reads nothing. |
 | `/cadence:cad-capture` | Both | `[todo, seed or note] <text> [--phase N] [--cadence]` | Save an idea without changing the current task's scope. On an agile project it adds the text as an item at the bottom of the backlog, and the kinds and `--phase` don't apply. `--cadence` writes to the Cadence-wide queue beside your global configuration. |
 | `/cadence:cad-config` | Both | `[key=value ...]`, `<a sentence>`, `--walk`, `--review [redetect]`, `--surfaces`, `--testing`, or `--roles [--global]` | Configure the project through the full `--walk`, a direct setting or a guided setup. With the menu on (`workflow.config_menu=true`, off by default), no arguments opens six groups of settings and a sentence says what to change; with it off, no arguments opens the walk. See the [configuration reference](../configuration/index.md). |
 | `/cadence:cad-health` | Old | None | Report structural problems in `.planning/`, configuration and the active testing-policy setup. |

@@ -41,13 +41,7 @@ todo or idea without derailing the phase you're in.
 
 When the phases that make up a release are done, `/cad-milestone` audits that
 nothing was silently dropped, bumps the version, prunes the completed phases
-from the live roadmap, and evolves the docs for the next cycle. It also reads
-the run record back at you: `/cad-suggest` turns the whole live trace, every milestone
-still in it, into evidence-backed retune suggestions, a gate whose fires kept coming back empty, a
-role whose retries kept climbing the ladder, each named with its config key, the value
-in force, the direction to move it and the target value where the record can
-price one, and it ends by offering to route the tweaks you accept to
-`/cad-config` rather than writing any of them itself. To publish, `/cad-land`
+from the live roadmap, and evolves the docs for the next cycle. To publish, `/cad-land`
 asks how you want to ship, push, MR or PR, tag, or leave it local, with no
 preselected default, and does exactly that. Before it asks, it names the issues
 this branch's commits reference and which of them are still open on the forge

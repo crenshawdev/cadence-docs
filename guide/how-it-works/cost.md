@@ -2,18 +2,11 @@
 
 The useful question is what it costs to finish the work with enough confidence to keep it. A cheap dispatch that creates a day of rework wasn't cheap.
 
-Cadence gives you separate choices for role models, effort, review gates and external providers. Start with the work the role has to do, then use the run record to see where the spend went.
+Cadence gives you separate choices for role models, effort, review gates and external providers. Start with the work the role has to do, then use Claude Code's own session logs to see where the spend went.
 
 ## Read an actual run
 
-```text
-/cadence:cad-report 1
-/cadence:cad-report --all
-```
-
-The report brings together dispatch costs and recorded outcomes. Use `/cadence:cad-suggest` when you want configuration suggestions tied to that evidence. It proposes changes; it doesn't apply them itself. `/cadence:cad-report` and `/cadence:cad-suggest` are old-path commands, and both refuse an agile project.
-
-The trace can be incomplete, and a reported cost is only as good as the data available for that dispatch. Treat gaps as gaps.
+Cadence keeps no per-agent cost record. Claude Code's own session logs hold each session's and each agent's token use, and those are what to measure a run by. `/cadence:cad-report` and `/cadence:cad-suggest` are deprecated: each now prints one line saying so and reads nothing.
 
 ## Context is part of the cost
 
@@ -37,4 +30,4 @@ Don't add command and dispatch weights together and call the result the main ses
 
 The [published cost notes](https://github.com/crenshawdev/cadence-docs/blob/main/COST.md) contain dated measurements from my own account. They compare my Cadence sessions with my freeform work; they aren't a controlled experiment or a prediction of your bill.
 
-For your project, use your own run record. Change a setting for a reason you can name, then see whether it improved the work. More reviewers and higher effort both need to earn their place.
+For your project, use your own session logs. Change a setting for a reason you can name, then see whether it improved the work. More reviewers and higher effort both need to earn their place.

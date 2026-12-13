@@ -80,11 +80,8 @@ and needs no re-pin.
 ## What this file does not carry
 
 No published phase-trace evidence. `.planning/records/trace.jsonl` is written
-by `planning.mjs trace append` and the seam scripts (`route.mjs` writes the
-routing event and, per dispatch site, the bracket's dispatch half), per phase on
-the old path and per sprint and story on the agile path. `/cad-progress --trace`
-renders an old-path project's; `/cad-progress` refuses an agile project, so
-nothing renders its trace. The intent was to publish one from a project that is
+by `planning.mjs trace append` and the seam scripts, per phase on the old path
+and per sprint and story on the agile path. Nothing renders it. The intent was to publish one from a project that is
 not Cadence itself.
 
 Checked 2026-08-09 across every project on this machine with a `.planning/`

@@ -664,12 +664,10 @@ story ends without building it, so a host that clears on its own can clear
 between the plan and the build. The plan lives in the story's record, written by
 the script and never as a PLAN.md, and the next `/cad-next` builds it.
 
-`workflow.inline_plan_threshold` decides who plans a story. The run estimates
-how many tasks the plan will hold from the story's goal, acceptance lines and
-files. At or under the threshold the session plans it under the planner's rules,
-and over it the planner agent does, and a threshold of 0 sends every story to the
-agent. The story's `size` decides no step: it is only an estimate of the work,
-and no step of the build reads it.
+The planner agent plans every story. It writes the plan to a file the run names,
+and the script copies that file into the story's record, so the session never
+retypes a plan. The story's `size` decides no step: it is only an estimate of the
+work, and no step of the build reads it.
 
 A plan over `workflow.max_plan_tasks` holds the story and doesn't split it. A
 story is one plan, so nothing is dispatched again to split one, and the sprint's

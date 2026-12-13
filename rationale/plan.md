@@ -113,10 +113,6 @@ Both are advisory because a measurement that could halt planning is the gate
 this cycle deliberately did not ship: a threshold needs a legitimate-zero rate
 to be set against, and these two counts are what produce it.
 
-`inline_plan` runs both for the same reason one step further on (D-12):
-criterion 2 names `/cad-plan`, not a dispatch mode, and leaving the cheap path
-out would make it the one path with no citation data.
-
 ## done - why the three citation states are named apart
 
 A near-zero count reads two ways that need opposite fixes: the search surfaced

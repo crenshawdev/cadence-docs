@@ -37,6 +37,14 @@ A move or a drop is committed, unless records are kept local, and on a protected
 
 On an agile project, your sentence becomes one item at the bottom of the backlog. The old path's todo, seed and note kinds and `--phase` don't apply here. Capturing parks the idea and doesn't start work on it. Move the item up with `/cadence:cad-backlog` when you want it sooner.
 
+## Change an item's done-when lines
+
+```text
+/cadence:cad-backlog edit <item> <done-when lines>
+```
+
+Name one item, never a story, and its new done-when lines, the whole new list. Cadence writes them to a file and calls `agile.mjs backlog edit --id <item> --payload <file>`, where the file holds `{"done_when": ["...", "..."]}`. Sprint planning copies an item's lines into the sprint, so the same call rewrites that copy in every open sprint that holds one, and an empty list takes the copy out. A closed sprint keeps its copy, the lines it was judged against. Nothing else on the item changes, and the edit is committed as a move is.
+
 ## Refine the top entries into stories
 
 ```text
@@ -49,7 +57,7 @@ Refinement runs on the release branch. The first time, Cadence makes that branch
 
 1. It says how many entries at the top it will refine and why, and lets you keep that number or give another.
 2. It reads each entry and the code it touches, then proposes its stories. Each story carries what it delivers, its acceptance lines, the files it will change, the stories it builds on and a size of S, M or L.
-3. It shows every story with its size and asks you to approve the sizes. Nothing is written before you do.
+3. When an acceptance line needs a paid model run to check, such as `claude -p` or a live eval run, it says so and how many runs one check takes. Then it asks you to approve the sizes, with every story and its size in the question itself. Nothing is written before you do.
 4. A story sized L is split before it is written.
 5. The approved stories move to ready and are committed, unless records are kept local. The run ends there.
 

@@ -60,7 +60,7 @@ Five of those files carry open work, and the switch copies it into `.planning/ag
 
 - **The project file.** Its sections, What This Is, Core Value, Out of Scope, Constraints and Key Decisions, go to `.planning/agile/project.md`.
 - **The requirements file.** The open requirements go to `.planning/agile/REQUIREMENTS.md`, with the highest ID of each prefix the old file used, so a new requirement's ID counts past it.
-- **The capture file.** Each open capture becomes an item in the backlog.
+- **The capture file.** Each open capture becomes an item in the backlog. The item is named by the todo's first sentence, with a leading `(backlog)` tag dropped and a long name cut near 100 characters, and the todo's whole text becomes the item's outcome, which refinement reads.
 - **The declined ledger.** `records/DECLINED.md` is copied to `.planning/agile/declined.md`.
 - **The filed ledger.** `records/FILED.md` is copied to `.planning/agile/filed.md`.
 
@@ -95,7 +95,7 @@ Converting makes this:
 - The open release becomes one epic.
 - Each unfinished story becomes an item in the backlog.
 - Each unfinished epic that isn't yet cut into stories becomes an item in the backlog.
-- Each open capture in the old capture file, `.planning/agile/backlog.md`, becomes an item in the backlog.
+- Each open capture in the old capture file, `.planning/agile/backlog.md`, becomes an item in the backlog, named and given an outcome as a switch does.
 - A new `.planning/agile/REQUIREMENTS.md` holds the requirements still open, with the highest ID of each prefix the project used, so a new requirement's ID counts past it.
 - The 4.5.0 to 4.7.0 files are archived at `.planning/agile/_archive-4.5/`, with names and layout unchanged: `epics/`, `releases/`, `release.md`, `project.md`, the old capture file `backlog.md` and the old `REQUIREMENTS.md`.
 

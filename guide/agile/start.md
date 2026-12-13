@@ -38,6 +38,10 @@ If you've already worked the idea through in Seldon, start from the design inste
 
 The folder is the one holding `brief.md`, `prd.md`, `spine.md` and `epics.md`. The design's title becomes the epic's name, and each section of `epics.md` becomes an item in the backlog. A design that is already added is refused, and nothing is written.
 
+## Where the items go
+
+Before it adds the epic, Cadence asks once whether its items go at the top or the bottom of the backlog, and recommends neither. Pick the top when the epic matters more than what the backlog already holds, such as todos a switch carried in.
+
 ## What the run leaves
 
 - The epic's record, under `.planning/agile/epics/`.

@@ -18,7 +18,7 @@ Files your `.gitignore` excludes, such as installed dependencies, aren't in a wo
 
 ## Reported limits
 
-`workflow.max_plan_bytes` reports the size of a plan's declared files; exceeding it doesn't itself refuse planning or execution. The six `workflow.max_dispatch_tokens.*` settings report a dispatch's final recorded context-window figure after it returns. They aren't token budgets enforced by the host, and they aren't cumulative token spend.
+`workflow.max_plan_bytes` reports the size of a plan's declared files; exceeding it doesn't itself refuse planning or execution.
 
 ## Local commands
 
@@ -50,14 +50,6 @@ Enable the goal-backward deep-verification path. The risk floor can request it a
 
 Change the next-step suggestion for an unplanned phase in `/cad-progress`, and the `Next:` step `/cad-phase add` writes when it adds a phase and no other phase is unfinished. It suggests planning instead of context gathering; it does not skip a workflow step.
 
-### `workflow.inline_plan_threshold`
-
-**Default:** `3` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 0 or greater.
-
-Task count at or below which `/cadence:cad-plan --inline` plans the phase in the session rather than dispatching the planner. On the agile path it decides who plans each story, with no flag: at or under it the session plans the story and over it the planner does, and no PLAN.md is written either way.
-
 ### `workflow.max_plan_tasks`
 
 **Default:** `8` · **Type:** integer · **Scope:** repository or user-global.
@@ -73,54 +65,6 @@ Maximum tasks per plan. A larger phase needs more plans, not fewer requirements.
 **Range:** 1 or greater.
 
 Reporting threshold for the summed on-disk sizes of a single plan's declared files. A crossing is reported by plan-size; it does not block dispatch or execution.
-
-### `workflow.max_dispatch_tokens.cad-planner`
-
-**Default:** `200000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
-
-Reporting threshold for `cad-planner`'s final recorded context-window size. Read after dispatch; it neither stops the agent nor caps total token spend.
-
-### `workflow.max_dispatch_tokens.cad-assumptions-analyzer`
-
-**Default:** `150000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
-
-Reporting threshold for `cad-assumptions-analyzer`'s final recorded context-window size. Read after dispatch; it neither stops the agent nor caps total token spend.
-
-### `workflow.max_dispatch_tokens.cad-verifier`
-
-**Default:** `100000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
-
-Reporting threshold for `cad-verifier`'s final recorded context-window size. Read after dispatch; it neither stops the agent nor caps total token spend.
-
-### `workflow.max_dispatch_tokens.cad-reviewer`
-
-**Default:** `150000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
-
-Reporting threshold for `cad-reviewer`'s final recorded context-window size. Read after dispatch; it neither stops the agent nor caps total token spend.
-
-### `workflow.max_dispatch_tokens.cad-executor`
-
-**Default:** `200000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
-
-Reporting threshold for `cad-executor`'s final recorded context-window size. Read after dispatch; it neither stops the agent nor caps total token spend.
-
-### `workflow.max_dispatch_tokens.cad-plan-checker`
-
-**Default:** `75000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
-
-Reporting threshold for `cad-plan-checker`'s final recorded context-window size. Read after dispatch; it neither stops the agent nor caps total token spend.
 
 ### `workflow.test_command`
 
