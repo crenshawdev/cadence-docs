@@ -58,8 +58,7 @@ ready to cut.
 Say you're starting the same small CLI tool on the agile path. You run
 `/cad-agile` in the project's directory. The first run asks the setup questions
 once, which outside models review, where the repository is hosted, which risky
-areas get an extra review, the release branch's name, your git name and email,
-and the testing policy. Then it asks for the epic's name and what it achieves,
+areas get an extra review, your git name and email, and the testing policy. Then it asks for the epic's name and what it achieves,
 and for its rough items one at a time, each with what must be true when it's
 done. Cadence writes the epic and its items into the backlog under
 `.planning/agile/` and commits them. The items can stay rough, because
@@ -101,10 +100,11 @@ drafts what went well, what could be better and what to change next, and asks
 whether to write it as shown. Each change-next line joins the backlog as an
 item, so what you'd change goes into the queue instead of staying a wish. To
 publish, `/cad-release` runs when you decide to, and `/cad-next` never starts it.
-It lists the stories accepted since the last release, asks which version it is
-with no suggestion, merges the release branch into main, tags the merge with the
-version you typed and starts the release branch again from main. Nothing is
-pushed; `/cad-land` does that.
+It lists the stories accepted since the last release, merges the release branch
+into main, tags the merge with the version the branch was made for, and deletes
+the branch here and on its remote. The first `/cad-next` after that asks for the
+next release's version and makes its branch. Main and the tag aren't pushed;
+`/cad-land` does that.
 
 That's the whole shape of the agile path: add an epic once, then `/cad-next`
 takes refinement, sprint planning, the build, the review and the retrospective

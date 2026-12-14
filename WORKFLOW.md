@@ -103,14 +103,14 @@ you decide to; `/cad-next` never starts a release.
 
 | Step | Command | Runs on | Where it stops for you |
 |---|---|---|---|
-| [Start](guide/agile/start.md) | `/cad-agile` | No branch. Setup records the release branch's name and doesn't make it. | First, on an old-path project whether to switch, or on a 4.5.0 to 4.7.0 agile project whether to convert. Then the setup questions the project hasn't answered, then the epic's name, what it achieves and its rough items. On a protected branch, by default, whether to commit there or on a new branch. |
+| [Start](guide/agile/start.md) | `/cad-agile` | No branch. | First, on an old-path project whether to switch, or on a 4.5.0 to 4.7.0 agile project whether to convert. Then the setup questions the project hasn't answered, then the epic's name, what it achieves and its rough items. On a protected branch, by default, whether to commit there or on a new branch. |
 | [The backlog](guide/agile/backlog.md) | `/cad-backlog` | No branch. | You name the move, one per run. An argument that isn't one move or one drop is asked about once, and on a protected branch, by default, the commit asks whether to commit there or on a new branch. |
-| [Refinement](guide/agile/backlog.md) | `/cad-next` | The release branch. The first run makes it from the main branch. | How many top entries to refine, then the story sizes. Nothing is written before you approve them. |
+| [Refinement](guide/agile/backlog.md) | `/cad-next` | The release branch, `release/<version>`. With no release open, it asks for the next version and makes the branch from the main branch. | The next release's version, when no release is open. How many top entries to refine, then the story sizes. Nothing is written before you approve them. |
 | [Sprint planning](guide/agile/sprint-planning.md) | `/cad-next` | The release branch. | Your pick of ready stories: the suggested set, or IDs from the listing. Nothing is written before it. |
 | [The build](guide/agile/build.md) | `/cad-next` | The sprint's branch. | A plan that needs a file its story doesn't hold: add the files or hold the story. A plan checker that returns nothing usable, or a blocker left after its one revision. A review that fails at `blocking`, or the findings an `adjudicated` review gives you to pick. Whether another session is still building a story that holds an open range. A merge conflict between stories built side by side. |
 | [The sprint review](guide/agile/review.md) | `/cad-next` | The sprint's branch; an accepted sprint is merged into the release branch. | Whether the sprint is accepted, with no answer recommended. |
 | [The retrospective](guide/agile/retrospective.md) | `/cad-next` | The release branch. | Whether to write it as shown. Its Change next lines join the backlog as items. |
-| [The release](guide/agile/release.md) | `/cad-release` | The release branch, then main for the merge and the tag. | The version, typed exactly as the tag will read. |
+| [The release](guide/agile/release.md) | `/cad-release` | The release branch, then main for the merge and the tag; the release branch is then deleted here and on its remote. | Nothing: the version is the release branch's. |
 
 A story the build holds isn't built, and the sprint's review is where it goes
 back to be split. A sprint you say isn't right is either sent back or fixed

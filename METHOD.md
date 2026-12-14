@@ -978,17 +978,19 @@ stop nothing, and the report says so, because the release ships what was
 accepted and the report only says what is left. With no story accepted since the
 last release the run says so and asks nothing.
 
-**The version is typed by the user and used exactly as typed.** It is the
-release's folder and its tag. Cadence suggests none and derives none from a tag,
-a manifest or an earlier release, so the version is the user's word and no
-file's. The question is plain prose with no options. A reply holding a single
-quote or a space, or none at all, is refused and asked again before any call.
+**Every release gets a branch of its own, named for its version.** When no
+release is open, the first `/cad-next` step that needs the branch asks for the
+next version, `v` then the number, and makes `release/<version>` from main.
+Cadence suggests none, so the version is the user's word and no file's, and a
+version already tagged is refused, so a released branch never comes back. The
+release ships under the branch's version, so the branch, the release's folder
+and its tag always agree, and `/cad-release` asks nothing about it.
 
 **The release is made in order, and each call can be finished by the next
 run.** The script writes the record, and the run commits it on the release
 branch before the merge. Then, with HEAD on main, the release branch is merged
-into main, the merge commit is tagged, and the release branch starts again from
-main. A refusal after the write ends the run and says the next `/cad-release`
+into main, the merge commit is tagged, and the release branch is deleted on its
+remote and here and its name cleared, so no release branch is ever reused. A refusal after the write ends the run and says the next `/cad-release`
 finishes the release. When `git.protected_branches` names no
 main, the run stops before the merge.
 
