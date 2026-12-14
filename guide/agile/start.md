@@ -15,12 +15,13 @@ The first run asks the setup questions once, all of them before anything is writ
 1. **Reviewers.** Which outside models review your work beside Claude, or Claude alone. A model you pick reviews here only while your user-wide settings name it too, and `/cadence:cad-config --review` does that.
 2. **Forge.** Where the repository is hosted, and whether Cadence should create it when `origin` names nothing. Setup needs `gh`, `glab` or `tea` on PATH, and without one it stops before the first question, with nothing written. Picking "None of these" stops it with nothing written too.
 3. **Risky areas.** Which kinds of risky change get an extra review. Cadence scans the project first and recommends a set.
-4. **Release branch.** The release branch's name. This records the name and doesn't create the branch. A protected branch's name, `cadence`, or a name that starts with `cadence/sprint-` or `cadence/fix-` is recorded but doesn't count as an answer, so `/cadence:cad-next` refuses with setup still open and the next `/cadence:cad-agile` asks again.
-5. **Git name and email.** The identity your commits in this project carry. Both are written to this repository's git config and nowhere else.
-6. **Records.** Asked only when git ignores the planning folder while records are set to be committed. You keep the records local, so Cadence commits none of them, or you stop and change what git ignores.
-7. **Testing policy.** Last. Cadence recommends one and you accept or adjust it, as [Start or adopt a project](../getting-started/start.md) describes.
+4. **Git name and email.** The identity your commits in this project carry. Both are written to this repository's git config and nowhere else.
+5. **Records.** Asked only when git ignores the planning folder while records are set to be committed. You keep the records local, so Cadence commits none of them, or you stop and change what git ignores.
+6. **Testing policy.** Last. Cadence recommends one and you accept or adjust it, as [Start or adopt a project](../getting-started/start.md) describes.
 
 A run stopped partway keeps what it wrote. The next run asks only what is still open.
+
+Setup asks nothing about the release branch. Every release gets its own, and the first `/cadence:cad-next` that needs one asks for the next release's version, as [Release](release.md) describes.
 
 ## Add an epic from questions
 
