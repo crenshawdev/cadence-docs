@@ -40,6 +40,10 @@ Context7 is used when it's installed and skipped when it's not, and Cadence does
 
 `git-guard` runs before each Bash call, inside a Cadence project only. It reads the project's config, your user-global config and the repository's git settings, and writes nothing. What it asks about or refuses is under "Shell commands" below.
 
+## The hook that says hello
+
+`welcome` runs when a session starts or resumes, in every project. It prints `cadence-core/welcome.txt` to you, and not to Claude, the first time that text is new to your install, and it saves the text it showed in the plugin's data folder so it doesn't repeat. It makes no network calls and reads nothing in your project.
+
 ## The Workflow tool
 
 `/cadence:cad-plan`, `/cadence:cad-plan-review`, `/cadence:cad-execute`, `/cadence:cad-verify`, `/cadence:cad-task`, `/cadence:cad-debug` and `/cadence:cad-next` list `Workflow` in `allowed-tools`. It runs the review panel as a workflow for every adjudicated review and every blocking risk review, whenever the tool is available in the session. When it runs, Cadence reads the host's run file for that workflow, `workflows/<run id>.json` under the session directory, read-only, to take the result. It also reads the run's journal beside the run file, `subagents/workflows/<run id>/journal.jsonl` under the session directory, read-only: the findings and rulings are read from it, it holds the full text each reviewer and checker returned, and it stays on this machine.
@@ -61,6 +65,7 @@ What Cadence writes outside your repository:
 - `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when a setup interview or `/cadence:cad-config` saves a machine-wide answer;
 - `CAPTURE.md` beside that config, from `/cadence:cad-capture --cadence`;
 - the `worktree.baseRef` key, merged into `.claude/settings.json` or `~/.claude/settings.json`, only after you pick the file at `/cadence:cad-config`;
+- `welcome-shown.txt` in the plugin's data folder under `~/.claude/plugins/data/`, the last welcome message you were shown;
 - scratch directories from `mktemp` under `TMPDIR`, or `/tmp` when it's unset;
 - scratch directories the scripts make under the system temp directory and remove when done: `config.mjs preview` copies your repository and user-global configs into one to try a change on, and, when your commits are signed, `/cadence:cad-agile`'s check that git can sign here makes another;
 - a temporary file beside each write to your user-global config or to `CAPTURE.md`, renamed into place, and a `CAPTURE.md.lock` file beside the queue while `/cadence:cad-capture --cadence` appends.
