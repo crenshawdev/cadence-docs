@@ -10,9 +10,13 @@ For example, to build stories one at a time:
 
 ## Parallel work needs independent stories
 
-Enabling parallelization doesn't force a parallel run. Stories must be independent, with non-overlapping declared files, and the host must support the required worktree behavior. If Cadence can't establish that, it runs sequentially. `/cadence:cad-next` builds a sprint's wave of stories side by side under two more conditions: the wave holds two or more ready stories, and no story's files reach a nested repository.
+Turning parallelization on doesn't force a parallel build. Cadence builds two or more ready stories side by side when they build on nothing unfinished, share no file, touch no repository inside the project, and the host supports the worktrees it needs. Otherwise it says which condition failed and builds them one at a time. [Build the sprint](../agile/build.md#one-at-a-time-or-side-by-side) has the full list.
 
-The host's `worktree.baseRef` setting must resolve to `head` for this path. It belongs in Claude Code's settings, outside Cadence's schema. `/cadence:cad-config` offers to configure it when worktrees are enabled and asks which settings file to update. Disabling worktrees leaves parallel execution unavailable.
+A plan can name files its story didn't list. They're added to the story when the plan is saved, so two stories that turn out to share one aren't built together.
+
+Planning always needs Claude Code's `Workflow` tool, even for one story.
+
+Claude Code's own `worktree.baseRef` setting has to be `head`. Unset, it starts a worktree from the remote's default branch, which doesn't have your sprint's commits. `/cadence:cad-config` offers to set it and asks which settings file to use, and `/cadence:cad-config worktree.baseRef=head` goes straight there. Disabling worktrees leaves parallel execution unavailable.
 
 Files your `.gitignore` excludes, such as installed dependencies, aren't in a worktree. They reach one only through Claude Code's own `worktree.symlinkDirectories` setting or a `.worktreeinclude` file, and Cadence never writes either. A suite that needs those files fails in a worktree until you set one up.
 
@@ -22,7 +26,9 @@ Files your `.gitignore` excludes, such as installed dependencies, aren't in a wo
 
 ## Local commands
 
-`workflow.test_command` and `workflow.lint_command` are user-global only. Repository values are ignored. When no override is configured, the workflows use their documented project-manifest detection or fallback. The lint override covers lint, not a separately configurable typecheck command.
+`workflow.test_command` and `workflow.lint_command` are user-global only, because a repository shouldn't choose a command that runs on your machine. Without them an agent uses the test, lint and typecheck scripts the project's manifests name.
+
+Set `workflow.test_command` if you can. Two things depend on it: the suite that runs once after stories built side by side are merged, and the suite that tests a sprint's landing when you send part of it back. The landing stops without it.
 
 ## Settings
 
@@ -30,7 +36,7 @@ Files your `.gitignore` excludes, such as installed dependencies, aren't in a wo
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Add the optional plan-checker pass before implementation. This is separate from the standing plan-review trigger.
+Have another agent check each plan before it's built. A blocker it finds gets one revision and one more check, and if it still stands you decide. This is separate from the plan review.
 
 ### `workflow.max_plan_tasks`
 
@@ -38,7 +44,7 @@ Add the optional plan-checker pass before implementation. This is separate from 
 
 **Range:** 1 or greater.
 
-Maximum tasks per plan. A story is one plan: a plan over the ceiling holds the story, and the sprint review is where it's split.
+Maximum tasks per plan. A story is one plan: a plan over the ceiling holds the story. The sprint's review sends it back, and refinement splits it.
 
 ### `workflow.max_plan_bytes`
 
@@ -46,25 +52,25 @@ Maximum tasks per plan. A story is one plan: a plan over the ceiling holds the s
 
 **Range:** 1 or greater.
 
-Reporting threshold for the summed on-disk sizes of a single plan's declared files. A crossing is reported by plan-size; it does not block dispatch or execution.
+The total size of a story's files above which Cadence says so. It stops nothing.
 
 ### `workflow.test_command`
 
 **Default:** `null` · **Type:** string or null · **Scope:** user-global only.
 
-Override the local test command. `null` means no override; the executor and verifier use their project-manifest fallback. Set this in the user-global layer.
+The command that runs the whole suite. `null` leaves an agent to use the project's own test script.
 
 ### `workflow.lint_command`
 
 **Default:** `null` · **Type:** string or null · **Scope:** user-global only.
 
-Override the executor's pre-commit lint command. With no override, command detection reads the project manifests. There is no companion typecheck setting.
+The lint command an agent runs before each commit. `null` uses the project's own lint and typecheck scripts. An error on a line the task changed has to be fixed before the commit, and one anywhere else is reported.
 
 ### `workflow.config_menu`
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Turn on the new `/cadence:cad-config` menu. With it on, no arguments opens six groups of settings, and you can pick a setting by number or say what you want to change in a sentence. Each change is previewed and written only after you say yes. With it off, no arguments opens the full walk as it did before the menu, and a sentence is answered with the command that turns this on. `--walk`, `key=value` and the guided flags work either way.
+Turn on the `/cadence:cad-config` menu. With it on, no arguments opens six groups of settings, and you can pick a setting by number or say what you want to change in a sentence. With it off, no arguments opens the walk, and a sentence is answered with the command that turns this on. `--walk`, `key=value` and the guided flags work either way.
 
 ### `parallelization.enabled`
 
@@ -78,7 +84,7 @@ Allow independent stories to be built concurrently when the worktree and indepen
 
 **Range:** 1 or greater.
 
-Maximum simultaneous agents for parallel execution.
+How many stories are planned or built at once. The reviewers and checkers of those stories run on top of it.
 
 ### `parallelization.use_worktrees`
 

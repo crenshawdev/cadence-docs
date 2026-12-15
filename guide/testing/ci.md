@@ -2,7 +2,7 @@
 
 Under an accepted testing policy, every required test runs in GitHub Actions without someone preparing data, starting a service or certifying the result. Automatically provisioned services are fine; their setup and cleanup belong in the job.
 
-`testing.required_jobs` names the jobs Cadence checks. Installing or extending the workflow is a plan task because the dependencies, fixtures and services are specific to the project. Existing workflows are extended rather than overwritten.
+`testing.required_jobs` names the jobs Cadence checks. When one is missing, accepting the policy adds an item to the top of an agile backlog to build it, because the dependencies, fixtures and services are specific to the project. Existing workflows are extended rather than overwritten.
 
 ## Check the product as it will be used
 
@@ -20,10 +20,10 @@ Cadence reads GitHub check runs for a specific commit. Every configured required
 
 A completed check with a skipped, cancelled or other non-success conclusion doesn't pass. A missing run, unavailable GitHub CLI or failed API request leaves the result pending.
 
-The wait is bounded to at most nine minutes per call. A timeout leaves the checks pending and lands nothing. Run `/cadence:cad-land` again to resume.
+The wait is bounded to at most nine minutes per call. By then the request is open. A timeout leaves it open and unmerged, and `/cadence:cad-land` again goes on waiting.
 
 On GitHub, the policy's landing path checks the required jobs at the branch head before merging. A green result for an earlier commit doesn't satisfy that requirement. Policy mismatches or reported weakening stop the unattended landing path too.
 
 ## Other forges
 
-Cadence enforces this policy through GitHub Actions. On Forgejo or GitLab, it reports enforcement as unavailable. A required pending check doesn't become optional because that integration is unavailable; it remains required until settled by an automated check or explicitly made optional by you.
+Cadence enforces this policy through GitHub Actions. On GitLab, Forgejo or Gitea it can't read the results, so an unattended land opens the request and leaves the merge to you. A required pending check doesn't become optional because that integration is unavailable; it remains required until settled by an automated check or explicitly made optional by you.

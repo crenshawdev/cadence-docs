@@ -55,4 +55,4 @@
 ---
 
 [Contributing](contributing.md)
-[Design decisions and lineage](lineage.md)
+[Design decisions](design.md)

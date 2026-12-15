@@ -8,7 +8,7 @@ Accept or adjust the project's policy through:
 
 The [testing chapter](../testing/policy.md) explains the decisions behind these settings. All nine `testing.*` keys are repository-only. A user-global write is refused, and a hand-edited global testing section is ignored during the merge.
 
-Defaults alone don't activate the policy: `testing.scope` must name an accepted scope. Policy acceptance records the source scope, thresholds, commands and required jobs together. Change them through that policy discussion rather than treating a failing gate as permission to loosen them.
+Defaults alone don't activate the policy: `testing.scope` must name an accepted scope. Policy acceptance records the source scope, thresholds, commands and required jobs together. Change them through that policy discussion rather than treating a failing gate as permission to loosen them. Any change rewrites `.github/cadence/coverage-policy.json`, which has to be committed for CI to see it.
 
 The accepted coverage commands describe what CI runs. Cadence compares them as text against workflow files; they are separate from `workflow.test_command`, the user-global command for local test execution.
 
@@ -50,7 +50,7 @@ Separate statement-coverage threshold for tools such as Go. It is not used as a 
 
 **Default:** `[]` · **Type:** list of strings · **Scope:** repository only.
 
-Globs naming the production files to measure. An empty list leaves selection to the accepted command's defaults; review that scope during acceptance.
+Globs naming the production files to measure. Each one has to match a file Git tracks. An empty list leaves selection to the accepted command's defaults; review that scope during acceptance.
 
 ### `testing.coverage.exclude`
 
@@ -68,7 +68,7 @@ Accepted CI coverage commands. Threshold placeholders are `{lines}`, `{branches}
 
 **Default:** `[]` · **Type:** list of strings · **Scope:** repository only.
 
-Project paths that justify deeper testing because of a concrete requirement or plausible consequential defect. The stopping rule still applies.
+Project paths that justify deeper testing because of a concrete requirement or plausible consequential defect. They get deeper tests at every scope, and so do the risky areas you picked at setup. The stopping rule still applies.
 
 ### `testing.required_jobs`
 

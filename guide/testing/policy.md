@@ -6,7 +6,7 @@ You accept it for the project. Planning, implementation, review, debugging and v
 
 ## Set it up
 
-`/cadence:cad-agile` offers a recommendation with its setup questions on its first run. For a project already using Cadence, run:
+`/cadence:cad-agile` asks about testing last, on any run where the project has no policy yet, and `/cadence:cad-next` waits until it does. To set or change it at any time:
 
 ```text
 /cadence:cad-config --testing
@@ -14,7 +14,7 @@ You accept it for the project. Planning, implementation, review, debugging and v
 
 Cadence reads the existing tests, coverage settings and workflows. The recommendation names the testing scope, thresholds, production files, exclusions, coverage commands and required CI jobs. It also identifies areas that warrant deeper testing and whether the packaged product needs verification.
 
-Accept it or adjust it. A project with `testing.scope` unset has no accepted policy and keeps its existing behavior.
+Accept it or adjust it. Cadence then saves the settings, writes `.github/cadence/coverage-policy.json` and says what's still missing. When CI has no coverage job, an agile project gets an item to build one at the top of its backlog. The policy file has to be committed, even if you keep planning records local.
 
 ## Choose the depth
 
@@ -26,7 +26,7 @@ Accept it or adjust it. A project with `testing.scope` unset has no accepted pol
 
 The scope is a starting point. A focused project may still need careful tests around billing or destructive operations. Those areas belong in `testing.strong_areas` or the project's identified risk surfaces, with a reason for the additional work. The [stopping rule](scope.md) applies at every depth.
 
-Coverage recommendations start at 85% for lines and branches, preserving higher existing thresholds. Unsupported metrics are explained before acceptance. A percentage marked estimated or unknown is never used as a measured result.
+Coverage recommendations start at 85% for lines and branches, preserving higher existing thresholds. Go is measured by statements instead, and stable Rust can't measure branches, so there you choose. Unsupported metrics are explained before acceptance. A percentage marked estimated or unknown is never used as a measured result.
 
 ## Keep policy changes deliberate
 

@@ -1,37 +1,47 @@
 # Review findings
 
-A review is a second opinion about a particular plan, change or decision. Its value depends on the finding surviving contact with the code.
-
-Cadence can use a fresh-context Claude reviewer and explicitly enabled external providers. Under the default adjudicated mode, a blocking or deferred review checks each finding against its cited code before the survivors are combined, and an adjudicated gate always does: one checker agent per reviewer when the review runs as a workflow, otherwise the main session. An advisory review, the plan review's default, reports its findings as raised, and nothing checks them. Agreement between reviewers helps prioritize a finding; it doesn't replace that check.
+A review is a second opinion about a particular plan, change or decision. What it's worth depends on whether its findings survive contact with the code.
 
 ## When reviews run
 
-| Trigger | What it reviews | Default gate |
+| Review | What it reads | When you haven't set a gate |
 |---|---|---|
-| Plan | A written plan before implementation. | Advisory |
-| Diff | Each story's build, or the whole sprint at its review. | Off |
-| Risk surface | A change matching one of the project's watched risk surfaces. | Blocking |
+| Plan | A written plan, before any code. | Advisory, or blocking when the story touches a risky area. |
+| Diff | Each story's commits, or the whole sprint's. | Off. |
+| Risk | Commits that touch one of the project's risky areas. | Always blocking. |
 
-Risk can also raise the default plan-review gate. Explicit settings and waivers affect that behavior; see [review configuration](../configuration/reviews.md).
+Claude reviews with a fresh context. Models you've turned on can review the same work beside it, as [Reviews](../configuration/reviews.md) describes.
 
-An advisory review reports and continues. A blocking review stops on surviving blocker or high findings. A deferred review lets the work continue but leaves a queue that must be settled before landing. An adjudicated gate presents the surviving findings for your triage.
+**Advisory findings haven't been checked.** They're saved as they were raised, and nothing waits for them. Look at them with that in mind.
+
+**At a blocking or adjudicated gate, each one is checked against the code first.** You're told how many were raised and how many stood. The outcome is one of these:
+
+- It stands, at its own severity or a lower one.
+- It's refuted, with the code that contradicts it.
+- It's suspected: the evidence doesn't settle it. The check that would is named, and it keeps its severity until then.
+
+Two reviewers finding the same thing on their own is worth something. It still gets checked.
 
 ## Decide what earns work
 
-Look for the supported behavior affected, the evidence for the defect and the consequence of leaving it. A finding that sounds plausible still needs that connection.
+At a blocking gate the serious findings that stand are fixed without asking you first. You can say at any point that one may stand, with your reason. At an adjudicated gate you're asked about each serious one, and you pick from the others. None is the first choice there, and nothing is picked for you.
 
-In an adjudicated triage, nothing is selected by default. You choose what to act on. Findings that won't be fixed in the current work need an explicit disposition through the applicable review flow; they shouldn't quietly become extra implementation tasks.
+When you decide, look for the behavior it affects, the evidence, and what happens if you leave it. A finding that sounds plausible still needs those.
 
-Testing findings follow the [same completion rule](../testing/scope.md#know-when-to-finish) as implementation. Once the agreed checks pass, another imaginable failure isn't enough to restart test development.
+A fix for a serious finding is reviewed once more. If it still isn't right, you take it from there.
 
-## Ask for a review directly
+Findings you leave unfixed don't quietly turn into tasks. Cadence asks which ones to file as issues and records the rest as declined. It asks again before a risk finding goes to a public tracker, and it doesn't file one that quotes a secret.
+
+Findings about tests follow the [same completion rule](../testing/scope.md#know-when-to-finish) as the rest of the work. Once the agreed checks pass, another failure somebody can imagine isn't enough to start testing again.
+
+## Ask for a review
 
 | Command | Use it when |
 |---|---|
-| `/cadence:cad-plan-review <path to a plan>` | You want to review an existing or edited plan. |
-| `/cadence:cad-decision-review .planning/agile/project.md` | One consequential design decision needs examination against the code and available evidence. |
-| `/cadence:cad-minimalism-review src/` | You want a ranked list of unnecessary code or abstractions. It applies none of its suggestions. |
+| `/cadence:cad-plan-review <path to a plan>` | You wrote, imported or edited a plan. Only the findings you pick are fixed. |
+| `/cadence:cad-decision-review .planning/agile/project.md` | One decision matters enough to have somebody try to prove it wrong. |
+| `/cadence:cad-minimalism-review src/` | You want to know what could be deleted. |
 
-A consult is different. It asks another model for help with a dead end and is offered only when configured. You still accept the named provider and model before the call.
+A consult is different. It asks another model for ideas when the work is stuck, it's off until you turn it on, and you say yes each time.
 
-If a reviewer fails to run, Cadence must report that. An unavailable review is not a clean review.
+If no reviewer could run, Cadence says so and asks what to do. That isn't a clean review.

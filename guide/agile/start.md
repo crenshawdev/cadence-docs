@@ -1,6 +1,6 @@
 # Start the agile path
 
-The agile path takes work from an epic, through a backlog of stories, to planned sprints. One command starts it and adds each epic.
+The agile path takes work from an epic, through a backlog of stories, to planned sprints, a review and a release. One command starts it and adds each epic.
 
 ```text
 /cadence:cad-agile
@@ -10,24 +10,22 @@ Run it in the project's directory. You can run it again later to add another epi
 
 ## The setup questions
 
-The first run asks the setup questions once, all of them before anything is written, and asks only those the project hasn't answered. They come in this order:
+The first run asks for the settings a project can't do without. It asks only what isn't saved yet, and when there's only one possible answer it says what it chose and goes on. Every question comes before anything is written. They cover:
 
-1. **Reviewers.** Which outside models review your work beside Claude, or Claude alone. A model you pick reviews here only while your user-wide settings name it too, and `/cadence:cad-config --review` does that.
-2. **Forge.** Where the repository is hosted, and whether Cadence should create it when `origin` names nothing. Setup needs `gh`, `glab` or `tea` on PATH, and without one it stops before the first question, with nothing written. Picking "None of these" stops it with nothing written too.
-3. **Risky areas.** Which kinds of risky change get an extra review. Cadence scans the project first and recommends a set.
-4. **Git name and email.** The identity your commits in this project carry. Both are written to this repository's git config and nowhere else.
-5. **Records.** Asked only when git ignores the planning folder while records are set to be committed. You keep the records local, so Cadence commits none of them, or you stop and change what git ignores.
-6. **Testing policy.** Last. Cadence recommends one and you accept or adjust it, as [Agree on a policy](../testing/policy.md) describes.
+- **Reviewers.** Claude reviews your work by default. Cadence looks for keys for OpenAI, Gemini, DeepSeek and DeepInfra, and offers the ones that answered as a second opinion. An outside model is sent the plan or the change it reviews, so it reviews here only once your own config names it too, and `/cadence:cad-config --review` does that.
+- **Where the repository is hosted.** GitHub, GitLab, Forgejo or Gitea. With no `origin`, Cadence offers to create a private repository, or goes on without one.
+- **Risky areas.** Which kinds of change always get a review: logins, database changes, money, concurrency, destructive operations, secrets, public APIs and untrusted input. Cadence scans the project and says what it found, and recommends all eight, because an area it didn't find can still matter.
+- **Git name and email,** when Git doesn't have them. They're saved in this repository's Git config.
+- **Records.** Asked when Git ignores `.planning/` while records are set to be committed. Keep them local, or stop and change what Git ignores.
+- **Testing policy.** Cadence recommends one, and you accept or adjust it, as [Agree on a policy](../testing/policy.md) describes. A project with no code yet is asked what stack it will use first. If your CI has no coverage job, an item to build one goes to the top of the backlog.
 
-A run stopped partway keeps what it wrote. The next run asks only what is still open.
+A run that stops partway keeps what it wrote, and the next one asks only what's still open.
 
-Setup asks nothing about the release branch. Every release gets its own, and the first `/cadence:cad-next` that needs one asks for the next release's version, as [Release](release.md) describes.
+Setup doesn't ask about a version. The first `/cadence:cad-next` that needs the release's branch asks for that.
 
 ## Add an epic from questions
 
-With no argument, Cadence asks for the epic's name and what it achieves. It then asks for the epic's rough items one at a time, each with what must be true when it is done, until you say that's all.
-
-An item can be rough. Refinement cuts it into stories later.
+With no argument, Cadence asks what the epic is called and what it should achieve. Then it asks for rough items one at a time, each with what must be true when it's done, until you say that's all. Refinement cuts them into stories later, so they can stay rough.
 
 ## Add an epic from a Seldon design
 
@@ -37,18 +35,18 @@ If you've already worked the idea through in Seldon, start from the design inste
 /cadence:cad-agile --brief <design folder>
 ```
 
-The folder is the one holding `brief.md`, `prd.md`, `spine.md` and `epics.md`. The design's title becomes the epic's name, the brief's Solution section its outcome, and each section of `epics.md` becomes an item in the backlog, in order. A design with a problem in it, or one that is already added, is refused, and nothing is written.
+The folder is the one holding `brief.md`, `prd.md`, `spine.md` and `epics.md`. The design's title becomes the epic's name and the brief's Solution its outcome. Each section of `epics.md` becomes a backlog item in the same order, with its boundaries, what it depends on, its done-when lines, its requirements and the decisions that apply to it. Cadence refuses a design with a problem in it, or one that was added before, and says what to change.
 
 ## Where the items go
 
-Before it adds the epic, Cadence asks once whether its items go at the top or the bottom of the backlog, and recommends neither. Pick the top when the epic matters more than what the backlog already holds, such as todos a switch carried in.
+When the backlog already holds something, Cadence asks whether the new items go at the top or the bottom, and recommends neither. Pick the top when the epic matters more than what's there.
 
 ## What the run leaves
 
-- The epic's record, under `.planning/agile/epics/`.
-- Its items in `.planning/agile/backlog.json`.
-- Unless records are kept local, a commit that adds the epic, and on the first run a commit before it that starts the agile path. Nothing is pushed.
+- The epic, in `.planning/agile/epics/<epic>/epic.json`.
+- Its items, in `.planning/agile/backlog.json`.
+- A commit for the epic, and on the first run one before it for the setup, unless you keep records local. Nothing is pushed.
 
-By default, Cadence asks before each commit on a protected branch, such as `main`. At the epic's commit you choose: make the release branch and commit there, commit here anyway, or stop. On a branch that is neither protected nor the release branch, it commits without asking, and after a first run there the next `/cadence:cad-next` refuses until you merge that branch into main.
+On a protected branch such as `main`, Cadence asks before it commits there. When a commit is refused, what was written stays, and the next run commits it without adding the epic twice.
 
-The run ends by naming `/cadence:cad-next` as the next step. The items are still rough, so that step is to [order the backlog and refine the top of it into stories](backlog.md).
+`/cadence:cad-next` is next. The items are still rough, so it usually starts by [refining them into stories](backlog.md).

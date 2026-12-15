@@ -1,56 +1,51 @@
 # Reviews
 
-Three choices shape a review: who reviews, how their findings are combined, and what happens to those findings. Keep those choices separate when tuning the cost or interruption level.
+Two choices shape a review: who does it, and what happens to what it finds.
 
 ```text
 /cadence:cad-config --review
 ```
 
-This configures providers and detects their available models. The default reviewer is a fresh-context Claude subagent and needs no separate API key.
+That looks for models from OpenAI, Gemini, DeepSeek and DeepInfra, using the keys on your machine, and helps you pick one for each tier. Without any of them, a Claude agent with a fresh context does the reviewing and needs no key.
 
-## Providers and authorization
+## Outside reviewers
 
-External providers run only when they are in the effective reviewer list and your user-global `review.reviewers` also names them. A repository list can narrow your authorized set, but cannot add a provider you haven't authorized globally. A provider also needs a configured model and an available credential.
+An outside model is sent the plan, the changes or the document it reviews, with the files it's checked against. [Permissions and data](../reference/permissions.md#what-an-outside-model-is-sent) lists exactly what. Because of that, two lists have to name it: the one in force for the project, and the one in your own file. A repository can leave one out, and it can't add one. A project with no list of its own uses yours, so adding a model to your file lets it review there too.
 
-Provider model tiers and trigger effort affect external API reviewers. They don't choose the Claude subagent's model or effort; those come from its [role settings](roles.md). Decision review has its own provider settings and a separate Claude-subagent path.
+It also needs a model at the tier the review asks for, and a key. One that lacks either is dropped with a line saying why. When none is left, Claude reviews alone.
 
-Store model IDs and credential-file paths in configuration, never API keys. Credentials come from the environment first, then the provider env file. `review.key_file` changes that file's path only from your user-global configuration.
+Put model names and the path of the key file in your settings, never a key. Keys come from the environment first, then from `~/.config/cadence/providers.env`, or the file `review.key_file` names. It has one `NAME=value` on a line.
+
+Tiers and efforts under `review.triggers` are for outside models. Claude's reviewer uses its [role settings](roles.md). Some models don't take an effort, and Cadence leaves it out for those. Gemini, DeepSeek and DeepInfra have no `xhigh` and get `high`, and DeepSeek and DeepInfra get `low` for `minimal`.
 
 ## What a gate does
 
-| Gate | Consequence |
+| Gate | What happens |
 |---|---|
-| `off` | The trigger runs no review. |
-| `advisory` | Report findings and continue. |
-| `deferred` | Continue the work; unresolved queued reviews stop landing. |
-| `blocking` | Stop on surviving blocker or high findings. An unavailable review cannot silently pass. |
-| `adjudicated` | Check each finding against the cited code and present the survivors for your triage. |
+| `off` | No review. |
+| `advisory` | The findings are saved and shown as they were raised. Nobody checks them and nothing waits. |
+| `blocking` | Each finding is checked. The serious ones that stand are fixed, or you override them with a reason, before the work goes on. |
+| `adjudicated` | Each finding is checked, then you decide. You're asked about each serious one, and pick from the rest. |
 
-`review.mode` controls how reviewers combine at the `blocking` and `deferred` gates. An `advisory` review reports its findings as raised, and a gate set to `adjudicated` requires adjudication regardless of the mode. The one exception is the blocking risk review, `risk_surface` at `blocking`, when it runs as a workflow: it runs every reviewer with a checker per reviewer whatever the mode says.
+**The risk review always blocks,** whatever its gate says, `off` included. That holds in a build, in `/cadence:cad-task` and in `/cadence:cad-debug`.
 
-At the `adjudicated` gate, the reviewers run as agents of one workflow, and one checker agent per reviewer checks that reviewer's findings. The main session still merges the results, groups findings that share a root cause and runs your triage. The blocking risk review, `risk_surface` at `blocking`, runs as that workflow too, and a surviving blocker or high still stops the run. A workflow burns usage faster than one session doing the same review. When Claude Code's `Workflow` tool isn't available, the main session checks each finding itself.
+Each reviewer's findings are checked on their own before duplicates are merged. With Claude Code's `Workflow` tool, the risk review and the `adjudicated` gate run as a workflow, with one checking agent for each reviewer that raised something. Otherwise your session does the checking. A workflow uses tokens faster.
 
-When you choose to fix a survivor, the finding is recorded with the commit that fixes it. A fix to a record that isn't committed, such as a story's plan under `.planning/` on a project with `planning.commit_docs` false and `.planning/` ignored, has no commit to make, so the finding is recorded with that record's path and no commit is attempted.
+A finding the evidence can't settle is called suspected. Its severity stays, and the check that would settle it is named and run first.
 
-Triage shows each survivor with what breaks, why it matters, what is still uncertain and a recommendation. Ask for any survivor and you also get what triggers it and what proves it. The review file holds all six. A finding the check could neither prove nor refute shows as suspected, with the next check that would settle it.
+A fix for a serious finding is reviewed once more, and only once. If a serious finding survives that, you stop and fix it by hand, or go on with your reason recorded. When nothing that was raised could be checked because no reviewer ran, Cadence says so and asks. It never counts that as a pass.
 
-## Risk surfaces
+When findings are left unfixed, you can file them as issues. The ones you don't pick are recorded as declined.
 
-Use `/cadence:cad-config --surfaces` to revisit which risk surfaces the project contains. The plan-time risk floor can raise the default plan review to blocking. The resolver preserves a valid explicitly configured plan gate, including an explicitly configured `advisory` value. It doesn't change role models or effort.
+[Review findings](../working/reviews.md) has the rest from the reader's side.
 
-Waiving a surface's routing floor withholds that plan-time effect for that surface. It doesn't disable review of a matching actual diff. Keep the waiver distinct from changing which surfaces the detector watches.
+## Risky areas
+
+`/cadence:cad-config --surfaces` picks which of the eight areas Cadence watches. It scans the project and shows what it found for areas you left out.
+
+A story whose files touch one gets a `blocking` plan review when you haven't set `review.triggers.plan.gate`. If you did set it, your setting wins, `advisory` included. `waive_routing_floor` leaves out areas that shouldn't do that. It never turns off the review of the actual change.
 
 ## Settings
-
-### `review.mode`
-
-**Default:** `"adjudicated"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"single"`, `"panel"`, `"adjudicated"`.
-
-`single` uses the first available reviewer. `panel` combines and deduplicates findings. `adjudicated` runs reviewers independently, then checks each finding against the cited code before merging survivors. The check is one checker agent per reviewer only when the review runs as a workflow: at the `adjudicated` gate or at a blocking `risk_surface` review, with the `Workflow` tool available. Everywhere else, a `blocking` gate on another trigger and every `deferred` gate included, the main session checks the findings itself, even with the tool.
-
-The mode shapes the `blocking` and `deferred` gates. An `advisory` review reports its findings as raised, a gate set to `adjudicated` always checks each finding, and a blocking `risk_surface` review that runs as a workflow runs every reviewer with a checker per reviewer whatever the mode says.
 
 ### `review.reviewers`
 
@@ -58,7 +53,7 @@ The mode shapes the `blocking` and `deferred` gates. An `advisory` review report
 
 **Allowed items:** `"claude-subagent"`, `"openai"`, `"gemini"`, `"deepseek"`, `"deepinfra"`.
 
-Reviewer backends to request. Lists replace across layers. External providers also need explicit user-global authorization, a model and a credential; the repository alone cannot enable them.
+Who reviews. A repository's list replaces yours, and an outside model has to be in yours too. An empty list means Claude.
 
 ### `review.key_file`
 
@@ -72,7 +67,7 @@ Override the provider credential env-file path, never the key itself. `null` use
 
 **Range:** 1–600000.
 
-Timeout in milliseconds for an external review-provider HTTPS request. It does not set a Claude-subagent execution timeout.
+How long a request to an outside model may go without an answer, in milliseconds.
 
 ### `review.max_prompt_tokens`
 
@@ -80,111 +75,89 @@ Timeout in milliseconds for an external review-provider HTTPS request. It does n
 
 **Range:** 1 or greater.
 
-Estimated token ceiling for external review and consult payloads, using characters divided by four. An over-cap request is refused before transmission. It does not limit the Claude subagent.
+The most an outside model is sent, estimated as characters divided by four. A request over it is refused before anything is sent, never cut short.
+
+The twelve model settings below are filled in by `--review`. A model name is one part, or two around a single `/`, up to 128 characters: letters, digits, `.`, `_`, `:` and `-`, with each part starting with a letter or digit.
 
 ### `review.providers.openai.tiers.flagship`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `openai` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The OpenAI model used at the `flagship` tier. `null` leaves that tier without one.
 
 ### `review.providers.openai.tiers.balanced`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `openai` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The OpenAI model used at the `balanced` tier. `null` leaves that tier without one.
 
 ### `review.providers.openai.tiers.cheap`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `openai` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The OpenAI model used at the `cheap` tier. `null` leaves that tier without one.
 
 ### `review.providers.gemini.tiers.flagship`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `gemini` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The Gemini model used at the `flagship` tier. `null` leaves that tier without one.
 
 ### `review.providers.gemini.tiers.balanced`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `gemini` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The Gemini model used at the `balanced` tier. `null` leaves that tier without one.
 
 ### `review.providers.gemini.tiers.cheap`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `gemini` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The Gemini model used at the `cheap` tier. `null` leaves that tier without one.
 
 ### `review.providers.deepseek.tiers.flagship`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `deepseek` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The DeepSeek model used at the `flagship` tier. `null` leaves that tier without one.
 
 ### `review.providers.deepseek.tiers.balanced`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `deepseek` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The DeepSeek model used at the `balanced` tier. `null` leaves that tier without one.
 
 ### `review.providers.deepseek.tiers.cheap`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `deepseek` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The DeepSeek model used at the `cheap` tier. `null` leaves that tier without one.
 
 ### `review.providers.deepinfra.tiers.flagship`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `deepinfra` model ID used when a review or consult requests the `flagship` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The DeepInfra model used at the `flagship` tier. `null` leaves that tier without one.
 
 ### `review.providers.deepinfra.tiers.balanced`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `deepinfra` model ID used when a review or consult requests the `balanced` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The DeepInfra model used at the `balanced` tier. `null` leaves that tier without one.
 
 ### `review.providers.deepinfra.tiers.cheap`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-**Format:** one part, or two parts around a single `/` (`org/name`); each part begins with a letter or digit, then letters, digits, `.`, `_`, `:` or `-`; 128 characters at most over the whole id; or `null`.
-
-The `deepinfra` model ID used when a review or consult requests the `cheap` tier. Configure it through `--review`. `null` leaves this provider/tier without a model.
+The DeepInfra model used at the `cheap` tier. `null` leaves that tier without one.
 
 ### `review.triggers.plan.gate`
 
 **Default:** `"advisory"` · **Type:** enum · **Scope:** repository or user-global.
 
-**Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
+**Allowed values:** `"off"`, `"advisory"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a written plan. Gate values are explained above.
+What the review of a written plan does with its findings. The gates are explained above.
 
 ### `review.triggers.plan.tier`
 
@@ -206,9 +179,9 @@ Requested external-provider reasoning effort for reviewing a written plan. The C
 
 **Default:** `"off"` · **Type:** enum · **Scope:** repository or user-global.
 
-**Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
+**Allowed values:** `"off"`, `"advisory"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a story's committed diff. Gate values are explained above.
+What the review of a story's or a sprint's changes does with its findings.
 
 ### `review.triggers.diff.when`
 
@@ -216,7 +189,7 @@ Consequence of reviewing a story's committed diff. Gate values are explained abo
 
 **Allowed values:** `"per_plan"`, `"phase_end"`.
 
-When the diff review runs. `per_plan` is the review after each story's build, inside the build. `phase_end` skips those and runs one review at the sprint's review, over the sprint's branch from where it left the release branch to its tip, and needs no other setting turned off. Any value but `phase_end` means `per_plan`. The diff review's gate, tier and effort are separate settings.
+When the diff review runs, while its gate is on. `per_plan` reviews each story after it's built. `phase_end` reviews everything the sprint changed once, at the sprint's review. Any other value means `per_plan`.
 
 ### `review.triggers.diff.tier`
 
@@ -238,9 +211,9 @@ Requested external-provider reasoning effort for reviewing a story's committed d
 
 **Default:** `"blocking"` · **Type:** enum · **Scope:** repository or user-global.
 
-**Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
+**Allowed values:** `"off"`, `"advisory"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a detected risk-surface match. Gate values are explained above. A story's risk-surface review is `blocking` whatever this key holds, and `off` doesn't skip it.
+Kept for configs that hold it. The risk review is `blocking` whatever this says.
 
 ### `review.triggers.risk_surface.tier`
 
@@ -264,7 +237,7 @@ Requested external-provider reasoning effort for reviewing a detected risk-surfa
 
 **Allowed items:** `"auth"`, `"migrations"`, `"billing"`, `"concurrency"`, `"destructive"`, `"secrets"`, `"api_contract"`, `"untrusted_input"`. `null` is also accepted as the unanswered state.
 
-Risk categories the detector watches. `null` means unanswered and keeps all eight; an explicit list selects the categories. Use `--surfaces` to revisit the answer.
+The risky areas Cadence watches. `null` means nobody has answered, and all eight are watched until you do. Use `--surfaces` to change it.
 
 ### `review.triggers.risk_surface.waive_routing_floor`
 
@@ -272,13 +245,13 @@ Risk categories the detector watches. `null` means unanswered and keeps all eigh
 
 **Allowed items:** `"auth"`, `"migrations"`, `"billing"`, `"concurrency"`, `"destructive"`, `"secrets"`, `"api_contract"`, `"untrusted_input"`. `null` is also accepted as the unanswered state.
 
-Surfaces that may not raise the plan-time review floor. `null` waives none. A waiver does not disable review on an actual diff or change any role's model or effort.
+Areas that don't make a story's plan review `blocking`. The `--roles` interview asks about it. The review of the actual change still runs.
 
 ### `review.consult.enabled`
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Allow an offer of a second-model consult at a dead end. Each consult still needs your acceptance of the named provider and model.
+Let `/cadence:cad-debug` and a build offer to ask a second model when they're stuck. You say yes each time, and it's sent a description of the problem. Only a model your own file turns on is offered.
 
 ### `review.consult.tier`
 
@@ -302,7 +275,7 @@ Requested provider reasoning effort for a consult.
 
 **Range:** 1 or greater.
 
-Failed fix attempts or red-test iterations on one bug before `/cad-debug` offers a consult. It is not an automatic permission to call a provider.
+Failed fixes on one bug before `/cadence:cad-debug` offers a consult. It also offers one when it has no idea left to try.
 
 ### `review.decision_review.tier`
 

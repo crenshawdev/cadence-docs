@@ -18,12 +18,12 @@ The project's coverage tool does the measurement. Cadence uses the tool's own th
 
 | Project tooling | Enforcement used by the policy |
 |---|---|
-| Node's built-in runner, c8, Jest or Vitest | Native line and branch thresholds, with coverage scope configured and additional report guards. |
+| Node's built-in runner (26.7 or later), c8, Jest or Vitest | Native line and branch thresholds, with coverage scope configured and additional report guards. |
 | coverage.py / pytest-cov | A JSON report check for separate line and branch thresholds. |
 | cargo-llvm-cov | Native line threshold; the policy's nightly branch path adds an LCOV report check. |
 | Go | A report check against the statement percentage from `go tool cover -func`. |
 
-The [implementation reference](https://github.com/crenshawdev/cadence/blob/main/cadence-core/references/test-policy.md#accepted-command-shapes) contains the command shapes and tool-version requirements used by this release. They need adapting to the project's source layout and report paths.
+The [implementation reference](https://github.com/crenshawdev/cadence/blob/main/cadence-core/references/test-policy-ci.md#accepted-command-shapes) contains the command shapes and tool-version requirements used by this release. They need adapting to the project's source layout and report paths.
 
 For Go, the recommendation uses `statements: 85`, `lines: 0` and `branches: 0`. The statement percentage is a separate metric, not an equivalent line-coverage figure. For Rust on stable, the policy asks you to choose the nightly branch-measurement path or explicitly disable branch enforcement.
 

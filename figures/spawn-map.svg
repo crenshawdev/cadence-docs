@@ -73,7 +73,7 @@
         <text class="lbl-sm" x="596" y="331" text-anchor="start">cad-reviewer</text>
 
         <line class="edge" x1="250" y1="62" x2="574" y2="62" marker-end="url(#ah)" />
-        <text class="lbl-mut" x="412" y="54" text-anchor="middle">one per story, again on a revision</text>
+        <text class="lbl-mut" x="412" y="54" text-anchor="middle">one per story, again to revise it</text>
         <line class="edge" x1="250" y1="128" x2="574" y2="128" marker-end="url(#ah)" />
         <text class="lbl-mut" x="412" y="120" text-anchor="middle">when plan_check is on, plus one re-check</text>
         <line class="edge" x1="250" y1="194" x2="574" y2="194" marker-end="url(#ah)" />
@@ -81,9 +81,9 @@
         <line class="edge" x1="250" y1="260" x2="574" y2="260" marker-end="url(#ah)" />
         <text class="lbl-mut" x="412" y="252" text-anchor="middle">one per story</text>
         <line class="edge" x1="250" y1="326" x2="574" y2="326" marker-end="url(#ah)" />
-        <text class="lbl-mut" x="412" y="302" text-anchor="middle">one subagent plus every cross-model</text>
-        <text class="lbl-mut" x="412" y="316" text-anchor="middle">voice, all in one message</text>
+        <text class="lbl-mut" x="412" y="302" text-anchor="middle">Claude, and any outside model</text>
+        <text class="lbl-mut" x="412" y="316" text-anchor="middle">you turned on</text>
 
         <text class="lbl-mut" x="40" y="372" text-anchor="start">fire(trigger) is called by /cad-next, /cad-plan-review, /cad-debug and /cad-task. It is a seam, not a command</text>
-        <text class="lbl-mut" x="40" y="390" text-anchor="start">No agent spawns another agent. An executor never calls its own reviewer; second opinions arrive only through a trigger.</text>
+        <text class="lbl-mut" x="40" y="390" text-anchor="start">No agent spawns another agent. An executor never calls its own reviewer; the session sends it, and the two reviews you run by name send their own.</text>
 </svg>

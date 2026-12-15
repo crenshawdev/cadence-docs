@@ -1,7 +1,8 @@
 # Changelog archive
 
 Cadence's 1.x and 2.x releases and 3.0.0, in the same Keep a Changelog format as
-[CHANGELOG.md](https://github.com/crenshawdev/cadence/blob/main/CHANGELOG.md), which holds every release from 3.1.0 on.
+[CHANGELOG.md](https://github.com/crenshawdev/cadence/blob/main/CHANGELOG.md), which holds every release from 4.0.0 on.
+Releases 3.1.0 through 3.11.1 are in [CHANGELOG-v3.md](CHANGELOG-v3.md).
 
 ## [3.0.0] - 2026-08-12
 
@@ -2112,8 +2113,8 @@ Claude Code, installed as a plugin. Its methodology descends from
 [GSD](https://github.com/open-gsd/gsd-core) (MIT) - the discuss/plan/execute/verify
 loop - but the codebase is an independent distillation carrying roughly 3% of GSD's
 documentary mass (measured 2026-07-10, GSD commit d010ea1). See
-[`LINEAGE.md`](../LINEAGE.md) for the measured distance and
-[`NOTICE.md`](https://github.com/crenshawdev/cadence/blob/main/NOTICE.md) for the attribution.
+[`LINEAGE.md`](https://github.com/crenshawdev/cadence-docs/blob/a858fa9/LINEAGE.md) for the measured distance and
+[`NOTICE.md`](https://github.com/crenshawdev/cadence/blob/v5.1.2/NOTICE.md) for the attribution.
 
 ### The loop
 

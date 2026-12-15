@@ -1,6 +1,6 @@
 # Existing projects and migration
 
-Updating Cadence doesn't silently accept a testing policy for every repository. With `testing.scope` unset, the project keeps its previous behavior.
+Updating Cadence doesn't silently accept a testing policy for every repository. A project on the agile path is asked the next time `/cadence:cad-agile` runs, and `/cadence:cad-next` waits for the answer. Anywhere else, nothing changes until you accept one.
 
 To adopt the policy in a project already using Cadence:
 
@@ -16,7 +16,7 @@ Migration doesn't require rewriting the suite. Existing tests count wherever the
 
 Higher existing thresholds are preserved. Unknown coverage needs measurement; it isn't evidence that the project meets or misses the threshold.
 
-Accepting the settings alone doesn't install a working CI job, and no step plans the task that installs a missing one. Add that work to the backlog with `/cadence:cad-capture`.
+Accepting the settings doesn't install a working CI job. On an agile project an item to build the missing one goes to the top of the backlog. Elsewhere, that work is yours to plan.
 
 ## The four retired switches
 

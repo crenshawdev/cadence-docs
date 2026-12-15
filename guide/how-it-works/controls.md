@@ -19,7 +19,7 @@ That limit matters. The hook is a workflow control, not an operating-system secu
 
 Authorized unattended publishing uses a separate script that validates its inputs and invokes Git with an argument array. It requires both configuration layers to opt in.
 
-The [publishing reference](https://github.com/crenshawdev/cadence/blob/main/cadence-core/references/git-publish.md) lists the guard's known blind spots and the publishing rules.
+[INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md#what-the-guard-doesnt-see) lists what the hook can't see. Git that Cadence's own scripts run, such as a release's merge, doesn't pass through it either.
 
 ## Documentation checks also have a boundary
 

@@ -33,8 +33,8 @@ worth writing down.
   at some step, not what it carries from the start: a file only the named files
   name, such as a section file a workflow reads, is not counted, though the
   command may read it. They are not turn-one bytes and are never labelled as such.
-- **dispatch (per role)** — one `agents/<file>.md` plus the SKILL.md of every
-  contract it preloads. These bytes land in a **fresh subagent context**, not in
+- **dispatch (per agent file)** — one `agents/<file>.md` plus every skill it
+  preloads: its role's contract and the shared rules. These bytes land in a **fresh subagent context**, not in
   the orchestrator's.
 
 Command and dispatch figures are never summed: a dispatch's bytes land in a
@@ -59,8 +59,15 @@ per-file view and the input to the budget manifest:
 node cadence-core/bin/weight.mjs --root .
 ```
 
-Narrow either to one command or one role with `--command <name>` or
-`--role <name>`. Both emit one JSON line, sorted and deterministic, so two runs
+`resident` narrows to one command or one role with `--command <name>` or
+`--role <name>`. What a few common runs read from start to end, beside the size they
+started from:
+
+```
+node cadence-core/bin/weight.mjs paths --root .
+```
+
+Each emits one JSON line, sorted and deterministic, so two runs
 on the same tree are byte-identical and a diff between two checkouts means
 something.
 
@@ -78,6 +85,5 @@ and needs no re-pin.
 
 ## What this file does not carry
 
-No published trace evidence. `.planning/records/trace.jsonl` is written
-by `planning.mjs trace append` and the seam scripts, per sprint and story. A
-project's own raw `trace.jsonl` stays out of that project's git.
+No published trace evidence. `.planning/records/trace.jsonl` holds how each risk
+check and review was settled, and no sizes or costs. Cadence tells git to ignore it.

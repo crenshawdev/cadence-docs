@@ -1,40 +1,49 @@
 # Finish and publish
 
-`/cadence:cad-release` merges the release branch into main and tags it, as [Release](../agile/release.md) describes. Landing publishes the work. They are separate steps.
-
-## Choose how to publish
+`/cadence:cad-release` merges a release into your main branch and tags it, on your machine. `/cadence:cad-land` publishes work. They're separate steps.
 
 ```text
 /cadence:cad-land
 ```
 
-Landing first reports the branch, commits ahead, unpushed work and working-tree changes. When enabled, the issue report shows which referenced issues remain open; that report doesn't modify them.
+It first shows where things stand: the branch, what's committed and not pushed, what isn't committed, and the issues the commits name. It closes no issue, and it doesn't review anything.
 
-If there are uncommitted changes, Cadence asks you to choose Commit them first, Leave them out or Stop. It doesn't silently bundle them into the land.
+If you have uncommitted changes it asks what to do with them: commit them, leave them out, or stop.
 
-The default publishing choices have no preselected answer:
+## A release that isn't published
 
-| Choice | Action |
+When `/cadence:cad-release` has cut a release the remote doesn't have yet, that comes first. Cadence offers to push the main branch, or to open a request from a branch at the release's commit. With a testing policy or `git.auto_close` it has to be a request.
+
+Merge that request with a merge commit, then run `/cadence:cad-land` again. Once the remote has the release, it asks whether to push the tag.
+
+## Choose how to publish
+
+For any other branch you pick, and nothing is recommended:
+
+| Choice | What happens |
 |---|---|
-| Push the branch | Publish the current branch to its remote. |
-| Open a pull or merge request | Publish the branch as needed and open the forge's review request. |
-| Tag a release | Create an annotated tag, then ask separately whether to push it. |
-| Leave it local | Do no further publishing. |
+| Push the branch | The branch goes to its remote. |
+| Open a pull or merge request | You see the title and summary first. The branch is pushed and the request opened. Needs `gh`, `glab` or `tea`, signed in. |
+| Tag a release | Makes a tag, then asks whether to push it. Only on the base branch, and not on the agile path, where `/cadence:cad-release` makes the tag. |
+| Leave it local | Nothing is published. |
 
-Available choices depend on the remote and forge setup. Under an accepted testing policy, pushing onto the base branch isn't offered: that would land the work before its required jobs could pass. Use a separate branch and PR.
+You see only the ones that apply. With a testing policy, pushing straight to the base branch isn't offered, because the required jobs couldn't pass first.
 
-## What can stop landing
+## Unattended
 
-Deferred reviews must be settled before publishing. A queue that can't be read doesn't count as an empty queue.
+With `git.auto_close` true in both this project's config and your own, `/cadence:cad-land` opens the request, merges it and cleans up without asking. It still asks before it pushes a tag. It stops, and says why, when:
 
-With a testing policy, landing compares the policy with the base and reports weakening. The unattended path stops on policy disagreement or reported weakening. On GitHub, its merge requires the configured jobs to succeed for the branch head; an earlier commit's green checks aren't enough. A timeout leaves the work unmerged.
+- A serious risk finding on this branch isn't fixed, or a risk review was never settled. A finding you overrode is shown and doesn't stop it.
+- The open request goes to another branch, or isn't at this commit.
+- The testing policy disagrees with what's committed, or was weakened.
+- A required job failed or hasn't finished. Run it again later and it goes on waiting.
 
-Opening a PR and merging it are different outcomes. Cadence shouldn't report a completed merge when it has only opened the request or enabled an auto-merge that is still waiting.
+Cadence reads CI results on GitHub only. With a testing policy on GitLab, Forgejo or Gitea, it opens the request and leaves the merge to you.
 
-## Unattended closing
+## After the merge
 
-`git.auto_close` must be explicitly true in both your user-global configuration and this repository's configuration. When both authorize it, `/cadence:cad-land` opens the request and merges it without the publishing question, and asks once, before the tag push. Required gates and host permissions still apply, and surviving blocker or high risk-surface findings stop the path.
+Cadence switches to the base branch, pulls it, and deletes the merged branch on your machine. The host's copy is left to the host. `git.on_land_cleanup` turns this off.
 
-See [Git and publishing settings](../configuration/git.md) for the settings behind it.
+If the request is merged later, run `/cadence:cad-land` again on the same branch and it picks up from here.
 
-After a confirmed merge, the configured cleanup can return to the base branch, pull and remove the merged release branch.
+See [Git and publishing](../configuration/git.md) for the settings.

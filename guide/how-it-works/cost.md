@@ -26,4 +26,6 @@ From a Cadence checkout, the current tree can be measured with:
 node cadence-core/bin/weight.mjs resident --root .
 ```
 
+`node cadence-core/bin/weight.mjs paths --root .` adds up the files a few common runs read from start to end.
+
 Don't add command and dispatch weights together and call the result the main session's context. They belong to different contexts. The [measurement reference](https://github.com/crenshawdev/cadence-docs/blob/main/EVIDENCE.md) explains the definitions and available commands.

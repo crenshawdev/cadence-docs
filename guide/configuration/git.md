@@ -4,16 +4,21 @@ Branch choices and authorization are related, but they answer different question
 
 ## The publishing permission
 
-`git.auto_close` authorizes the unattended landing path only when both the repository and user-global configuration set it to `true`. Either layer alone is insufficient. Required checks and the host's command permissions still apply.
+`git.auto_close` lets `/cadence:cad-land` open a request, merge it and clean up without asking. It counts only when the repository's file and your own both set it to `true`, and they have to be two different files. The checks before the merge and Claude Code's own permissions still apply, and a tag is never pushed without asking.
 
 ## The agile path's branches
 
-A 5.0 agile project runs on four kinds of branch. To move a project onto them, see [Switch or convert a project](../agile/switching.md).
+An agile project runs on these branches:
 
-- **Main.** It is the first branch in `git.protected_branches`, and it holds releases and urgent fixes. `/cadence:cad-release` merges the release branch into it and tags the merge. Main and the tag aren't pushed until `/cadence:cad-land`.
-- **The release branch.** Every release gets its own, `release/<version>`, such as `release/v1.2.0`, and none is reused. When no release is open, the first `/cadence:cad-next` that needs one asks for the next version, makes the branch from main and records it in `git.release_branch_name`. Refinement, sprint planning and the retrospective run on it, and each accepted sprint merges into it. `/cadence:cad-release` ships under its version, then deletes it here and on its remote and clears the setting. It isn't a protected branch.
-- **A sprint's branch.** It is `cadence/sprint-<N>`, made at the release branch's commit. The build and the review run on it, and an accepted sprint merges into the release branch. [Build the sprint](../agile/build.md) and [The sprint review](../agile/review.md) describe the per-story and landing branches.
-- **An urgent fix.** On an agile project a `/cadence:cad-task` is an urgent fix. Its branch is `cadence/fix-<slug>`, made at main's commit. When the task is done and committed, it merges into main. When a release is open, main is then pulled into its branch, whether or not that merge happened. Between releases there is no release branch, and the next one is made from main with the fix in it. When the two collide, Cadence lists the files and asks who settles it, an agent or you. Work that isn't urgent goes to `/cadence:cad-capture`.
+- **The main branch.** `git.base_branch`, or the first of `git.protected_branches` when that isn't set. Releases start from it and are merged into it. Setup saves it when your project uses another name than `main`.
+- **The release's branch.** Every release gets its own, `release/<version>`. When none is open, the first `/cadence:cad-next` that needs one asks for the version. Refinement, sprint planning and the retrospective run on it, and accepted sprints are merged into it. `/cadence:cad-release` deletes it afterwards. Its name is kept in the repository's own Git config as `cadence.releaseBranch`, where every worktree sees it and no commit carries it.
+- **A sprint's branch.** `cadence/sprint-<N>`, made from the release's branch. The build and the review run on it. [Build the sprint](../agile/build.md) and [The sprint review](../agile/review.md) describe what's merged and when.
+- **An urgent fix.** `cadence/fix-<slug>`, made by `/cadence:cad-task` from the first protected branch. It's merged back after you say yes, then pulled into the open release's branch. If the merge is refused, the fix stays on its branch.
+- **A release's request.** `cadence/publish-<tag>`, when `/cadence:cad-land` has to publish a release through a request.
+
+**Repositories inside the project.** When a project holds another repository, such as a separate `tests/` clone that the project ignores, Cadence commits there on whatever branch is checked out. It checks and reviews that work like the rest. It never merges, undoes or tags it, and says where the commits are.
+
+To bring over a project from an earlier Cadence, see [Switch or convert a project](../agile/switching.md).
 
 ## Branch and forge choices
 
@@ -27,7 +32,7 @@ Forge setup records the provider and the repository it should address. For Forge
 
 **Default:** `["main", "master"]` · **Type:** list of strings · **Scope:** repository or user-global.
 
-Branch names governed by `git.on_protected` for direct commits. Unattended publishing refuses protected branches regardless of that commit setting.
+Branches where `git.on_protected` decides about commits and merges. An empty list protects nothing. Unattended publishing never pushes to one of them, whatever that setting says.
 
 ### `git.on_protected`
 
@@ -43,39 +48,31 @@ Branch names governed by `git.on_protected` for direct commits. Unattended publi
 
 **Allowed values:** `"ask"`, `"auto"`, `"off"`.
 
-How the release branch is made when a commit needs it. `ask` prompts before creating or switching to it. `auto` does so without that prompt. `off` reads as `ask`, so it doesn't exempt the release branch.
-
-### `git.release_branch_name`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository only.
-
-**Format:** letters, digits, `.`, `_`, `-` and `/`, starting with a letter or digit. No `..`, no trailing `/` or `.`, no `.lock` ending and no path part starting with a dot. `null` means no release is open.
-
-The open release's branch, `release/<version>` with the version `v` then the number, such as `release/v1.2.0`. You don't set it. When no release is open, the first `/cad-next` step that needs the branch, refinement or sprint planning, asks for the next version, makes the branch from the first protected branch and records its name here. `/cad-release` ships under that version, deletes the branch on its remote and here, and removes this setting, so the next release is asked for again and gets a branch of its own. A version that is already tagged is refused, so a released branch is never made again. A name that is a protected branch, starts with `cadence/sprint-` or `cadence/fix-`, or is `cadence` itself counts as unset. A new branch is refused while the agile records are tracked on the current branch and not on the first protected branch, so merge the setup there first. User-global config cannot set it, because that value would name every repository's release branch.
+Whether Cadence switches to the open release's branch by itself when work belongs there. `ask` asks first, `auto` switches, and `off` reads as `ask`. It can't open a release: that takes a version, and only you can give one.
 
 ### `git.base_branch`
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-Base branch for new work. `null` uses the current branch.
+The main branch: a release starts from it and is merged into it, and `/cadence:cad-land` returns to it. `null` uses the first protected branch.
 
 ### `git.create_tag`
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-Create the release tag at landing, on the pulled base after the merge is confirmed. It does not govern manifest version bumps. On an agile project this setting doesn't govern the tag: `/cadence:cad-release` makes it, on main's merge commit, and landing makes no release tag of its own. Landing's Tag a release option, offered when HEAD is the base, still makes a tag you name.
+Make a tag after a merge has landed, named from the version in the project's manifest and spelled like its earlier tags. This is for projects that aren't on the agile path. On it, `/cadence:cad-release` makes the tag.
 
 ### `git.on_land_cleanup`
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-After a successful merge, return to the base branch, pull and remove the merged release branch, only when git lists it as merged into the base.
+After a merge, switch to the base branch, pull, and delete the merged branch here. The copy on the remote is left to the host. With this off, the branch and your checkout stay as they are, and no tag is made.
 
 ### `git.issue_check`
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-Show the read-only issue report at the start of landing: issues referenced by this branch and which remain open. This setting does not close or modify issues.
+At the start of landing, say which issues this branch's commits name and which are still open. It closes nothing.
 
 ### `git.forge_provider`
 
