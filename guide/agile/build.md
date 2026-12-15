@@ -25,12 +25,7 @@ The planner agent plans the story from what it delivers, its acceptance lines an
 
 Every story's planning runs as one workflow, `cadence:plan-wave`, whether the stories are planned side by side or one at a time: the planner, the plan written into the story's record and sized, the executor's brief checked with one revision if it's refused, the checker with one revision and a narrowed re-check on a blocker, and the plan review. The session makes one call to start it and one to read where each story stands. A story comes back to the session only when it needs you or a step the workflow doesn't take: files to add, a plan too big or over the task ceiling, a blocker still standing after the re-check, a plan review gate other than `advisory` with the Claude reviewer alone, or an agent that returned nothing usable. Once you settle it, that story goes back into the workflow from the step that follows. Planning needs the `Workflow` tool, and without it no story is planned.
 
-A plan can need a file the story's `files` doesn't hold. Cadence prints each file with why and asks once:
-
-- **Add them.** The story takes these files and its plan goes on.
-- **Hold the story.** It isn't built, and the sprint's review is where its files are settled.
-
-Nothing is written until you answer.
+A plan can need a file the story's `files` doesn't hold. Cadence adds each file to the story's `files`, prints one line naming the files and why, and the plan goes on. The story is held only when that edit is refused. When an added file is already in another story of the same wave, the story planned later in sprint order waits for a later wave.
 
 ## Build and check a story
 
