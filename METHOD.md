@@ -57,7 +57,8 @@ once rather than re-reading it.
   task's authority: any implementation that satisfies it is authorized.
 
 Atomic means one concern, independently verifiable, leaving the repo
-committable. A task touching more than about five files is usually two tasks.
+committable. A task whose title needs "and" or a comma to describe it is that
+many tasks, and one touching more than about five files is usually two.
 
 If proving a task needs a tool the execution environment does not have, the
 planner writes the Verify as a `human-verify` instruction naming the tool and
@@ -78,14 +79,6 @@ decision states. There are exactly three legitimate reasons to leave something
 out, and each is an explicit `## PHASE TOO BIG` return rather than a silent cut:
 the phase cannot be executed well even as several plans, a required detail
 exists in no source artifact, or it depends on a phase that has not shipped.
-
-### Decomposition has named axes
-
-When two responsibilities differ on trigger, size, lifecycle, failure-resume,
-freshness, or ownership, they get separate tasks or artifacts. This is a nudge to
-weigh, not a rule that forces a split: a genuinely single-concern phase stays one
-task, and combining responsibilities that share all six axes is correct rather
-than lazy.
 
 ### The plan is checked before any code exists
 
