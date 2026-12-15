@@ -57,7 +57,8 @@ once rather than re-reading it.
   task's authority: any implementation that satisfies it is authorized.
 
 Atomic means one concern, independently verifiable, leaving the repo
-committable. A task touching more than about five files is usually two tasks.
+committable. A task whose title needs "and" or a comma to describe it is that
+many tasks, and one touching more than about five files is usually two.
 
 If proving a task needs a tool the execution environment does not have, the
 planner writes the Verify as a `human-verify` instruction naming the tool and
