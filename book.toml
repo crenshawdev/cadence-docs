@@ -15,3 +15,6 @@ preferred-dark-theme = "coal"
 additional-css = ["theme/cadence.css"]
 git-repository-url = "https://github.com/crenshawdev/cadence-docs"
 site-url = "/cadence/"
+
+[output.html.redirect]
+"/lineage.html" = "design.html"

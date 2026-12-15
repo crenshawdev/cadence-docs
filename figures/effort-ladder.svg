@@ -56,7 +56,7 @@
   </defs>
   <rect class="bg" x="0" y="0" width="1060" height="300" />
 
-        <text class="lbl-mut" x="110" y="18" text-anchor="start">rung_order, the effort ladder</text>
+        <text class="lbl-mut" x="110" y="18" text-anchor="start">the effort ladder</text>
 
         <rect class="box-soft" x="110" y="30"  width="170" height="34" rx="4" />
         <text class="lbl-sm" x="195" y="52" text-anchor="middle">max</text>
@@ -84,8 +84,8 @@
         <text class="lbl-sm" x="486" y="236" text-anchor="start">cad-plan-checker</text>
 
         <polyline class="edge-loop" points="770,231 810,231 810,185 776,185" marker-end="url(#ah-loop)" />
-        <text class="lbl-acc" x="820" y="202" text-anchor="start">FAIL, so --attempt 2</text>
+        <text class="lbl-acc" x="820" y="202" text-anchor="start">a blocker, so --attempt 2</text>
         <text class="lbl-mut" x="820" y="218" text-anchor="start">climbs one rung, escalation on</text>
 
-        <text class="lbl-mut" x="40" y="272" text-anchor="start">A retry climbs one rung up rung_order only when model.escalate_on_failure is true, and holds at the top rung. Off by default, it holds its rung</text>
+        <text class="lbl-mut" x="40" y="272" text-anchor="start">A retry runs one rung above its start only when model.escalate_on_failure is true, and holds at the top rung. Off by default, it holds its rung</text>
 </svg>

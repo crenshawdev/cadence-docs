@@ -1,6 +1,6 @@
 # The backlog and refinement
 
-An epic leaves rough items in the backlog. This page takes you from there to stories that are ready for a sprint: see and order the backlog, add to it, and refine its top entries.
+An epic leaves rough items in the backlog. This page takes you from there to stories that are ready for a sprint.
 
 ## See and order the backlog
 
@@ -8,26 +8,22 @@ An epic leaves rough items in the backlog. This page takes you from there to sto
 /cadence:cad-backlog
 ```
 
-The backlog shows in order, one numbered line per entry, with the top as 1. An entry is an item or a story. An item shows its ID, its name and its epic, or that it is standalone. A story shows its ID, what it delivers, its status, its size and its epic, or that it is standalone.
+It shows one numbered line for each entry, with the top as 1. An item shows its ID, name and epic. A story also shows its status and size.
 
-To change the order, name one entry and one placement:
+To change it, name one change:
 
 ```text
 /cadence:cad-backlog <entry> to top
 /cadence:cad-backlog <entry> to <position>
 /cadence:cad-backlog <entry> before <entry>
 /cadence:cad-backlog <entry> after <entry>
-```
-
-A run makes one move, then shows the new order. To take an item out of the order, drop it:
-
-```text
 /cadence:cad-backlog drop <item>
+/cadence:cad-backlog edit <item> <done-when lines>
 ```
 
-A drop takes one item, never a story. The dropped item's ID is never used again.
+Only an item can be dropped or edited, never a story. A dropped item's ID is never used again. An edit replaces all of the item's done-when lines, in the backlog and in any open sprint that has work from that item. A closed sprint keeps the lines it was judged by.
 
-A move or a drop is committed, unless records are kept local, and on a protected branch Cadence asks first, as it does for [the epic's commit](start.md#what-the-run-leaves). Order the backlog through this command and never edit `.planning/agile/backlog.json` by hand.
+Each change is committed, unless you keep records local, and the new order is shown. Don't edit `.planning/agile/backlog.json` by hand, because the scripts check it and may refuse what they find.
 
 ## Add an item
 
@@ -35,15 +31,7 @@ A move or a drop is committed, unless records are kept local, and on a protected
 /cadence:cad-capture <text>
 ```
 
-On an agile project, your sentence becomes one item at the bottom of the backlog. The old path's todo, seed and note kinds and `--phase` don't apply here. Capturing parks the idea and doesn't start work on it. Move the item up with `/cadence:cad-backlog` when you want it sooner.
-
-## Change an item's done-when lines
-
-```text
-/cadence:cad-backlog edit <item> <done-when lines>
-```
-
-Name one item, never a story, and its new done-when lines, the whole new list. Cadence writes them to a file and calls `agile.mjs backlog edit --id <item> --payload <file>`, where the file holds `{"done_when": ["...", "..."]}`. Sprint planning copies an item's lines into the sprint, so the same call rewrites that copy in every open sprint that holds one, and an empty list takes the copy out. A closed sprint keeps its copy, the lines it was judged against. Nothing else on the item changes, and the edit is committed as a move is.
+Your sentence becomes one item at the bottom of the backlog, and the work you were doing goes on.
 
 ## Refine the top entries into stories
 
@@ -51,18 +39,16 @@ Name one item, never a story, and its new done-when lines, the whole new list. C
 /cadence:cad-next
 ```
 
-`/cadence:cad-next` takes the agile path's next step. It runs refinement when no sprint is open, no story is ready for sprint planning to offer, and the backlog holds work that isn't cut into stories yet. While a sprint is planned, building or in review, it takes that sprint's next step instead.
+`/cadence:cad-next` takes the project's next step. It refines when no sprint is open, no ready story can be planned, and the backlog holds something that needs refining: an item that hasn't been cut, or a story that was held or sent back.
 
-Refinement runs on the release branch. The first time, Cadence makes that branch from the main branch and switches to it. Then:
+Refinement runs on the release's branch. When no release is open, Cadence asks which version is next and makes `release/<version>` from the main branch.
 
-1. It says how many entries at the top it will refine and why, and lets you keep that number or give another.
-2. It reads each entry and the code it touches, then proposes its stories. Each story carries what it delivers, its acceptance lines, the files it will change, the stories it builds on and a size of S, M or L.
-3. When an acceptance line needs a paid model run to check, such as `claude -p` or a live eval run, it says so and how many runs one check takes. Then it asks you to approve the sizes, with every story and its size in the question itself. Nothing is written before you do.
-4. A story sized L is split before it is written.
-5. The approved stories move to ready and are committed, unless records are kept local. The run ends there.
+Then it takes enough from the top for a sprint, reads the code those entries touch, and proposes stories. Each story says what it delivers and has its own acceptance lines, the files it will change, the stories it builds on, the requirements it delivers and a size of S, M or L. Size is the amount of work, never hours, and anything that comes out as an L is split.
 
-A story the build held stays ready, with the reason it was held on its record, and sprint planning doesn't offer it. Once its sprint's review sends it back, a later refinement takes it up: it splits the story, or, when only its `files` fell short, adds the missing files and lifts the hold. A hold whose fix needs no split can also be lifted during the sprint, as [Build the sprint](build.md#a-held-story) describes.
+You get one question, with all the stories in it. If checking an acceptance line costs money, such as running a model, the question says so and how many runs one check takes. Approve the stories, or say what to change, the number of entries included. Nothing is written before you approve. The stories are then saved as ready and committed.
+
+A story that was held comes back here with the reason. One that was too big, or that failed its check twice, is usually split. When what held it has been settled since, the hold is lifted.
 
 ## Next
 
-The stories are ready. The next `/cadence:cad-next` plans the sprint, as [sprint planning](sprint-planning.md) describes.
+Cadence says what comes next. With ready stories that's usually [sprint planning](sprint-planning.md).

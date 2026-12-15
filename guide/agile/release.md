@@ -1,58 +1,56 @@
 # Release
 
-A release ships the stories accepted since the last one. This page takes you through what Cadence shows, the version, and the merge, the tag and the release branch's delete.
+A release ships the stories accepted since the last one.
 
 ```text
 /cadence:cad-release
 ```
 
-You run it when you decide to. `/cadence:cad-next` never starts a release. The record is the release branch's, so Cadence switches to the release branch first if you're elsewhere, and asks and writes nothing if git refuses. When no release is open, Cadence says there is nothing to release and ends.
-
-It runs on the agile path only. On a project that isn't on it, the run stops and points to `/cadence:cad-milestone`. When nothing has been accepted since the last release, Cadence says so and ends, having asked nothing.
-
-## What it shows
-
-Cadence lists the stories by epic, with the stories on no epic last. Each story has its ID, what it delivers and the IDs of the requirements it covers. Then it lists the requirements that ship and the requirements that are still open. Open requirements stop nothing.
+You run it when you decide to. `/cadence:cad-next` never starts a release.
 
 ## The version
 
-Every release gets a branch of its own, `release/<version>`, such as `release/v1.2.0`. When no release is open, the first `/cadence:cad-next` step that needs the branch, refinement or sprint planning, asks for the next version:
+Every release gets a branch of its own, `release/<version>`. The first `/cadence:cad-next` that needs it asks:
 
 ```text
 What version is the next release? Type v then the number, such as v1.2.0.
 ```
 
-Cadence suggests none. A version that doesn't start with `v` and a digit, or that git won't take as a tag, or that is already a tag, is refused, and Cadence asks again. A version holds only letters, digits and `.`, `_`, `+` and `-`, is at most 64 characters long, holds no `..`, and doesn't end in `.` or `.lock`.
+Cadence suggests none. Use letters, digits, `.`, `_` and `-`, up to 64 characters. A version that's already a tag is refused.
 
-`/cadence:cad-release` asks for no version. It ships under the version the release branch was made for, so the branch, the release's folder and its tag always agree.
+`/cadence:cad-release` ships under that version and asks nothing about it, so the branch, the record and the tag always agree. It doesn't change `package.json`, a plugin manifest or your changelog. Commit those on the release's branch before you run it.
 
-`/cadence:cad-release` doesn't change `.claude-plugin/plugin.json`, `package.json` or `CHANGELOG.md`. Set the version and write the changelog entry yourself, and commit them on the release branch before you run it.
+## What it shows
 
-## The merge, the tag and the release branch
+- Each epic with the stories that ship under it, and the stories with no epic last.
+- The requirements that ship and the ones still open. A requirement ships once every story that names it has landed. Open ones stop nothing.
+- Commits that aren't part of it. Work in a repository inside the project, such as `tests/`, stays on the branch it's on there, and the tag doesn't cover it.
 
-The release happens in this order:
+When nothing was accepted since the last release, it says so and ends.
 
-1. The release's record is written under `.planning/agile/releases/<version>/` and committed on the release branch as `docs: release <version>`, unless records are kept local.
-2. Cadence switches to main and merges the release branch into it.
-3. It tags the merge commit with the version.
-4. It deletes the release branch on its remote and here, and clears its name. A branch holding a commit the tag doesn't is kept, and the run says so, so no work is lost with it.
+## What it does
 
-Urgent fixes between releases branch off main and merge into main. With no release branch, there is nothing to pull main into, and the next release's branch starts from main with the fixes in it.
+1. Writes the release's record, `.planning/agile/releases/<version>/release.json`, and commits it unless you keep records local.
+2. Merges the release's branch into the main branch, as one merge commit.
+3. Tags that commit, with notes made from the stories as the tag's message.
+4. Deletes the release's branch, here and on its remote. A branch holding a commit the tag doesn't have is kept, and Cadence says so.
 
-Main is the first branch `git.protected_branches` names, `main` unless you've changed it. When that setting names no branch, the run ends before the merge, and the next `/cadence:cad-release` finishes the release once it names one.
+The main branch is `git.base_branch`, or the first of `git.protected_branches` when that isn't set.
 
-When a stopped release is finished and the release branch changed after its record was cut, the record is cut again, once, before the merge.
+If the release's branch changed after the record was written, the record is made again, once, before the merge.
 
-## Where it ends
+## Publish it
 
-HEAD is on main. The release branch is gone here and on its remote, and the next `/cadence:cad-next` that needs one asks for the next version. Main and the tag aren't pushed, and `/cadence:cad-land` pushes them, as [Finish and publish](../working/publish.md) describes. No epic is closed.
+The main branch and the tag are only on your machine until `/cadence:cad-land` publishes them:
 
-The run reports the version, how many stories shipped, the merge commit, the tag, and the requirements that are still open.
+- It offers to push the main branch, or to open a request from a branch at the release's commit. With a testing policy or `git.auto_close`, it has to be a request.
+- Merge that request with a merge commit. A squash or a rebase leaves the tagged commit off the main branch.
+- Once the remote has the release, run `/cadence:cad-land` again and it asks about the tag. Pushing the tag can start a release job, which is why it goes last.
 
-## A release that stopped partway
+## A release that stops partway
 
-A refused commit, a switch to main git refuses, a merge that conflicts, a failed tag or a failed delete of the release branch each end the run. Cadence names the next `/cadence:cad-release` as what finishes it. A conflicting merge lists its files, and nothing is merged.
+Run `/cadence:cad-release` again and it goes on from the step that's next. When something has to be settled first, such as an extra commit on the release's branch, it says what.
 
-The next `/cadence:cad-release` says which version was stopped and which step comes next, commits the record if it was written and never committed, and finishes the release from the merge, the tag or the release branch's delete, whichever is next.
+## Next
 
-After a release the project stays on the agile path, and the next `/cadence:cad-next` continues from the backlog.
+The next `/cadence:cad-next` that needs a branch asks for the next version. Urgent fixes in between go through `/cadence:cad-task`, which works from the main branch.

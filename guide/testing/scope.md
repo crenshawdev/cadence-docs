@@ -6,7 +6,7 @@ Cadence plans that work before writing tests. The task's `Verify:` field records
 
 - The important observable outcomes and representative failures.
 - What existing tests already establish.
-- The smallest set of additional checks needed.
+- The smallest set of additional checks needed, with the deeper ones a risky area or a strong area calls for.
 - What counts as sufficient evidence and where testing stops.
 
 Fixtures, mocks and test infrastructure count toward the effort. If setup becomes disproportionate to the change, simplify the approach before building it.
@@ -31,7 +31,7 @@ For a bug fix, reuse an existing reproducer if it provides lasting regression co
 
 ## Know when to finish
 
-Once the agreed behavior is covered and the required suite and coverage gate pass, finish.
+Once the agreed behavior is covered and the required suite and coverage gate pass, finish. A check that only CI can run is done here when the test is written, covers the line and is in the job. CI then decides whether it's green.
 
 Expanding the work needs one of three things:
 

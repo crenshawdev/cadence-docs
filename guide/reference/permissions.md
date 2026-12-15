@@ -1,88 +1,129 @@
 # Permissions and data
 
-Cadence sends no telemetry and keeps its record in your repository. Optional cross-model reviews use provider APIs; forge operations and publishing use your own forge CLI and git. Everything else it touches outside the project is listed here, so you don't have to find it by reading the scripts.
+Cadence sends no telemetry and keeps its records in your repository. Outside reviewers are off until you turn them on. Publishing goes through your own Git and forge CLI. Everything else it touches outside the project is listed here, so you don't have to read the scripts to find out.
 
-## Cross-model reviewers
+## Outside reviewers
 
-They're off by default. The shipped reviewer is the Claude subagent, which needs no key and sends nothing your session isn't already sending. A provider runs only when your user-global config's `review.reviewers` names it as well as the project's, so a repository's committed `review.reviewers` can't send your code to a provider on your key by itself, and cloning a repo that lists `openai` changes nothing until you've named `openai` yourself. Naming a provider there authorizes it for every repository whose own config names it too, and `/cadence:cad-config --review` asks before it writes that.
+The reviewer that ships is a Claude agent in your session. It needs no key.
+
+An outside model reviews here only when two lists name it: the one in force for the project, and the one in your own config. A repository's list can't turn one on by itself, so cloning a repo that lists `openai` changes nothing until you've added `openai` yourself. Adding it to your file lets it review every project that lists it, and every project with no list of its own. `/cadence:cad-config --review` says that before it asks.
 
 | Provider | Host | Key |
 |---|---|---|
 | OpenAI | `https://api.openai.com` | `OPENAI_API_KEY` |
 | Gemini | `https://generativelanguage.googleapis.com` | `GEMINI_API_KEY` |
 | DeepSeek | `https://api.deepseek.com` | `DEEPSEEK_API_KEY` |
-| DeepInfra | `https://api.deepinfra.com/v1/openai` | `DEEPINFRA_API_KEY` |
+| DeepInfra | `https://api.deepinfra.com` | `DEEPINFRA_API_KEY` |
 
-The key comes from the environment first. When the variable isn't set, `cadence-core/bin/review-provider.mjs` reads it from `~/.config/cadence/providers.env` (under `$XDG_CONFIG_HOME` when that's set), or from the file `review.key_file` names in your user-global config. That's a script reading a credential off your machine, which is what the plugin directory flags, and it stays that way on purpose: a plugin `userConfig` secret only reaches hooks and MCP servers, and the review calls run through Bash. The key is never written to a config file or printed, and each key goes only to its own provider's host.
+A key comes from the environment first, then from `~/.config/cadence/providers.env` (under `$XDG_CONFIG_HOME` when that's set), or the file `review.key_file` names in your own config. That means a script reads a credential off your machine. It's never printed or written to a config file, and it goes only to its own provider. If other users can read the key file, Cadence warns you.
 
-`review-provider.mjs` makes three calls, each to that host with that key:
+### What an outside model is sent
 
-- `review` sends the review instruction and the artifact under review, a plan or a diff, after credential redaction. It runs when a review gate fires with that provider in the reviewer set, and at `/cadence:cad-decision-review`.
-- `consult` sends a short description of a dead end, the goal, what was tried and the exact failing signal, after the same redaction. It runs only with `review.consult.enabled` true, and only after you say yes to an offer that names the provider and model. `/cadence:cad-debug`, `/cadence:cad-execute` and `/cadence:cad-plan` make that offer.
-- `detect-models` sends no project content, only the key as the request's credential, to list the provider's models. It runs when you run `/cadence:cad-config --review` or take the offer of provider setup from that command's menu or walk, which detects all four providers, and in `/cadence:cad-agile`'s setup when no config layer has answered `review.reviewers` yet, which detects `openai`, `gemini` and `deepseek` to offer the Reviewers question.
+Once a model is turned on, its reviews run when their gate says so. You aren't asked each time.
 
-Redaction catches a credential by its shape, not by a list of known prefixes, and it picks its rules by file. In a diff, a config file (a name starting `.env`, `*.yml`, `*.yaml`, `*.toml`, `*.ini`, `*.cfg`, `*.conf`, `*.properties`, `.npmrc`, `.netrc`, `Dockerfile` or `*.sh`) loses every credential-shaped name and value, its YAML `env:` spelling and a `|` block under a credential name included, and a quoted value that spans lines goes as one mark. Every other file, and the review instruction or consult text, loses four shapes, each on one line: an env assignment like `OPENAI_API_KEY=...` with a literal value, a URL's userinfo, an `Authorization: Bearer` header, and a quoted `"api_key"` pair. Everything else, ordinary code included, goes out as written. A bare key sitting in a diff with nothing naming it goes out as written too, so don't point a reviewer at a secrets file.
+| When | What it's sent |
+|---|---|
+| A story's plan is reviewed | The whole plan, and the whole story input it was made from: the story, the item and decisions behind it, and the project's standing rules. |
+| `/cadence:cad-plan-review` | The whole plan, the project and requirements files when they're there, and the sources the plan names. |
+| A story, a sprint, a task or a debug fix is reviewed | The complete diff of the commits under review, with file names, removed lines and context. A risk review sends the whole range, not only the lines that matched. |
+| A fix is reviewed again | The diff of the fix, or the changed plan, with the findings it was for. |
+| `/cadence:cad-decision-review` | The whole document that holds the decision. |
+| You say yes to a consult | A description of the problem: the goal, what was tried, what each try showed and the exact failure. No files. |
+| `/cadence:cad-config --review`, or setup when nobody has picked reviewers yet | Nothing from the project. The key lists the models it can use. |
+
+Every review also carries Cadence's reviewer instructions, and says which files and lines it's looking at. `/cadence:cad-minimalism-review` never uses an outside model.
+
+### What is taken out first, and what isn't
+
+Cadence removes credentials it can recognize by their shape before anything is sent:
+
+- **In a diff of a config file** (`.env*`, `.yml`, `.yaml`, `.toml`, `.ini`, `.cfg`, `.conf`, `.properties`, `.sh`, `.npmrc`, `.netrc`, `Dockerfile`): values under a credential-like name, in most spellings.
+- **Everywhere else:** an assignment such as `OPENAI_API_KEY=...`, a user and password in a URL, an `Authorization: Bearer` header, and a quoted `"api_key": "..."` pair.
+
+Everything else goes out as written. That includes a key with nothing naming it, a password in ordinary code, people's names and data, and anything you'd call confidential. A count of what was removed doesn't mean everything was found. If a change holds something that mustn't leave your machine, don't have an outside model review it.
+
+What Cadence keeps on your own machine isn't filtered this way: the plans, the diffs it copies to scratch folders and the replies it saves.
+
+### Limits
+
+| | |
+|---|---|
+| Size of a request | `review.max_prompt_tokens`, 120,000 by default, estimated as characters divided by four. A bigger one is refused before it's sent, never cut short. |
+| Waiting for an answer | `review.request_timeout_ms`, nine minutes by default and ten at most. |
+| Size of a reply | 4 MiB. |
+| Findings in one review | 100. A consult gives at most 10 ideas. |
 
 ## Your forge
 
-Every forge write goes through your own `tea`, `gh` or `glab`, signed in as you:
+These go through your own `gh`, `glab` or `tea`, signed in as you:
 
-- `repo create --private`, once, at `/cadence:cad-new-project` or in the setup of `/cadence:cad-agile`, after you confirm the owner and name;
-- `issue create`, with an `issue list` first to find a duplicate, when you send a review finding to the tracker instead of fixing it now;
-- PR or MR create at `/cadence:cad-land`, when you pick that arm, and create and merge unattended when `git.auto_close` is true in both the repository's config and your user-global config. On GitHub and GitLab the unattended merge also deletes the request's source branch on the forge (`gh pr merge --delete-branch`, `glab mr merge --remove-source-branch`).
-- under an accepted testing policy, `gh api` reads the check runs of one commit, and `/cadence:cad-verify` pushes a non-protected branch so those jobs can run, only when `cadence.publishForVerification` is true in the repository's `.git/config`.
+- **Setup** can create a private repository, after you say yes.
+- **Unfixed findings** can become issues, the ones you pick. Cadence looks for a duplicate first, takes out the credentials it recognizes, and asks again before a risk finding goes to a public tracker.
+- **`/cadence:cad-land`** opens a request when you choose that, or a whole request, merge and cleanup by itself when `git.auto_close` is on in both your config files. It doesn't delete the branch on the host.
+- **Reading only:** the issues your commits name, the state of a request, and the CI results of one commit on GitHub.
 
-## Optional MCP tool
+And these go through `git`:
 
-Context7 is used when it's installed and skipped when it's not, and Cadence doesn't install it. The planner agents list its tools under both names, `mcp__plugin_context7_context7__*` for the plugin install and `mcp__context7__*` for a standalone server, and a planner launches with its other tools when neither is installed. Without Context7 the planner checks a task's claims about an outside tool against the tool's docs page or its `--help`, and `/cadence:cad-decision-review` checks library and API claims against the installed package source, the lockfile or vendored docs, and lists every claim it couldn't check.
+- `/cadence:cad-land` pushes what you chose to publish, including a branch `cadence/publish-<tag>` when a release has to go through a request. It asks before it pushes a tag.
+- `/cadence:cad-release` deletes the release's branch on its remote once the tag holds everything in it. That happens before you publish the release.
 
-## The hook that watches
+## The hooks
 
-`git-guard` runs before each Bash call, inside a Cadence project only. It reads the project's config, your user-global config and the repository's git settings, and writes nothing. What it asks about or refuses is under "Shell commands" below.
+**`git-guard`** runs before each Bash call and acts only in a Cadence project. It asks or refuses, and never approves:
 
-## The Workflow tool
+- It asks before a push that could reach a protected branch, or that it can't rule clear of one.
+- A commit on a protected branch, or a merge into one, follows `git.on_protected`.
+- It asks before a request is opened or merged with `gh`, `glab` or `tea`.
+- If a config file is damaged it asks about every push and commit.
 
-`/cadence:cad-plan`, `/cadence:cad-plan-review`, `/cadence:cad-execute`, `/cadence:cad-verify`, `/cadence:cad-task`, `/cadence:cad-debug` and `/cadence:cad-next` list `Workflow` in `allowed-tools`. It runs the review panel as a workflow for every adjudicated review and every blocking risk review, whenever the tool is available in the session. When it runs, Cadence reads the host's run file for that workflow, `workflows/<run id>.json` under the session directory, read-only, to take the result. It also reads the run's journal beside the run file, `subagents/workflows/<run id>/journal.jsonl` under the session directory, read-only: the findings and rulings are read from it, it holds the full text each reviewer and checker returned, and it stays on this machine.
+`git.guard_bypass`, set in both config files, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own scripts doesn't go through it: the unattended land, the release's merge and branch delete, and the merges of a sprint. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
 
-`/cadence:cad-execute` can also start a workflow, `cadence:execute-wave`, whose agents are executors that edit files and commit code, each in its own worktree when a wave holds more than one plan. It runs for any wave of more than one plan, whenever the tool is available and the plans can run in their own worktrees. Its run file is read the same way, to take each executor's outcome.
+**`welcome`** runs when a session starts or resumes. It shows you `cadence-core/welcome.txt` once for each new text, and remembers the last one in the plugin's data folder. It makes no network calls.
 
-`/cadence:cad-next` starts the `cadence:build-wave` workflow when it builds a sprint's wave side by side, each story's executor in its own worktree. Its other agents run in the main tree: a clerk agent that runs Cadence's own merge, range, risk, move and result calls and returns their output, an advisory `diff` reviewer and a verifier for each story it clears. That needs two or more stories in the wave, every one ready, `parallelization.enabled` and `parallelization.use_worktrees` on, the tool in the session, no story whose files reach a nested repository, a git repository inside the project that the project ignores, and a host that forks a worktree from HEAD. Otherwise the wave builds one story at a time in the main tree and no workflow starts. Its return names each story as done or handed back with a reason, and the build goes on from there.
+Cadence also sends one push notification before it asks you something, when Claude Code has the tool for it. It names the command and what's needed.
 
-`/cadence:cad-next` plans every story through the `cadence:plan-wave` workflow, side by side or one at a time. Its agents run in the main tree: the planner, which writes the story's plan to a file in the run's scratch directory, a clerk agent that runs Cadence's own plan, size, brief, resolve, review and mark calls and returns their output, the plan checker when `workflow.plan_check` is true, and an advisory plan reviewer. None of them commits code. Its return names each story as planned or handed back with a reason, and the build goes on from there.
+## Context7
 
-`/cadence:cad-plan` plans every phase through the `cadence:plan-phase` workflow. Its agents run in the main tree: the planner, which writes the phase's plan files, a clerk agent that runs Cadence's own size, brief, census, count, resolve, review, seed, position and commit calls and returns their output, the plan checker when `workflow.plan_check` is true, and an advisory plan reviewer. With `planning.commit_docs` on, the clerk's commit call commits the plan files, `STATE.md`, `.planning/records/state.json` and, when rows were added, `.planning/REQUIREMENTS.md`, as `docs: plan phase <N> - <name>`; on a protected branch it commits only after you said to. Its return names the phase as planned or handed back with a reason.
+Cadence uses Context7 when you have it, to look up how a library behaves. It doesn't install it. Without it, the planner reads the tool's own docs page or `--help`, and a decision review checks the installed source and says what it couldn't check.
 
-`/cadence:cad-map` also lists `Workflow`, to run the code map's readers. It runs only with `planning.code_map` on and only after you type a yes to a prompt that names the readers it would start, so a repository's committed setting alone can't start one.
+## Workflows
+
+Some commands start a Claude Code workflow, which runs several agents at once:
+
+- `cadence:plan-wave` plans a sprint's stories.
+- `cadence:build-wave` builds stories side by side, each in its own worktree, then merges and checks them.
+- `cadence:review-panel` runs the risk review and any `adjudicated` review, with a checking agent for each reviewer that raised something.
+
+Their agents run Cadence's own scripts, and may call the outside models you turned on. After a review, Cadence reads that run's file and journal from Claude Code's session folder to collect the findings. It changes neither.
 
 ## Outside the project
 
-What Cadence writes outside your repository:
+Cadence writes here, outside your repository's files:
 
-- `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when a setup interview or `/cadence:cad-config` saves a machine-wide answer;
-- `CAPTURE.md` beside that config, from `/cadence:cad-capture --cadence`;
-- the `worktree.baseRef` key, merged into `.claude/settings.json` or `~/.claude/settings.json`, only after you pick the file at `/cadence:cad-config`;
-- scratch directories from `mktemp` under `TMPDIR`, or `/tmp` when it's unset;
-- scratch directories the scripts make under the system temp directory and remove when done: `config.mjs preview` copies your repository and user-global configs into one to try a change on, and, when your commits are signed, `/cadence:cad-agile`'s check that git can sign here makes another;
-- a temporary file beside each write to your user-global config or to `CAPTURE.md`, renamed into place, and a `CAPTURE.md.lock` file beside the queue while `/cadence:cad-capture --cadence` appends.
+- `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting that belongs to you.
+- `CAPTURE.md` beside it, from `/cadence:cad-capture --cadence`. It holds your sentence, the command and the repository's address.
+- `worktree.baseRef` in a Claude Code settings file you pick.
+- `welcome-shown.txt` in the plugin's data folder.
+- The repository's own Git config: your name and email when setup asked for them, and `cadence.releaseBranch`.
+- Git's own folder: how the working tree looked when a story started.
+- Scratch folders each run makes for itself with `mktemp -d`, in your temp folder, with copies of plans, diffs, prompts, reports and test output. Your system clears them.
+- The file `HEADROOM_CLEAR_POINT` names, when the Headroom plugin asks for it.
 
-What it reads outside it: the plugin's own files under `CLAUDE_PLUGIN_ROOT`, your user-global config, the host's workflow run file under the session directory and, for a review workflow, the run's journal beside it (`subagents/workflows/<run id>/journal.jsonl`, the findings and rulings with the full text each reviewer and checker returned, read-only and kept on this machine), `providers.env` or the `review.key_file` file during a provider call, and `~/.claude/settings.json` and the platform's `managed-settings.json` to learn `worktree.baseRef` before running plans in parallel worktrees, and an executor's brief from a scratch directory the run made.
+It also reads the plugin's own files, your key file during a provider call, and Claude Code's settings files to learn where worktrees start.
 
 ## Shell commands
 
-No Cadence command lists `Bash` in `allowed-tools`, so every shell command a workflow runs goes through Claude Code's own permission check, and your permission mode and your `permissions.allow` rules decide whether it asks first. What the workflows run:
+No Cadence command pre-approves `Bash`, so each shell command goes through Claude Code's permission check, and your rules decide whether it asks. Claude Code sees the command Cadence runs, such as one of its scripts, and not each command that script runs inside. What they run:
 
-- Cadence's own scripts, as `node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/<script>.mjs"`;
-- `git`, and in `/cadence:cad-land` the forge CLI, `gh`, `glab` or `tea`;
-- scratch lines that make a directory with `mktemp -d` and read it back with `node -e`;
-- `workflow.test_command` or a detected test runner during execution, task work, coverage and verification, experiment code in `/cadence:cad-spike`, and reproductions in `/cadence:cad-debug`;
-- `workflow.test_command` again at a sprint's landing in `/cadence:cad-next`, where `agile.mjs sprint landing-suite` starts it through the platform's shell from the repository's top, inside that one `node` call.
+- Cadence's scripts, as `node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/<script>.mjs"`.
+- `git`, and your forge CLI.
+- Your project's tests, lint and typecheck: `workflow.test_command` and `workflow.lint_command` from your own config, or the scripts your project's manifests name.
+- The check each planned task names, and the code of a `/cadence:cad-spike`.
 
-To stop the prompts, add rules for the commands you trust with `/permissions`. The unattended `/cadence:cad-milestone` into `/cadence:cad-land` chain stops at the first command your settings don't approve, so set those rules before you turn on `git.auto_close`.
-
-git-guard, a hook that only asks or refuses and never approves, asks before a push that can reach a protected branch (`git.protected_branches`) or that it can't rule clear of one, such as a refspec with a quote or a glob in it, a push after a `git switch` in the same command, or one whose destination your git config picks. A push of your own branch or a tag goes through. A commit on a protected branch, or a merge into one, follows `git.on_protected`: `ask`, the default, asks first, `refuse` refuses and `allow` lets it through. It also asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`. `git.guard_bypass`, set in both configs, turns off the push and commit checks and leaves the merge and request checks as they are. What it never sees is the unattended close above, whose push, open and merge run through `git-publish.mjs`, the verification publish, which a repository authorizes for itself in `.git/config`, and `/cadence:cad-release`'s merge of the release branch into main, which runs inside `agile.mjs release merge`. The only thing `/cadence:cad-release` asks you before that merge is the version, and a run that finishes a stopped release asks nothing.
+To stop the prompts, add rules for the commands you trust with `/permissions`. An unattended `/cadence:cad-land` stops at the first command your settings don't approve, so set those before you turn on `git.auto_close`.
 
 ## Privacy
 
-No telemetry, no analytics, no phoning home. Provider calls use the APIs described above. Forge and push traffic goes through your own `tea`, `gh`, `glab` and `git`. Commands that build, test or install project dependencies can also use the network under the host's permissions. The planning record, the run trace and the reads log stay in `.planning/` in your repository and go wherever you push it. Cadence runs inside Claude Code, so what your session sees goes wherever Claude Code sends it, which is the host's policy and not this plugin's.
+No telemetry and no analytics. Planning records go wherever you push your repository, apart from the run trace and other working files that Cadence tells Git to ignore. Commands that build, test or install your project can use the network. Cadence runs inside Claude Code, so what your session sees goes wherever Claude Code sends it, under the host's policy and not this plugin's.
 
 [Back to the guide](../index.md)

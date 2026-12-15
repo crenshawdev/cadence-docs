@@ -26,16 +26,15 @@ worth writing down.
 - **eager (turn one)** — `skills/<name>/SKILL.md` plus every path on an
   `@${CLAUDE_PLUGIN_ROOT}/...` line at the start of a line in that SKILL.md.
   These are the bytes the host injects **before the command's first turn**, so
-  they ride every remaining turn of the run. This is what `docs/COST.md` means by
-  "load in turn one".
+  they ride every remaining turn of the run.
 - **reachable** — the eager set plus every `cadence-core/{references,templates,workflows}/<file>`
   the text of the eager files names and that exists on disk. **One hop**, never
   a transitive closure. Reachable bytes are part of what the command *may* read
   at some step, not what it carries from the start: a file only the named files
   name, such as a section file a workflow reads, is not counted, though the
   command may read it. They are not turn-one bytes and are never labelled as such.
-- **dispatch (per role)** — one `agents/<file>.md` plus the SKILL.md of every
-  contract it preloads. These bytes land in a **fresh subagent context**, not in
+- **dispatch (per agent file)** — one `agents/<file>.md` plus every skill it
+  preloads: its role's contract and the shared rules. These bytes land in a **fresh subagent context**, not in
   the orchestrator's.
 
 Command and dispatch figures are never summed: a dispatch's bytes land in a
@@ -60,8 +59,15 @@ per-file view and the input to the budget manifest:
 node cadence-core/bin/weight.mjs --root .
 ```
 
-Narrow either to one command or one role with `--command <name>` or
-`--role <name>`. Both emit one JSON line, sorted and deterministic, so two runs
+`resident` narrows to one command or one role with `--command <name>` or
+`--role <name>`. What a few common runs read from start to end, beside the size they
+started from:
+
+```
+node cadence-core/bin/weight.mjs paths --root .
+```
+
+Each emits one JSON line, sorted and deterministic, so two runs
 on the same tree are byte-identical and a diff between two checkouts means
 something.
 
@@ -79,24 +85,5 @@ and needs no re-pin.
 
 ## What this file does not carry
 
-No published phase-trace evidence. `.planning/records/trace.jsonl` is written
-by `planning.mjs trace append` and the seam scripts, per phase on the old path
-and per sprint and story on the agile path. Nothing renders it. The intent was to publish one from a project that is
-not Cadence itself.
-
-Checked 2026-08-09 across every project on this machine with a `.planning/`
-directory — `atmos`, `burnrate`, `hindsight`, `jcrenshaw.dev`, `placer`,
-`reflex`, `tempest`, `weathervane` — only Cadence had one. That is no longer
-true. `verbatim`, a Rust archive tool with no Cadence history, was taken from
-init through a verified phase 1 and on into phase 2, and its two-phase record is
-committed in the cadence-tests repository at `fixtures/verbatim.trace.jsonl` there —
-byte-for-byte and unredacted, as the calibration input the trace readers are
-pinned against. It is a TEST fixture rather than published evidence, and it is
-unredacted for the same reason it is useful: the figures in it are the measured
-ones only because nothing was dropped.
-
-Publishing Cadence's own trace as evidence that Cadence works elsewhere would
-still prove nothing, so that half stays closed as not-fired rather than filled
-with the wrong input. The fixture settles nothing about `EVD-01` either: a
-publishable export under a stated redaction rule is still deferred, and a
-project's own raw `trace.jsonl` still stays out of that project's git.
+No published trace evidence. `.planning/records/trace.jsonl` holds how each risk
+check and review was settled, and no sizes or costs. Cadence tells git to ignore it.
