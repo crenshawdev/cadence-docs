@@ -80,6 +80,14 @@ out, and each is an explicit `## PHASE TOO BIG` return rather than a silent cut:
 the phase cannot be executed well even as several plans, a required detail
 exists in no source artifact, or it depends on a phase that has not shipped.
 
+### Decomposition has named axes
+
+When two responsibilities differ on trigger, size, lifecycle, failure-resume,
+freshness, or ownership, they get separate tasks or artifacts. This is a nudge to
+weigh, not a rule that forces a split: a genuinely single-concern phase stays one
+task, and combining responsibilities that share all six axes is correct rather
+than lazy.
+
 ### The plan is checked before any code exists
 
 `skills/cad-plan-checker-contract/SKILL.md`, opt-in via `workflow.plan_check`
