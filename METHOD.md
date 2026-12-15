@@ -10,7 +10,7 @@ one. What follows is the working method, and where in the tree it is enforced.
 
 The short version of every section below: **an absent check must never read as a
 passing one.** That single idea shapes the planner's task format, the executor's
-commit gate, the verifier's scoring, the review subsystem's degradation
+commit gate, the verifier's rulings, the review subsystem's degradation
 handling, and the tool's lint of its own prose.
 
 ---
@@ -36,7 +36,7 @@ them before a line is written.
 
 Tasks are ordered skeleton-first. The earliest tasks produce a minimal
 end-to-end path through every layer the goal touches, stubbed thin but wired and
-runnable, and later tasks add depth to a spine that already works. A phase should
+runnable, and later tasks add depth to a spine that already works. A story should
 have a working skeleton by commit 2 or 3, never a pile of polished but
 unconnected parts awaiting a final wiring task. Silent failures live in the
 seams; the skeleton makes every seam fail loudly on day one.
@@ -76,15 +76,15 @@ statement inside `Verify:`, with no separate field, table or per-test approval.
 Prohibited in task actions: "v1", "simplified", "for now", "placeholder",
 "future enhancement", or any phrasing that delivers less than the locked
 decision states. There are exactly three legitimate reasons to leave something
-out, and each is an explicit `## PHASE TOO BIG` return rather than a silent cut:
-the phase cannot be executed well even as several plans, a required detail
-exists in no source artifact, or it depends on a phase that has not shipped.
+out, and each is an explicit `## STORY TOO BIG` return rather than a silent cut:
+the plan would pass a ceiling, a required detail
+exists in no source artifact, or it needs work no story it builds on delivers.
 
 ### Decomposition has named axes
 
 When two responsibilities differ on trigger, size, lifecycle, failure-resume,
 freshness, or ownership, they get separate tasks or artifacts. This is a nudge to
-weigh, not a rule that forces a split: a genuinely single-concern phase stays one
+weigh, not a rule that forces a split: a genuinely single-concern story stays one
 task, and combining responsibilities that share all six axes is correct rather
 than lazy.
 
@@ -97,7 +97,7 @@ before it is allowed to open the plan*, then checks the plan against its own
 derivation rather than against the plan's claims about itself. That ordering is
 deliberate: reading the plan first anchors you to its framing.
 
-It checks six dimensions — requirement coverage, task completeness, sequencing,
+It checks six dimensions — coverage, task completeness, sequencing,
 goal-backward truths, scope sanity, and proportionality, which asks separately
 from the goal whether this is the smallest plan that reaches it and whether it
 sits inside the `workflow.max_plan_tasks` ceiling — and every finding carries a
@@ -136,7 +136,7 @@ field name became a finding someone had to defend.
 
 So a deviation is exactly one thing: **an acceptance criterion or a locked
 decision turned out wrong or unachievable.** The task's Verify, the plan's
-`## Must be true when done`, or a CONTEXT `D-NN` says something reality
+`## Must be true when done`, or a locked decision says something reality
 contradicts. That is rare, and a report carrying a dozen is evidence the plan
 was authored above its knowledge.
 
@@ -164,26 +164,17 @@ Stage the specific files you changed, individually. Never `git add -A`, never
 `git add .`. Commit as `{type}({scope}): {description}`, and take a post-commit
 glance for unexpected file deletions and for generated files left untracked.
 
-Executors never push, never force-push, never write `STATE.md`, `ROADMAP.md` or
-`SUMMARY.md`, and never spawn their own reviewer. A checkpoint means stop: never
-fabricate the answer, never guess and proceed.
+Executors never push, never force-push, and never spawn their own reviewer.
+A checkpoint means stop: never fabricate the answer, never guess and proceed.
 
 ### Parallelism is offered only when arithmetic proves it safe
 
-`cadence-core/workflows/execute.md`
+`cadence-core/workflows/build.md`
 
 Sequential is the default. The parallel path opens only when every condition
-holds, and the load-bearing one is not a judgment call: the seam intersects the
-plans' declared file lists pairwise, and any overlap forces sequential. A plan
-that declares no files also forces sequential, because a plan declaring nothing
-cannot be proven independent, and a check that could not run forces it too.
+holds, and the load-bearing one is not a judgment call: the script puts stories
+in one wave only when their declared file lists share no file.
 Unproven independence is never treated as independence.
-
-Because per-plan reviews each see one plan's diff in isolation, a bug in the
-interaction of two merged plans is invisible to them until pre-ship. That is
-what the opt-in `phase_diff` trigger exists to catch, and it is parallel-path
-only: on the sequential path each diff review already sees a tree holding every
-prior plan's work.
 
 ### Worktree safety
 
@@ -194,7 +185,7 @@ blanket `git reset --hard`, and `git restore .`.
 
 ---
 
-## Verification climbs four levels
+## Verification rules each acceptance line
 
 `skills/cad-verifier-contract/SKILL.md`
 
@@ -202,74 +193,24 @@ The core principle is that task completion is not goal achievement. "Create logi
 handler" is complete the moment the file exists. The goal "users can log in"
 needs that handler to be real, reachable, and working.
 
-So every derived truth is checked at four levels:
-
-1. **Exists** — the artifact files are present.
-2. **Substantive** — real implementation, not a stub. A stub satisfies existence.
-3. **Wired** — reachable from an entry point: registered, imported *and* called,
-   route mounted, UI element invoking it. Orphaned code fails here.
-4. **Behaves** — for truths hinging on runtime behavior, presence plus wiring is
-   not proof. Code can be present and wired and still leak state on exactly the
-   path the invariant covers.
-
-Each truth ends as VERIFIED with cited evidence, FAILED with the file and what is
-wrong, or UNCERTAIN when only a human can settle it. **UNCERTAIN counts toward
-neither side of the score**, so ambiguity can never be laundered into success. A
-clean score means every behavior claim rests on behavior actually observed.
+So the verifier rules each of a story's acceptance lines pass or fail, and writes
+what its check showed. A line it can neither run nor see is a fail.
 
 The verifier starts from the stance that the goal was NOT achieved until code
-evidence proves it, and `SUMMARY.md` is treated as claims to falsify rather than
-as evidence. That is why the executor's goal-check paragraph in
-`cadence-core/workflows/execute-close.md` requires a `file:line` or command output
-behind every concrete claim: an evidenced claim closes the loop, an unevidenced
-one is a guess wearing a verdict.
+evidence proves it.
 
 ### The failure modes of verification itself are named
 
-The agent carries an explicit "how verifiers go soft" list: trusting SUMMARY
-bullets without reading the files, accepting "file exists" as "works", marking
-UNCERTAIN when absence is observable (that is FAILED), and letting early passes
-buy later truths less scrutiny.
-
-### Anti-pattern scan
-
-On the files the phase touched: debt markers (TODO, FIXME, XXX, HACK,
-"placeholder", "not implemented") with no issue reference, empty implementations
-and `todo!()`, hardcoded values where data should flow, and log-only handlers.
-A match counts as a gap only when it sits on the goal path — test fixtures and
-deliberate follow-up markers carrying a ticket reference are not gaps. A
-`CADENCE-DEBT` marker is exempt under that same clause: its required ceiling and
-trigger fields ARE the reference, and the harvest is what carries it forward.
+The agent carries an explicit "how verifiers go soft" list: trusting a claim in
+the record without reading the files it describes, accepting "file exists" as
+"works", and letting early passes buy later lines less scrutiny.
 
 ### Spot-checks are bounded on purpose
 
-Two to four checks, each under about ten seconds, no servers started, no state
-mutated, no network. Never run the full suite per truth: prove a test *exists* by
+Each check under about ten seconds, no servers started, no state
+mutated, no network. Never run the full suite per line: prove a test *exists* by
 enumeration (`cargo test -- --list`, `pytest --collect-only -q`) and prove one
 passes by running it by name. At most one full-suite run per verification.
-
----
-
-## What counts as test coverage
-
-`cadence-core/workflows/coverage.md`
-
-The whole command turns on one definition:
-
-> **Covered** = there exists a test whose failure would signal that this
-> requirement regressed. A test that imports or runs the code but would still
-> pass if the behavior were wrong is NOT coverage.
-
-Everything follows from that. The audit reads the assertions rather than counting
-test files, because the presence of a test file is not enough. Generated tests
-prefer a RED check where feasible, to confirm the test pins the behavior and is
-not a tautology. The test kind is chosen from what the code is rather than from a
-default, written in the project's own framework and conventions.
-
-A gap that genuinely needs a heavy new dependency gets flagged to you rather than
-pulled in silently, the plan is approved before anything is written, and a red
-test is never committed as coverage — either the test was miswritten and gets
-fixed, or it found a real defect and gets handed to `/cad-debug`.
 
 ---
 
@@ -286,30 +227,23 @@ embeds its own reviewer loop; that rule lives in
 `cadence-core/references/conventions.md`. It is why gates are configurable at all
 rather than scattered across twenty workflows.
 
-### Four triggers, four consequences, three combination modes
+### Three triggers, four consequences, three combination modes
 
 | Trigger | Fired by | On | Default gate |
 |---|---|---|---|
-| `plan` | `/cad-plan` | after PLAN.md is written | advisory |
-| `diff` | `/cad-execute` | at plan completion | off |
-| `risk_surface` | execute, debug, task, verify | on detection match, once per plan or task on the committed range (execute, task), once per staged fix (debug, verify) | blocking |
-| `phase_diff` | `/cad-execute` parallel path | after worktree batches merge | off |
+| `plan` | `/cad-next`'s build | after a story's plan is written | advisory |
+| `diff` | `/cad-next`'s build, or the sprint's review | per story, or once over the sprint's branch | off |
+| `risk_surface` | the build, `/cad-task`, `/cad-debug` | on detection match, once per dispatch or task on the committed range (the build, `/cad-task`), once per staged fix (`/cad-debug`) | blocking |
 
-Two of the four run out of the box: the plan review, on every plan, and
+Two of the three run out of the box: the plan review, on every plan, and
 `risk_surface`, on a detection match. `diff` is off,
-because an advisory review gates nothing and the last plan of a phase has no next
-dispatch to overlap it with, so it is a wait bought for findings that stop
-nothing - `risk_surface` already blocked on that same range. `phase_diff` is off for the other half of the same
-argument: its findings files were read by nobody, referenced by no SUMMARY and
-no CONTEXT, so the dispatch bought findings that changed nothing. `plan` was cut
-to `off` on that same evidence and came back, because the measurement
-condemned the gate it had rather than the review: a plan is the cheapest thing
-in the pipeline to halt on, no code exists yet, and a gate that stops something
-cannot be a findings file nobody reads. It is advisory until a detected risk
+because an advisory review gates nothing, so it is a wait bought for findings that stop
+nothing - `risk_surface` already blocked on that same range. `plan` is on because
+a plan is the cheapest thing
+in the pipeline to halt on, no code exists yet. It is advisory until a detected risk
 surface makes it blocking. Setting
 `review.triggers.<t>.gate` writes any of them to any of the five values, and
-that is then what fires. `phase_diff` only ever
-fires on the parallel path, which most projects never run. The gate (`off`, `advisory`, `deferred`, `blocking`,
+that is then what fires. The gate (`off`, `advisory`, `deferred`, `blocking`,
 `adjudicated`) decides the consequence - at `deferred` the reviewer still runs, what it found is queued and the
 run finishes, so the LAND is what stops - `review.mode` (`single`, `panel`, `adjudicated`) decides how multiple
 reviewers combine, and where they disagree the gate wins, because it is the stronger signal.
@@ -371,8 +305,7 @@ reviewer does that checking, and the main session merges what comes back,
 groups findings that share a root cause, runs the triage and owns the record.
 When the `Workflow` tool isn't available, the main session does the checking
 itself. With the `Workflow` tool there, the checker agents also rule on a
-`risk_surface` fire at `blocking` and on `/cad-verify`'s fire, which has no
-resolved gate. Either way reviewers critique and something other than the reviewer
+`risk_surface` fire at `blocking`. Either way reviewers critique and something other than the reviewer
 grounds the finding, which is the claim this section makes.
 
 The one signal treated as strong is convergence. A defect found independently by
@@ -384,13 +317,10 @@ list, each with what breaks, why it matters, what is still uncertain and a
 recommendation (the review file also holds what triggers it and what proves it,
 and the session answers those on request). The session asks which of them to
 act on, with none as the default, so the model that just spent four voices on
-the artifact does not also get to decide what happens next. One gate ends this way whatever is configured: the fix
-list in `/cad-verify`, which has no resolved gate and is always triaged. Three
-more end this way wherever their gate resolves adjudicated: the plan review in
-`/cad-plan`, advisory by default and blocking under a detected risk surface;
-`/cad-execute`'s per-plan diff review, `off` by default; and its
-`phase_diff` review, `off` by default. Each of the three is that value until a
-config layer writes another. The one exception is the
+the artifact does not also get to decide what happens next. Two end this way
+wherever their gate resolves adjudicated: the plan review, advisory by default
+and blocking under a detected risk surface, and the diff review, `off` by default.
+Each is that value until a config layer writes another. The one exception is the
 opt-in unattended close in `/cad-land`, where nothing is acted on at all - it
 fires no review of its own, reads only the `risk_surface` findings this branch
 already settled, and a surviving blocker or high finding halts the merge
@@ -431,36 +361,37 @@ authorization and sessions, DB schema and migrations, money and billing and
 pricing, concurrency and async and locking, destructive operations, secrets and
 crypto and keys, public API and wire contracts, and untrusted-input parsing.
 
-It fires once, against the plan's completed commit range, never against a staged
+It fires once, against the dispatch's completed commit range, never against a staged
 index mid-plan. Halting the executor at each risky commit showed the reviewer a
 half-built change and cost a fresh-context re-dispatch per match, whose only job
 was writing code no plan task authorized - itself new risk surface, and the next
-halt. Blocking on the finished range keeps the gate and drops the loop.
+halt. Blocking on the finished range keeps the gate and drops the loop. The
+detection is a script call and not a reading of the diff, so a range that
+matched nothing leaves a record too.
 
-The plan-time floor moves two things and nothing else. It reads
-the phase's own declared `files:` before any code is written - the same
+The plan-time floor moves one thing and nothing else. It reads
+the story's own declared `files:` before any code is written - the same
 anchored construct patterns and whole-path segments the commit-time
 `risk_surface` gate fires on, scanned over each declared file's current body
 and scoped to the surfaces the project answered, with a document contributing
-its path alone and never its prose. A matched phase gets a blocking plan
-review and the deep-verify pass, and every role's model and every role's rung
-stay exactly where you set them. What a phase is worth reviewing and what a
+its path alone and never its prose. A matched story gets a blocking plan
+review, and every role's model and every role's rung
+stay exactly where you set them. What a story is worth reviewing and what a
 role is worth dispatching are two questions, and the answer to one no longer
 edits the other: moving the spend too is the tax the old floor
 died of. This is a different detector reading a different input from the one
-that came before it. The dispatch-time detector that read a phase's declared
-paths by NAME - one path token in one declared file was enough to put six
-roles on their top rung for the rest of the phase - and the eight
+that came before it. The dispatch-time detector that read declared
+paths by NAME and the eight
 `risk.override.<surface>` waivers that existed to lower what it raised, were
 both cut in v2.7.0 and stay cut: the eight keys are still retired. It fails
 CLOSED - a plan Cadence cannot read raises the floor rather than refusing,
 because a scope nobody could read has proved nothing - and withholding the
 raise for one surface takes the waiver key inside
-`review.triggers.risk_surface` naming that surface, which withholds those two
-effects alone and can never disable the blocking review. What these
+`review.triggers.risk_surface` naming that surface, which withholds that one
+effect alone and can never disable the blocking review. What these
 surfaces also drive, unconditionally, is that same `risk_surface` review:
-fired once on the completed commit range, blocking unless that trigger's own
-gate key says otherwise, and out of the waiver's reach either way.
+fired once on the completed commit range, blocking in a build whatever its gate
+key says, and out of the waiver's reach either way.
 
 A match in the resolved `surfaces` set always fires. Nothing drops it first on a judgment that it is harmless:
 whether a gitignored build output or a placeholder in a template is safe is the
@@ -470,7 +401,7 @@ reviewer's call, made with the diff in front of it.
 
 The executor never stops for a risk surface and never runs its own review: it
 writes to the surfaces the project answered, and once it returns the
-orchestrator runs `planning.mjs risk-check run` over the plan's committed range
+orchestrator runs `planning.mjs risk-check run` over the dispatch's committed range
 and fires `risk_surface` once on a match or an inconclusive answer. Fresh
 context is the point, because a reviewer
 that helped write the code has already accepted its assumptions.
@@ -503,23 +434,13 @@ and the restraint is as load-bearing as the feature.
 
 ---
 
-## The agile path shares the contracts and changes what runs around them
+## The agile path's own rules sit around the contracts
 
 `cadence-core/workflows/next.md`
 
 The agile path takes work through a backlog, stories cut from it, sprints that
 build the stories, and a review, a retrospective and a release that close them.
-The sections from here to the next rule say what its commands enforce. They do
-not describe a second set of contracts, because the path has none.
-
-**Both paths share the contracts.** The build plans a story under the planner's
-rules, dispatches the same `cad-executor` and `cad-verifier`, and fires the same
-review triggers that the sections above describe, so none of those rules is
-written twice. The agile path's own rules sit around them: what a sprint is
-made of, how the next step is chosen, who writes the records, and where a human
-decides.
-
-**Only the agile path has these rules:**
+The sections from here to the next rule say what its commands enforce.
 
 - **`/cad-next` takes one step a run.** Each agile workflow ends its run and
   starts no other step, so every step stops with its records written, and the
@@ -663,7 +584,7 @@ story the wave lists with `planned: true` was planned, checked and
 reviewed by an earlier run, and is never planned again. The run that plans a
 story ends without building it, so a host that clears on its own can clear
 between the plan and the build. The plan lives in the story's record, written by
-the script and never as a PLAN.md, and the next `/cad-next` builds it.
+the script, and the next `/cad-next` builds it.
 
 The planner agent plans every story. It writes the plan to a file the run names,
 and the script copies that file into the story's record, so the session never
@@ -712,7 +633,9 @@ or an inconclusive answer, and it is blocking whatever
 that setting. The step runs in each repository the story's range holds an entry
 for, a clone's with `risk-check run` and `risk-check status` given `--repo <dir>`,
 and a story whose risk status still refuses in any of them is not moved to
-`review`. The `diff` review follows the same dispatches for every story as its
+`review`. The status counts the closed ranges of every `in-progress` or `review`
+story in the sprint, since a move to `review` proves nothing about a check that was
+skipped. The `diff` review follows the same dispatches for every story as its
 gate resolves, unless `review.triggers.diff.when` is `phase_end`, which leaves it
 to the sprint's review. `review.triggers.diff.gate` is `off` until a config layer
 writes another value, and at `off` it fires nothing. A clone's entry gets its own
@@ -734,8 +657,7 @@ the arithmetic, and this one adds only the conditions the build brings.
 
 ### Every built story is checked, and a failure gets one fix round
 
-`cad-verifier` checks every story, and the old path's `workflow.verifier` and the
-resolve's `verify` answer are not read here. The run opens no verifier input. It
+`cad-verifier` checks every story. The run opens no verifier input. It
 hands the verifier's result file to the result call exactly as it was written,
 and the script records the result and moves the story, because the build's files
 hold no move to `done`: the result call is the only way there. An unusable
@@ -1020,7 +942,6 @@ The thread connecting every subsystem above.
   key, where to set it.
 - An empty reviewer set falls back to the local subagent rather than skipping.
 - A verification that cannot fail is not coverage.
-- An unevidenced claim in a goal check is a guess, not a verdict.
 - A clean decision review reports what it grounded, not "no findings".
 - A test file that exists proves nothing; a named test that passes proves one
   thing.
@@ -1028,27 +949,6 @@ The thread connecting every subsystem above.
 The failure this guards against is the one that looks like success: a check that
 did not happen and a check that passed are indistinguishable unless the tool
 makes them distinguishable.
-
----
-
-## Traceability runs both directions
-
-`cadence-core/workflows/audit.md`
-
-Before a milestone ships, every requirement is traced requirement → phase → plan
-→ verified, and the joins are computed by the planning seam rather than assembled
-by hand. Each break carries a code: `no-phase` and `no-plan` mean nothing was ever
-committed to deliver it, which is the silent drop the audit exists to catch;
-`unpicked` is that same drop one step earlier, a requirement the milestone
-declared that no phase picked up, so it never even reached the traceability
-table (the partially-planned state the gate used to be blind to);
-`phase-missing` points at a phase not in the roadmap; `not-verified` is expected
-mid-cycle and a defect at ship time; `drift` means the two status sources
-contradict each other, so the status cannot be trusted until reconciled.
-
-The reverse direction matters too. Plan frontmatter referencing unknown
-requirement IDs is reported as an orphan, weighed more lightly than a dropped
-requirement because it is scope creep rather than missing work.
 
 ---
 
@@ -1068,8 +968,8 @@ The investigation lives in a file, so a `/clear` never loses it. The loop:
 4. **Branch** — confirmed cause goes to resolve; all-refuted forms the next set
    from what the observations now rule in.
 
-When `memory.backend` is `builtin`, the hypothesize step recalls past deviations
-and UAT findings from the project's own history, because hypothesizing is the
+When `memory.backend` is `builtin`, the hypothesize step recalls past tasks,
+captures and filed findings from the project's own history, because hypothesizing is the
 judgment moment where past experience should shape the candidate set.
 
 ---
@@ -1080,7 +980,7 @@ judgment moment where past experience should shape the candidate set.
 
 The protected-branch guard is a PreToolUse hook, enforced by the harness rather
 than by a paragraph of instructions the model can rationalize away. Before the
-first commit of any task or phase, the guard checks `git.protected_branches` and
+first commit of any task or run, the guard checks `git.protected_branches` and
 applies `git.on_protected`, and base integrity is checked in the same pass so
 work cannot drift onto an unrelated line.
 
@@ -1099,13 +999,11 @@ option and no reordering toward one: the publish mechanism in `/cad-land`, and
 the protected-branch guard when work would land on a protected branch. A nudge
 there is a bug, not a convenience.
 
-Work runs on two tiers. A per-milestone integration branch is what parallel
+The sprint's branch is what parallel
 worktree branches merge back into - where a worktree forks FROM is the host's
-`worktree.baseRef` setting, which the parallel path requires at `head` -
-created at cycle start per `git.auto_branch` and
-named by `git.integration_branch` (`milestone` by default, with a `trunk`
-escape hatch). After a successful land, `git.on_land_cleanup` returns to the
-base branch, pulls, and reaps the merged integration branch.
+`worktree.baseRef` setting, which the parallel path requires at `head`. After a
+successful land, `git.on_land_cleanup` returns to the
+base branch, pulls, and reaps the merged release branch.
 
 Everything else is atomic: one conventional commit per task, specific files
 staged individually. Publishing flows through a single sanctioned seam, which
@@ -1114,7 +1012,7 @@ adversarial review, and then deleted rather than patched. `/cad-land` asks how y
 want to publish and does exactly that, with two ways past that ask. If you opted
 into the end-to-end `git.auto_close`, the publish chain (PR -> merge -> tag) runs
 unattended, asks once, before the tag push, and halts on a surviving blocker or
-high `risk_surface` finding; `/cad-milestone`'s own questions come before it.
+high `risk_surface` finding.
 `/cad-land`'s already-merged arm finishes a request the forge already merged at
 the branch tip.
 
@@ -1124,10 +1022,9 @@ the branch tip.
 
 `cadence-core/references/conventions.md`
 
-`STATE.md` is a cursor of four lines plus an optional `Plan:` line, overwritten in place and never appended. The
-only correct writer is the seam, which derives the phase name and total from the
-roadmap, validates the status against a fixed lifecycle, stamps the date, and
-writes atomically. Hand-editing it is out of bounds.
+The agile records live under `.planning/agile/`, and the state file,
+`.planning/records/state.json`, says whether the project is on the agile path. Only
+Cadence's scripts write them. Hand-editing them is out of bounds.
 
 There are no audit logs, no activity tables, and no session narratives, because
 git history is the log and views can be derived from it on demand.
@@ -1180,12 +1077,10 @@ codebase; omissions still need a human.
 | Goal-backward derivation, skeleton-first ordering | `skills/cad-planner-contract/SKILL.md` |
 | Independent derivation before reading the plan | `skills/cad-plan-checker-contract/SKILL.md` |
 | Prediction-first verification, the deviation rule | `skills/cad-executor-contract/SKILL.md` |
-| Four-level verification, anti-pattern scan | `skills/cad-verifier-contract/SKILL.md` |
+| Line-by-line verification | `skills/cad-verifier-contract/SKILL.md` |
 | Refute-don't-bless, finding schema | `skills/cad-reviewer-contract/SKILL.md` |
 | Gates, adjudication, risk detection | `cadence-core/references/review-triggers.md` |
 | Consult rules | `cadence-core/references/consult.md` |
-| Coverage definition | `cadence-core/workflows/coverage.md` |
-| Traceability and orphan detection | `cadence-core/workflows/audit.md` |
 | Scientific-method debugging | `cadence-core/workflows/debug.md` |
 | Branch guard and publish seam | `cadence-core/references/git-guard.md` and `cadence-core/references/git-publish.md` |
 | State, config, reporting conventions | `cadence-core/references/conventions.md` |

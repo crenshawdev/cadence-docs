@@ -35,7 +35,7 @@ A move or a drop is committed, unless records are kept local, and on a protected
 /cadence:cad-capture <text>
 ```
 
-On an agile project, your sentence becomes one item at the bottom of the backlog. The old path's todo, seed and note kinds and `--phase` don't apply here. Capturing parks the idea and doesn't start work on it. Move the item up with `/cadence:cad-backlog` when you want it sooner.
+Your sentence becomes one item at the bottom of the backlog. Capturing parks the idea and doesn't start work on it. Move the item up with `/cadence:cad-backlog` when you want it sooner.
 
 ## Change an item's done-when lines
 

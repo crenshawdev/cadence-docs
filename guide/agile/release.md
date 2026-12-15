@@ -8,7 +8,7 @@ A release ships the stories accepted since the last one. This page takes you thr
 
 You run it when you decide to. `/cadence:cad-next` never starts a release. The record is the release branch's, so Cadence switches to the release branch first if you're elsewhere, and asks and writes nothing if git refuses. When no release is open, Cadence says there is nothing to release and ends.
 
-It runs on the agile path only. On a project that isn't on it, the run stops and points to `/cadence:cad-milestone`. When nothing has been accepted since the last release, Cadence says so and ends, having asked nothing.
+It runs on the agile path only. On a project that isn't on it, the run stops and points to `/cadence:cad-agile`. When nothing has been accepted since the last release, Cadence says so and ends, having asked nothing.
 
 ## What it shows
 

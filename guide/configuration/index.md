@@ -11,7 +11,7 @@ You don't need to tune every setting to start using Cadence. Setup asks about th
 | `/cadence:cad-config --roles` | Choose each role's model and effort for this project. Add `--global` for machine-wide answers. |
 | `/cadence:cad-config --review` | Configure review providers and detect models. |
 | `/cadence:cad-config --surfaces` | Revisit the project's risk surfaces. |
-| `/cadence:cad-config --testing` | Accept or adjust the testing policy and separately choose verification-publishing authorization. |
+| `/cadence:cad-config --testing` | Accept or adjust the testing policy. |
 | `/cadence:cad-config make reviews cheaper` | With the menu on, say what you want in a sentence. Cadence finds the settings you mean, shows each one's current value, new value and file, and writes only after you say yes. |
 | `/cadence:cad-config parallelization.enabled=false` | Set a known repository option directly. |
 
@@ -53,11 +53,10 @@ An absent setting can inherit a value. An explicit `null` replaces the lower lay
 |---|---|
 | `workflow.test_command`, `workflow.lint_command`, `review.key_file` | Honored only from your user-global configuration. Repository values are ignored. |
 | `testing.*` | Repository-only. Global writes are refused and a hand-edited global testing section is ignored. |
-| `git.forge_repo`, `git.integration_branch_name`, `git.release_branch_name` | Must be set for this repository; the validated write refuses a global value. |
-| `git.auto_close` | Must be explicitly true in both layers to authorize unattended closing. |
+| `git.forge_repo`, `git.release_branch_name` | Must be set for this repository; the validated write refuses a global value. |
+| `git.auto_close` | Must be explicitly true in both layers to authorize unattended landing. |
 | `git.guard_bypass` | Must be explicitly true in both layers to turn off the git-guard hook's push and commit rails. |
 | External entries in `review.reviewers` | Must also be authorized in your user-global reviewer list. |
-| `cadence.publishForVerification` | Local Git authorization, outside the schema. Stored only in this clone's `.git/config`. |
 | `worktree.baseRef` | Claude Code host setting, outside the schema. Governs where subagent worktrees start. |
 
 The pages below use **repository or user-global** for ordinary settings, **repository only** for project-bound settings and **user-global only** for machine-owned settings. The publishing and provider checks above still apply after values have been merged.
@@ -82,7 +81,7 @@ node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/config.mjs" unset parallelization.e
 
 `set` validates all supplied pairs before writing them together. `unset` removes keys from one layer; it doesn't erase an inherited value. Add `--global` when removing a user-global setting. `keys` lists the schema, and `validate` checks the selected configuration file.
 
-For a simple inheritance example, suppose your global setting disables parallelization and this repository enables it. The repository runs with `true`. Removing its override exposes the global `false`; removing both returns to the built-in `true`. Execution still checks whether the plans can safely run in parallel.
+For a simple inheritance example, suppose your global setting disables parallelization and this repository enables it. The repository runs with `true`. Removing its override exposes the global `false`; removing both returns to the built-in `true`. Execution still checks whether the stories can safely run in parallel.
 
 ## Find a setting
 

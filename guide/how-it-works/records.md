@@ -29,46 +29,14 @@ An agile project keeps its records under `.planning/agile/`:
 
 Order the backlog through `/cadence:cad-backlog` and never edit `backlog.json` by hand. The [agile section](../agile/start.md) says which step writes each record, and [release](../agile/release.md) covers the release records.
 
-A project switched from the old path has its old files in `.planning/_archive-old-path/`, with their names and layout unchanged, and the open work copied into the agile files above. [Switch or convert a project](../agile/switching.md) covers what moves. A project converted from the agile path of Cadence 4.5.0 to 4.7.0 keeps its finished work in `.planning/agile/_archive-4.5/`.
+A project that `/cadence:cad-agile` moved over has its old files in `.planning/_archive-old-path/`, with their names and layout unchanged, and the open work copied into the agile files above. [Switch or convert a project](../agile/switching.md) covers what moves. A project converted from the agile path of Cadence 4.5.0 to 4.7.0 keeps its finished work in `.planning/agile/_archive-4.5/`.
 
-Two records are shared. The run record, `.planning/records/trace.jsonl`, is written on both paths, as [run evidence](#run-evidence) describes. The state file, `.planning/records/state.json`, holds no phase status on an agile project, only a marker that the project is on the agile path, and the old path's commands refuse a project that carries it.
-
-## The project and phase files
-
-This section, and the next, describe the old path.
-
-| Record | Purpose |
-|---|---|
-| `.planning/PROJECT.md` | Project purpose, constraints and current direction. |
-| `.planning/REQUIREMENTS.md` | Requirements and their traceability. |
-| `.planning/ROADMAP.md` | Phases and the goals they serve. |
-| `.planning/STATE.md` | A cursor pointing at current work; a hint that progress checks against other evidence. |
-| A phase's `CONTEXT.md` | Settled decisions and acceptance criteria. |
-| Its `PLAN.md` or numbered plans | The tasks and checks to execute. |
-| Its executor reports, under `records/reports/` | Completed tasks, commits and remaining work. |
-| Its `SUMMARY.md` | What the execution run delivered, deviations and open items. |
-| Its `UAT.md` | Verification results, including pending CI and recorded CI verification. |
-
-A person's documents sit at the top of `.planning/` and of each phase. What scripts and gates keep sits under a `records/` folder at both levels: at the top, the run record, the ledgers, the deferred queue carried out of closed phases, the carried risk rulings and the code map; in a phase, the executor reports, the review, adjudication and deferred files and the findings files.
-
-Phase, plan and requirement status, the cursor and whether a cycle is open live in one state file, `.planning/records/state.json`, and only Cadence's scripts write it. Three things are generated from it: the `## Phases` list in `ROADMAP.md`, the `## Traceability` table in `REQUIREMENTS.md`, and `STATE.md`. Don't edit those by hand, because the next state write overwrites them. If the state file stops parsing, run `/cadence:cad-progress`, which rebuilds it from the project's files.
-
-When you upgrade from v4.1 or earlier, the first Cadence command you run converts the project once. Records move under `records/`, the state file is written, and if you commit planning documents, one commit of `.planning/` follows. A converted project is never converted again. The conversion waits, changing nothing, when the roadmap can't be read, a review workflow is running, or a plan worktree is still live. Fix what it names and run the command again.
-
-A summary says a run finished reporting. It doesn't by itself prove that the phase passed, or that a gap plan written later has been executed.
-
-## Records have different jobs
-
-On the old path, the workflows assign ownership of updates. Executors report task work; the coordinator writes the phase summary and updates the cursor. Verification records acceptance results and updates completion state. Progress derives status and can reconcile a stale cursor.
-
-That separation matters when files disagree. The answer is to examine the underlying plans, reports, checks and commits, not to pick whichever status looks most complete.
+Two records sit outside that folder. The run record is `.planning/records/trace.jsonl`, as [run evidence](#run-evidence) describes. The state file, `.planning/records/state.json`, holds only a marker that the project is on the agile path.
 
 ## Run evidence
 
-`.planning/records/trace.jsonl` records the outcomes the gates read: risk checks and their skips, review settles and re-arms, deferrals, verification verdicts, and the anchors that mark where a phase or a cycle starts. It holds no per-agent cost figures; Claude Code's own session logs hold token use. These are local records, not telemetry sent to Cadence's author.
-
-`/cadence:cad-report` and `/cadence:cad-suggest` are deprecated and print one line saying so.
+`.planning/records/trace.jsonl` records the outcomes the gates read: risk checks and their skips, review settles and re-arms, deferrals, and the anchors that mark where a run starts. It holds no per-agent cost figures; Claude Code's own session logs hold token use. These are local records, not telemetry sent to Cadence's author.
 
 Deferred reviews have a durable queue because landing must still find them after a session ends. They don't become resolved because a conversation or a local trace disappeared.
 
-See [project-record settings](../configuration/records.md) for committing planning documents, capture limits and recall, and [permissions and data](../reference/permissions.md) for where information is read or written.
+See [project-record settings](../configuration/records.md) for committing planning documents and recall, and [permissions and data](../reference/permissions.md) for where information is read or written.

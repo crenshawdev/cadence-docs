@@ -6,15 +6,13 @@ The main session coordinates. Subagents do bounded jobs and return results that 
 
 | Role | Responsibility |
 |---|---|
-| Assumptions analyzer | Examine the code and the unresolved assumptions before planning. |
-| Planner | Turn the phase's goal and decisions into executable plans. |
-| Plan checker | Check a plan against its context when that optional pass is enabled. |
+| Planner | Turn a story into an executable plan. |
+| Plan checker | Check a plan against its story when that optional pass is enabled. |
 | Executor | Implement a plan, run checks and record task commits. |
 | Reviewer | Challenge a plan, diff or decision with findings tied to evidence. |
-| Verifier | Work backward from the goal to examine whether it was achieved. |
-| Mapper | Read one module of the repository for the code map while `planning.code_map` is on. |
+| Verifier | Check a built story against its acceptance lines. |
 
-On the agile path the planner, plan checker, executor and verifier each take one story per dispatch, and the assumptions analyzer isn't dispatched.
+The planner, plan checker, executor and verifier each take one story per dispatch.
 
 These are separate contexts, not a guarantee that the judgments will be independent or correct. A fresh reviewer can miss a defect or repeat an assumption. Its findings still need grounding in the code, and behavioral claims still need evidence.
 

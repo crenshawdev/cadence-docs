@@ -1,7 +1,5 @@
 # Review findings
 
-This page describes the reviews as the old path uses them. On the agile path, start at [The sprint review](../agile/review.md).
-
 A review is a second opinion about a particular plan, change or decision. Its value depends on the finding surviving contact with the code.
 
 Cadence can use a fresh-context Claude reviewer and explicitly enabled external providers. Under the default adjudicated mode, a blocking or deferred review checks each finding against its cited code before the survivors are combined, and an adjudicated gate always does: one checker agent per reviewer when the review runs as a workflow, otherwise the main session. An advisory review, the plan review's default, reports its findings as raised, and nothing checks them. Agreement between reviewers helps prioritize a finding; it doesn't replace that check.
@@ -11,9 +9,8 @@ Cadence can use a fresh-context Claude reviewer and explicitly enabled external 
 | Trigger | What it reviews | Default gate |
 |---|---|---|
 | Plan | A written plan before implementation. | Advisory |
-| Diff | A plan's committed diff (on the agile path, each story's build). | Off |
+| Diff | Each story's build, or the whole sprint at its review. | Off |
 | Risk surface | A change matching one of the project's watched risk surfaces. | Blocking |
-| Phase diff | The merged phase diff after parallel execution. | Off |
 
 Risk can also raise the default plan-review gate. Explicit settings and waivers affect that behavior; see [review configuration](../configuration/reviews.md).
 
@@ -31,8 +28,8 @@ Testing findings follow the [same completion rule](../testing/scope.md#know-when
 
 | Command | Use it when |
 |---|---|
-| `/cadence:cad-plan-review 1` | You want to review an existing or edited plan. |
-| `/cadence:cad-decision-review .planning/PROJECT.md` | One consequential design decision needs examination against the code and available evidence. |
+| `/cadence:cad-plan-review <path to a plan>` | You want to review an existing or edited plan. |
+| `/cadence:cad-decision-review .planning/agile/project.md` | One consequential design decision needs examination against the code and available evidence. |
 | `/cadence:cad-minimalism-review src/` | You want a ranked list of unnecessary code or abstractions. It applies none of its suggestions. |
 
 A consult is different. It asks another model for help with a dead end and is offered only when configured. You still accept the named provider and model before the call.

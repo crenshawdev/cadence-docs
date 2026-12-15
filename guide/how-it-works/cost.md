@@ -6,7 +6,9 @@ Cadence gives you separate choices for role models, effort, review gates and ext
 
 ## Read an actual run
 
-Cadence keeps no per-agent cost record. Claude Code's own session logs hold each session's and each agent's token use, and those are what to measure a run by. `/cadence:cad-report` and `/cadence:cad-suggest` are deprecated: each now prints one line saying so and reads nothing.
+Cadence keeps no per-agent cost record. Claude Code's own session logs hold each session's and each agent's token use, and those are what to measure a run by.
+
+For your project, use your own session logs. Change a setting for a reason you can name, then see whether it improved the work. More reviewers and higher effort both need to earn their place.
 
 ## Context is part of the cost
 
@@ -25,9 +27,3 @@ node cadence-core/bin/weight.mjs resident --root .
 ```
 
 Don't add command and dispatch weights together and call the result the main session's context. They belong to different contexts. The [measurement reference](https://github.com/crenshawdev/cadence-docs/blob/main/EVIDENCE.md) explains the definitions and available commands.
-
-## What the historical figures mean
-
-The [published cost notes](https://github.com/crenshawdev/cadence-docs/blob/main/COST.md) contain dated measurements from my own account. They compare my Cadence sessions with my freeform work; they aren't a controlled experiment or a prediction of your bill.
-
-For your project, use your own session logs. Change a setting for a reason you can name, then see whether it improved the work. More reviewers and higher effort both need to earn their place.

@@ -16,19 +16,15 @@ The resolver recognizes `opus`, `sonnet`, `haiku` and `fable`. The configuration
 
 | Role | Job | Default effort |
 |---|---|---|
-| `cad-planner` | Turn the phase's decisions into executable plans. | `high` |
-| `cad-assumptions-analyzer` | Examine assumptions before planning. | `high` |
+| `cad-planner` | Turn a story into an executable plan. | `high` |
 | `cad-executor` | Implement a plan and run its checks. | `high` |
 | `cad-reviewer` | Review a plan, diff or decision. | `medium` |
-| `cad-verifier` | Check whether the phase achieved its goal. | `high` |
-| `cad-plan-checker` | Check a plan against its context before implementation. | `low` |
-| `cad-mapper` | Read one module of the repository for the code map. | `high` |
+| `cad-verifier` | Check a built story against its acceptance lines. | `high` |
+| `cad-plan-checker` | Check a plan against its story before implementation. | `low` |
 
 For effort, the order is `roles.<role>.effort`, then the role's schema default. Setting the key to `null` removes its answer, so the schema default applies.
 
 The five effort levels are `low`, `medium`, `high`, `xhigh` and `max`. A role's effort selects an agent file carrying that effort. Review-provider effort is a separate setting on the [reviews page](reviews.md).
-
-`cad-mapper` is not in the interview. `/cadence:cad-config --roles` asks about the other six roles, and the two `cad-mapper` keys have no question. They apply only while `planning.code_map` is on.
 
 All settings on this page can be set in either configuration layer. The older per-role model and effort keys are retired; a config that still holds one warns and names its `roles.*` replacement.
 
@@ -39,12 +35,6 @@ All settings on this page can be set in either configuration layer. The older pe
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
 Model for `cad-planner`. With it unset, use the session model.
-
-### `roles.cad-assumptions-analyzer.model`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
-
-Model for `cad-assumptions-analyzer`. With it unset, use the session model.
 
 ### `roles.cad-verifier.model`
 
@@ -70,12 +60,6 @@ Model for `cad-executor`. With it unset, use the session model.
 
 Model for `cad-plan-checker`. With it unset, use the session model.
 
-### `roles.cad-mapper.model`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
-
-Model for `cad-mapper`. With it unset, use the session model. It has no question in the interview and applies only while `planning.code_map` is on.
-
 ### `roles.cad-planner.effort`
 
 **Default:** `"high"` · **Type:** enum · **Scope:** repository or user-global.
@@ -83,14 +67,6 @@ Model for `cad-mapper`. With it unset, use the session model. It has no question
 **Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
 
 Starting effort for `cad-planner`. See the resolution order above for `null`.
-
-### `roles.cad-assumptions-analyzer.effort`
-
-**Default:** `"high"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
-
-Starting effort for `cad-assumptions-analyzer`. See the resolution order above for `null`.
 
 ### `roles.cad-verifier.effort`
 
@@ -123,14 +99,6 @@ Starting effort for `cad-executor`. See the resolution order above for `null`.
 **Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
 
 Starting effort for `cad-plan-checker`. See the resolution order above for `null`.
-
-### `roles.cad-mapper.effort`
-
-**Default:** `"high"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
-
-Starting effort for `cad-mapper`. See the resolution order above for `null`. It has no question in the interview and applies only while `planning.code_map` is on.
 
 ### `model.escalate_on_failure`
 

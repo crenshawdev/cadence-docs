@@ -28,7 +28,7 @@ Store model IDs and credential-file paths in configuration, never API keys. Cred
 
 `review.mode` controls how reviewers combine at the `blocking` and `deferred` gates. An `advisory` review reports its findings as raised, and a gate set to `adjudicated` requires adjudication regardless of the mode. The one exception is the blocking risk review, `risk_surface` at `blocking`, when it runs as a workflow: it runs every reviewer with a checker per reviewer whatever the mode says.
 
-At the `adjudicated` gate, the reviewers run as agents of one workflow, and one checker agent per reviewer checks that reviewer's findings. The main session still merges the results, groups findings that share a root cause and runs your triage. The blocking risk review, `risk_surface` at `blocking`, runs as that workflow too, and a surviving blocker or high still stops the run. A plan review of a phase with more than one plan gives each plan its own reviewer, plus one lighter reviewer that checks the plans fit together, while a cross-model provider is still called once over all of them. A workflow burns usage faster than one session doing the same review. When Claude Code's `Workflow` tool isn't available, the main session checks each finding itself.
+At the `adjudicated` gate, the reviewers run as agents of one workflow, and one checker agent per reviewer checks that reviewer's findings. The main session still merges the results, groups findings that share a root cause and runs your triage. The blocking risk review, `risk_surface` at `blocking`, runs as that workflow too, and a surviving blocker or high still stops the run. A workflow burns usage faster than one session doing the same review. When Claude Code's `Workflow` tool isn't available, the main session checks each finding itself.
 
 When you choose to fix a survivor, the finding is recorded with the commit that fixes it. A fix to a record that isn't committed, such as a story's plan under `.planning/` on a project with `planning.commit_docs` false and `.planning/` ignored, has no commit to make, so the finding is recorded with that record's path and no commit is attempted.
 
@@ -36,9 +36,9 @@ Triage shows each survivor with what breaks, why it matters, what is still uncer
 
 ## Risk surfaces
 
-Use `/cadence:cad-config --surfaces` to revisit which risk surfaces the project contains. The plan-time risk floor can raise the default plan review to blocking and turn on deep verification. The resolver preserves a valid explicitly configured plan gate, including an explicitly configured `advisory` value. It doesn't change role models or effort.
+Use `/cadence:cad-config --surfaces` to revisit which risk surfaces the project contains. The plan-time risk floor can raise the default plan review to blocking. The resolver preserves a valid explicitly configured plan gate, including an explicitly configured `advisory` value. It doesn't change role models or effort.
 
-Waiving a surface's routing floor withholds those plan-time effects for that surface. It doesn't disable review of a matching actual diff. Keep the waiver distinct from changing which surfaces the detector watches.
+Waiving a surface's routing floor withholds that plan-time effect for that surface. It doesn't disable review of a matching actual diff. Keep the waiver distinct from changing which surfaces the detector watches.
 
 ## Settings
 
@@ -48,7 +48,7 @@ Waiving a surface's routing floor withholds those plan-time effects for that sur
 
 **Allowed values:** `"single"`, `"panel"`, `"adjudicated"`.
 
-`single` uses the first available reviewer. `panel` combines and deduplicates findings. `adjudicated` runs reviewers independently, then checks each finding against the cited code before merging survivors. The check is one checker agent per reviewer only when the review runs as a workflow: at the `adjudicated` gate, at `/cadence:cad-verify`'s review or at a blocking `risk_surface` review, with the `Workflow` tool available. Everywhere else, a `blocking` gate on another trigger and every `deferred` gate included, the main session checks the findings itself, even with the tool.
+`single` uses the first available reviewer. `panel` combines and deduplicates findings. `adjudicated` runs reviewers independently, then checks each finding against the cited code before merging survivors. The check is one checker agent per reviewer only when the review runs as a workflow: at the `adjudicated` gate or at a blocking `risk_surface` review, with the `Workflow` tool available. Everywhere else, a `blocking` gate on another trigger and every `deferred` gate included, the main session checks the findings itself, even with the tool.
 
 The mode shapes the `blocking` and `deferred` gates. An `advisory` review reports its findings as raised, a gate set to `adjudicated` always checks each finding, and a blocking `risk_surface` review that runs as a workflow runs every reviewer with a checker per reviewer whatever the mode says.
 
@@ -208,7 +208,7 @@ Requested external-provider reasoning effort for reviewing a written plan. The C
 
 **Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a plan's committed diff. Gate values are explained above.
+Consequence of reviewing a story's committed diff. Gate values are explained above.
 
 ### `review.triggers.diff.when`
 
@@ -216,7 +216,7 @@ Consequence of reviewing a plan's committed diff. Gate values are explained abov
 
 **Allowed values:** `"per_plan"`, `"phase_end"`.
 
-When the diff review runs. `per_plan` reviews after each plan's commits. On the agile path that is the review after each story's build, inside the build. `phase_end` skips those and runs one review after the last plan, from the phase's oldest recorded start to HEAD, and needs no other setting turned off. On the agile path it is one review at the sprint's review, over the sprint's branch from where it left the release branch to its tip. Any value but `phase_end` means `per_plan`. The diff review's gate, tier and effort are separate settings.
+When the diff review runs. `per_plan` is the review after each story's build, inside the build. `phase_end` skips those and runs one review at the sprint's review, over the sprint's branch from where it left the release branch to its tip, and needs no other setting turned off. Any value but `phase_end` means `per_plan`. The diff review's gate, tier and effort are separate settings.
 
 ### `review.triggers.diff.tier`
 
@@ -224,7 +224,7 @@ When the diff review runs. `per_plan` reviews after each plan's commits. On the 
 
 **Allowed values:** `"flagship"`, `"balanced"`, `"cheap"`.
 
-External-provider model tier for reviewing a plan's committed diff. The Claude subagent uses its own role model.
+External-provider model tier for reviewing a story's committed diff. The Claude subagent uses its own role model.
 
 ### `review.triggers.diff.effort`
 
@@ -232,7 +232,7 @@ External-provider model tier for reviewing a plan's committed diff. The Claude s
 
 **Allowed values:** `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`.
 
-Requested external-provider reasoning effort for reviewing a plan's committed diff. The Claude subagent uses its agent file's effort.
+Requested external-provider reasoning effort for reviewing a story's committed diff. The Claude subagent uses its agent file's effort.
 
 ### `review.triggers.risk_surface.gate`
 
@@ -240,7 +240,7 @@ Requested external-provider reasoning effort for reviewing a plan's committed di
 
 **Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
 
-Consequence of reviewing a detected risk-surface match. Gate values are explained above. On the agile path a story's risk-surface review is `blocking` whatever this key holds, and `off` doesn't skip it.
+Consequence of reviewing a detected risk-surface match. Gate values are explained above. A story's risk-surface review is `blocking` whatever this key holds, and `off` doesn't skip it.
 
 ### `review.triggers.risk_surface.tier`
 
@@ -272,31 +272,7 @@ Risk categories the detector watches. `null` means unanswered and keeps all eigh
 
 **Allowed items:** `"auth"`, `"migrations"`, `"billing"`, `"concurrency"`, `"destructive"`, `"secrets"`, `"api_contract"`, `"untrusted_input"`. `null` is also accepted as the unanswered state.
 
-Surfaces that may not raise the plan-time review/deep-verification floor. `null` waives none. A waiver does not disable review on an actual diff or change any role's model or effort.
-
-### `review.triggers.phase_diff.gate`
-
-**Default:** `"off"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"off"`, `"advisory"`, `"deferred"`, `"blocking"`, `"adjudicated"`.
-
-Consequence of reviewing the merged phase diff after parallel execution. Gate values are explained above.
-
-### `review.triggers.phase_diff.tier`
-
-**Default:** `"cheap"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"flagship"`, `"balanced"`, `"cheap"`.
-
-External-provider model tier for reviewing the merged phase diff after parallel execution. The Claude subagent uses its own role model.
-
-### `review.triggers.phase_diff.effort`
-
-**Default:** `"low"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`.
-
-Requested external-provider reasoning effort for reviewing the merged phase diff after parallel execution. The Claude subagent uses its agent file's effort.
+Surfaces that may not raise the plan-time review floor. `null` waives none. A waiver does not disable review on an actual diff or change any role's model or effort.
 
 ### `review.consult.enabled`
 

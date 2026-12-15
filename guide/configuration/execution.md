@@ -2,19 +2,19 @@
 
 These settings control planning, execution and reporting. Some are limits the workflow works within; others report measurements after the work. A setting named a ceiling isn't necessarily an execution cutoff.
 
-For example, to keep plans sequential:
+For example, to build stories one at a time:
 
 ```text
 /cadence:cad-config parallelization.enabled=false
 ```
 
-## Parallel work needs independent plans
+## Parallel work needs independent stories
 
-Enabling parallelization doesn't force a parallel run. Plans must be independent, with non-overlapping declared files, and the host must support the required worktree behavior. If Cadence can't establish that, it runs sequentially. `/cadence:cad-next` builds a sprint's wave of stories side by side under the same rule, with two more conditions: the wave holds two or more ready stories, and no story's files reach a nested repository.
+Enabling parallelization doesn't force a parallel run. Stories must be independent, with non-overlapping declared files, and the host must support the required worktree behavior. If Cadence can't establish that, it runs sequentially. `/cadence:cad-next` builds a sprint's wave of stories side by side under two more conditions: the wave holds two or more ready stories, and no story's files reach a nested repository.
 
 The host's `worktree.baseRef` setting must resolve to `head` for this path. It belongs in Claude Code's settings, outside Cadence's schema. `/cadence:cad-config` offers to configure it when worktrees are enabled and asks which settings file to update. Disabling worktrees leaves parallel execution unavailable.
 
-Files your `.gitignore` excludes, such as installed dependencies, aren't in a worktree. They reach one only through Claude Code's own `worktree.symlinkDirectories` setting or a `.worktreeinclude` file, and Cadence never writes either. A suite that needs those files fails in a worktree until you set one up. This holds for the parallel path, `/cadence:cad-execute`'s workflow path and `/cadence:cad-next`'s side-by-side wave alike.
+Files your `.gitignore` excludes, such as installed dependencies, aren't in a worktree. They reach one only through Claude Code's own `worktree.symlinkDirectories` setting or a `.worktreeinclude` file, and Cadence never writes either. A suite that needs those files fails in a worktree until you set one up.
 
 ## Reported limits
 
@@ -26,29 +26,11 @@ Files your `.gitignore` excludes, such as installed dependencies, aren't in a wo
 
 ## Settings
 
-### `workflow.research`
-
-**Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
-
-Enable the research pass during new-project setup. Other workflows do not read this switch.
-
 ### `workflow.plan_check`
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
 Add the optional plan-checker pass before implementation. This is separate from the standing plan-review trigger.
-
-### `workflow.verifier`
-
-**Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
-
-Enable the goal-backward deep-verification path. The risk floor can request it and `--deep` requests it explicitly; `false` is the workflow's off switch. This does not disable the ordinary verification walk. This is the old path's setting: `/cadence:cad-next` has the verifier check every story it builds, and nothing reads this key there.
-
-### `workflow.skip_discuss`
-
-**Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
-
-Change the next-step suggestion for an unplanned phase in `/cad-progress`, and the `Next:` step `/cad-phase add` writes when it adds a phase and no other phase is unfinished. It suggests planning instead of context gathering; it does not skip a workflow step.
 
 ### `workflow.max_plan_tasks`
 
@@ -56,7 +38,7 @@ Change the next-step suggestion for an unplanned phase in `/cad-progress`, and t
 
 **Range:** 1 or greater.
 
-Maximum tasks per plan. A larger phase needs more plans, not fewer requirements. Plans that share files remain sequential. On the agile path a story is one plan: a plan over the ceiling holds the story, and the sprint review is where it's split.
+Maximum tasks per plan. A story is one plan: a plan over the ceiling holds the story, and the sprint review is where it's split.
 
 ### `workflow.max_plan_bytes`
 
@@ -84,17 +66,11 @@ Override the executor's pre-commit lint command. With no override, command detec
 
 Turn on the new `/cadence:cad-config` menu. With it on, no arguments opens six groups of settings, and you can pick a setting by number or say what you want to change in a sentence. Each change is previewed and written only after you say yes. With it off, no arguments opens the full walk as it did before the menu, and a sentence is answered with the command that turns this on. `--walk`, `key=value` and the guided flags work either way.
 
-### `planning.code_map`
-
-**Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
-
-Turn on the code map. With it on, `/cadence:cad-plan` and `/cadence:cad-context` each make one local scan of the repository, with no model, and add a short block to the agent's dispatch that points it at the map, so it can see what the code is, what touches what and which tests pin it without reading the whole repository again. `/cadence:cad-map` builds and refreshes the map. A `true` committed in a repository can only add that scan: no agent starts until you type `/cadence:cad-map` and answer yes. With it off, those dispatches carry nothing about a map, and `/cadence:cad-map` tells you the command that turns it on and stops.
-
 ### `parallelization.enabled`
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-Allow independent plans to execute concurrently when the worktree and independence checks pass. Otherwise execution remains sequential. It governs the stories of a `/cadence:cad-next` wave the same way.
+Allow independent stories to be built concurrently when the worktree and independence checks pass. Otherwise execution remains sequential.
 
 ### `parallelization.max_concurrent_agents`
 
@@ -103,14 +79,6 @@ Allow independent plans to execute concurrently when the worktree and independen
 **Range:** 1 or greater.
 
 Maximum simultaneous agents for parallel execution.
-
-### `parallelization.min_plans_for_parallel`
-
-**Default:** `2` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
-
-Minimum number of plans needed before considering parallel execution. Only `/cadence:cad-execute`'s parallel path reads it; its workflow path doesn't. The agile path doesn't read it either: `/cadence:cad-next` builds a wave side by side only when it holds two or more stories.
 
 ### `parallelization.use_worktrees`
 

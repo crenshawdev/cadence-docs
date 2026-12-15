@@ -1,24 +1,24 @@
 # Switch or convert a project
 
-This page covers two moves onto the agile path: switching an old-path project, and converting a project the agile path of Cadence 4.5.0 to 4.7.0 made. It takes each through what the run shows, what it moves and what it leaves where it is.
+This page covers two moves onto the agile path: switching a project planned in phases, and converting a project the agile path of Cadence 4.5.0 to 4.7.0 made. It takes each through what the run shows, what it moves and what it leaves where it is.
 
 ```text
 /cadence:cad-agile
 ```
 
-Run it in the project's directory. In a folder with no old-path files there's nothing to move, and the run marks the project as on the agile path. [Start the agile path](start.md) takes it from there.
+Run it in the project's directory. In a folder with no phase files there's nothing to move, and the run marks the project as on the agile path. [Start the agile path](start.md) takes it from there.
 
-## What the switch waits for
+Until a project planned in phases is moved, the commands that work from its records, such as `/cadence:cad-next`, `/cadence:cad-task` and `/cadence:cad-land`, refuse it and point to `/cadence:cad-agile`.
 
-The old release has to have landed. While it hasn't, the run refuses and writes nothing. It says what is in the way and names the command that clears it:
+## What can stop the switch
 
-- **A cycle is open.** `/cadence:cad-milestone` closes it.
-- **Deferred findings are waiting for a ruling.** The old release left deferred finding files nobody ruled on, or ones that can't be read. `/cadence:cad-land` rules them.
-- **Risk rulings are carried for a land that hasn't run.** `/cadence:cad-land` lands the release.
+Unfinished work doesn't. The project moves over with a cycle still open, a release that hasn't landed or review findings nobody has ruled on.
 
-If you landed that release by hand, remove the leftover files, or the folder of carried risk rulings, and run it again.
+The run refuses and writes nothing when something is in the way of the move. It says what it is and how to clear it:
 
-The run also refuses when `.planning/_archive-old-path/` is already there, since that is where the old files go. Move that folder aside and run it again.
+- **`.planning/_archive-old-path/` is already there.** That is where the old files go. Move that folder aside and run it again.
+- **A file the copy writes is already in `.planning/agile/`.** Move it out of that folder and run it again.
+- **The records folder, the state file or a file the copy reads is damaged or can't be read.** Put it back from git or your backup and run it again.
 
 ## What the run shows
 
@@ -34,7 +34,7 @@ Copied into .planning/agile/:
 Then it asks once and recommends neither answer:
 
 ```text
-Move this project to the agile path? The old path's commands stop working here.
+Move this project to the agile path? Unfinished phases become backlog items.
 ```
 
 The answers are **Switch - move them as listed** and **Stop - nothing is written**. Stop ends the run with nothing changed.
@@ -43,7 +43,7 @@ After you answer Switch, any setup question the project hasn't answered is asked
 
 ## What is archived
 
-The old path's own files and folders move into `.planning/_archive-old-path/`, with their names and layout unchanged:
+The phase project's own files and folders move into `.planning/_archive-old-path/`, with their names and layout unchanged:
 
 - The project file, the requirements file, the roadmap and the state file, and the `phases/` folder.
 - The capture file and the archive file.
@@ -56,17 +56,21 @@ The state file is replaced by a marker that says the project is on the agile pat
 
 ## What is copied
 
-Five of those files carry open work, and the switch copies it into `.planning/agile/`. The copied files are archived as well, so the archive stays whole.
+Six of those files, and any review findings nobody ruled on, carry open work, and the switch copies it into `.planning/agile/`. The copied files are archived as well, so the archive stays whole.
 
 - **The project file.** Its sections, What This Is, Core Value, Out of Scope, Constraints and Key Decisions, go to `.planning/agile/project.md`.
 - **The requirements file.** The open requirements go to `.planning/agile/REQUIREMENTS.md`, with the highest ID of each prefix the old file used, so a new requirement's ID counts past it.
+- **The roadmap.** Each phase that isn't checked off becomes an item in the backlog. The item takes the phase's name, its description becomes the outcome, and its success criteria become the done-when lines.
+- **Review findings nobody ruled on.** Together they become one item in the backlog. Its outcome names each archived file that holds them, and its done-when line is that each finding in those files is fixed, filed or declined.
 - **The capture file.** Each open capture becomes an item in the backlog. The item is named by the todo's first sentence, with a leading `(backlog)` tag dropped and a long name cut near 100 characters, and the todo's whole text becomes the item's outcome, which refinement reads.
 - **The declined ledger.** `records/DECLINED.md` is copied to `.planning/agile/declined.md`.
 - **The filed ledger.** `records/FILED.md` is copied to `.planning/agile/filed.md`.
 
+In the backlog the unfinished phases come first, then the findings item, then the captures.
+
 ## What stays
 
-`records/codemap` stays, and so does any name Cadence's old path didn't write. That includes `config.json` and `seldon/`. The switch never sweeps up a file of your own.
+`records/codemap` stays, and so does any name Cadence didn't write. That includes `config.json` and `seldon/`. The switch never sweeps up a file of your own.
 
 ## What the run leaves
 
@@ -76,11 +80,11 @@ Five of those files carry open work, and the switch copies it into `.planning/ag
 
 A switch stopped partway is finished by the next `/cadence:cad-agile`.
 
-The old path's commands refuse the project from then on, and only `/cadence:cad-why` reads the archive. The run goes on to add the project's first epic, as [Start the agile path](start.md) describes.
+Only `/cadence:cad-why` reads the archive. The run goes on to add the project's first epic, as [Start the agile path](start.md) describes.
 
 ## Convert a project the 4.5.0 to 4.7.0 agile path made
 
-A project the agile path of Cadence 4.5.0 to 4.7.0 made isn't an old-path project, so the switch above doesn't apply to it. The old path's commands and `/cadence:cad-release` refuse it until it is converted, and `/cadence:cad-agile` is the command that offers the conversion.
+A project the agile path of Cadence 4.5.0 to 4.7.0 made isn't planned in phases, so the switch above doesn't apply to it. Cadence's other commands refuse it until it is converted, and `/cadence:cad-agile` is the command that offers the conversion.
 
 The run says in one line what converting does, then asks once and recommends neither answer:
 

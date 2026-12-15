@@ -13,41 +13,24 @@ Steps 1 to 3 of `fire(trigger)` stay on the main session. A fire launches the wo
 ```mermaid
 %%{init: {'theme':'dark'}}%%
 flowchart TD
-  context["/cad-context"] --> spend{"Buy the analyzer pass?"}
-  spend -->|yes| analyzer["One analyzer agent"]
-  spend -->|no| questions["Questions for the user"]
-  analyzer --> questions
-  questions --> contextfile["CONTEXT.md"]
-  contextfile --> plan["/cad-plan"]
-  plan --> planreview["Plan review"]
-  planreview --> execute["/cad-execute"]
-  execute --> codereview["Diff and risk reviews"]
-  execute --> verify["/cad-verify: its always-triaged fire"]
   nextcmd["/cad-next"] --> buildreview["A build's plan, risk and diff reviews"]
-  planreview --> panel["Review panel flow"]
-  codereview --> panel
-  verify --> panel
+  nextcmd --> sprintreview["The sprint review's diff review"]
+  planreview["/cad-plan-review: plan review"] --> panel["Review panel flow"]
+  risk["/cad-task and /cad-debug: risk reviews"] --> panel
   buildreview --> panel
+  sprintreview --> panel
   panel --> triage["Triage: the user picks what to act on"]
 ```
 
-## The analyzer is one agent
-
-The analyzer is not a workflow. `/cad-context` runs one `cad-assumptions-analyzer` agent on every path.
-
-Phase 2 measured three ways to run it. One agent took 12.4 minutes and 1.33M tokens summed across every turn. Three readers on angles took 9.5 minutes and 2.87M. Three readers on slices took 9.7 minutes and 2.19M. A blind judge preferred the single agent's report over the angles report. The judge for the slices report was stopped before it finished. The workflows saved under three minutes and cost 1.6 to 2.2 times the tokens, with no better report.
-
-John's call: "i'm thinking the one agent for analyzer".
-
 ## Review panel flow
 
-The branch is the gate being `adjudicated`, or `/cad-verify`'s always-triaged fire, and then the `Workflow` tool. `off`, `advisory`, `deferred` and `blocking` keep today's path, except `risk_surface` at `blocking`, which runs the workflow when the tool is available and then takes the blocking gate in place of triage. They end on their own path and never reach the record and triage steps below.
+The branch is the gate being `adjudicated`, and then the `Workflow` tool. `off`, `advisory`, `deferred` and `blocking` keep today's path, except `risk_surface` at `blocking`, which runs the workflow when the tool is available and then takes the blocking gate in place of triage. They end on their own path and never reach the record and triage steps below.
 
 ```mermaid
 %%{init: {'theme':'dark'}}%%
 flowchart TD
   fire["fire(trigger), steps 1 to 3"] --> resolve["Main session: route.mjs resolve gives gate, reviewers, tier and effort"]
-  resolve --> gate{"Gate is adjudicated, or the always-triaged fire from /cad-verify?"}
+  resolve --> gate{"Gate is adjudicated?"}
   gate -->|no| riskgate{"risk_surface at blocking, with the Workflow tool available?"}
   riskgate -->|no| gatepath["Today's path for that gate, with no triage step after it"]
   riskgate -->|yes| riskflow["The workflow script runs, then the review file is written and the blocking gate holds a blocker or high survivor until a fix or an override, with no triage step"]
@@ -110,7 +93,7 @@ flowchart TD
   recorded --> write
 ```
 
-Both paths end in the same record and triage steps, so the findings format reads the same on either path. On the old path the main session fills in the headings when it checks.
+Both paths end in the same record and triage steps, so the findings format reads the same on either path. On the single-agent path the main session fills in the headings when it checks.
 
 Triage answers stay advisory. The recommendation preselects nothing, NONE stays first and default, and no new answer is added. A suspected finding is never downgraded and counts as a hit for the reviewer that raised it.
 

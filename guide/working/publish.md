@@ -1,20 +1,6 @@
 # Finish and publish
 
-This page describes finishing and publishing as the old path does it. On the agile path, start at [Release](../agile/release.md).
-
-Closing a milestone updates the project record. Landing publishes the work. They are separate steps, with an explicitly authorized unattended path when you want them connected.
-
-## Close the milestone
-
-```text
-/cadence:cad-milestone
-```
-
-The close begins with a traceability audit: requirements must connect to planned and verified work. An audit failure stops the close unless you explicitly override it.
-
-For a release milestone, Cadence confirms the version before doing the applicable version and changelog work. A milestone can also close without a release version. Completed phases leave the live roadmap, while Git history retains the earlier record.
-
-The release tag is not cut at this step. In the landing flow, it is cut on the pulled base after the merge is confirmed, when `git.create_tag` is enabled.
+`/cadence:cad-release` merges the release branch into main and tags it, as [Release](../agile/release.md) describes. Landing publishes the work. They are separate steps.
 
 ## Choose how to publish
 
@@ -47,8 +33,8 @@ Opening a PR and merging it are different outcomes. Cadence shouldn't report a c
 
 ## Unattended closing
 
-`git.auto_close` must be explicitly true in both your user-global configuration and this repository's configuration. When both authorize it, milestone closing can continue into landing without the per-step publishing questions. Required gates and host permissions still apply, and surviving blocker or high risk-surface findings stop the path.
+`git.auto_close` must be explicitly true in both your user-global configuration and this repository's configuration. When both authorize it, `/cadence:cad-land` opens the request and merges it without the publishing question, and asks once, before the tag push. Required gates and host permissions still apply, and surviving blocker or high risk-surface findings stop the path.
 
-Verification publishing has its own per-clone authorization. It doesn't authorize a merge, and `git.auto_close` doesn't authorize verification pushes. See [Git and publishing settings](../configuration/git.md) for both.
+See [Git and publishing settings](../configuration/git.md) for the settings behind it.
 
-After a confirmed merge, the configured cleanup can return to the base branch, pull and remove the merged integration branch. The next cycle starts with `/cadence:cad-phase add` when you're ready to plan more work.
+After a confirmed merge, the configured cleanup can return to the base branch, pull and remove the merged release branch.

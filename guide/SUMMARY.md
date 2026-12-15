@@ -5,9 +5,6 @@
 # Getting started
 
 - [Install](getting-started/install.md)
-- [Start or adopt a project](getting-started/start.md)
-- [Bring a design brief](getting-started/brief.md)
-- [Your first phase](getting-started/first-phase.md)
 
 # The agile path
 
@@ -22,10 +19,7 @@
 
 # Working with Cadence
 
-- [Plan and execute](working/plan-execute.md)
 - [Review findings](working/reviews.md)
-- [Verify results](working/verify.md)
-- [Pause and resume](working/pause-resume.md)
 - [Finish and publish](working/publish.md)
 
 # Testing

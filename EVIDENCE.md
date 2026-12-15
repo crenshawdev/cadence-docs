@@ -26,8 +26,7 @@ worth writing down.
 - **eager (turn one)** — `skills/<name>/SKILL.md` plus every path on an
   `@${CLAUDE_PLUGIN_ROOT}/...` line at the start of a line in that SKILL.md.
   These are the bytes the host injects **before the command's first turn**, so
-  they ride every remaining turn of the run. This is what `docs/COST.md` means by
-  "load in turn one".
+  they ride every remaining turn of the run.
 - **reachable** — the eager set plus every `cadence-core/{references,templates,workflows}/<file>`
   the text of the eager files names and that exists on disk. **One hop**, never
   a transitive closure. Reachable bytes are part of what the command *may* read
@@ -79,24 +78,6 @@ and needs no re-pin.
 
 ## What this file does not carry
 
-No published phase-trace evidence. `.planning/records/trace.jsonl` is written
-by `planning.mjs trace append` and the seam scripts, per phase on the old path
-and per sprint and story on the agile path. Nothing renders it. The intent was to publish one from a project that is
-not Cadence itself.
-
-Checked 2026-08-09 across every project on this machine with a `.planning/`
-directory — `atmos`, `burnrate`, `hindsight`, `jcrenshaw.dev`, `placer`,
-`reflex`, `tempest`, `weathervane` — only Cadence had one. That is no longer
-true. `verbatim`, a Rust archive tool with no Cadence history, was taken from
-init through a verified phase 1 and on into phase 2, and its two-phase record is
-committed in the cadence-tests repository at `fixtures/verbatim.trace.jsonl` there —
-byte-for-byte and unredacted, as the calibration input the trace readers are
-pinned against. It is a TEST fixture rather than published evidence, and it is
-unredacted for the same reason it is useful: the figures in it are the measured
-ones only because nothing was dropped.
-
-Publishing Cadence's own trace as evidence that Cadence works elsewhere would
-still prove nothing, so that half stays closed as not-fired rather than filled
-with the wrong input. The fixture settles nothing about `EVD-01` either: a
-publishable export under a stated redaction rule is still deferred, and a
-project's own raw `trace.jsonl` still stays out of that project's git.
+No published trace evidence. `.planning/records/trace.jsonl` is written
+by `planning.mjs trace append` and the seam scripts, per sprint and story. A
+project's own raw `trace.jsonl` stays out of that project's git.

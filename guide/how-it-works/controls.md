@@ -10,7 +10,6 @@ Some Cadence rules are executable checks. Others are instructions the model must
 | Automated tests | The checked behavior met the assertions in that run. | Weak assertions can pass while the requirement is wrong. |
 | Coverage gate | The measured scope meets enabled thresholds. | Percentages don't establish assertion quality or complete source selection. |
 | CI status | Required matching jobs succeeded for a specific commit. | Success says nothing about required behavior the jobs never checked. |
-| Traceability audit | Requirements connect to recorded plans and verification. | A valid chain doesn't independently prove the implementation works. |
 
 ## Git controls aren't a sandbox
 
@@ -18,7 +17,7 @@ Cadence's Git hook detects a limited set of command shapes and asks or refuses w
 
 That limit matters. The hook is a workflow control, not an operating-system security boundary. Claude Code's own permissions and your environment remain part of what controls execution.
 
-Authorized unattended publishing uses a separate script that validates its inputs and invokes Git with an argument array. Closing requires both configuration layers to opt in; verification publishing requires this clone's local Git authorization. Those are separate paths with separate permissions.
+Authorized unattended publishing uses a separate script that validates its inputs and invokes Git with an argument array. It requires both configuration layers to opt in.
 
 The [publishing reference](https://github.com/crenshawdev/cadence/blob/main/cadence-core/references/git-publish.md) lists the guard's known blind spots and the publishing rules.
 

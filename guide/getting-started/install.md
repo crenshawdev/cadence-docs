@@ -33,7 +33,7 @@ This guide writes the full `/cadence:cad-` names so you can use the examples dir
 
 Cadence's shell commands go through Claude Code's permission checks. Your permission mode and allowed-command rules determine when it asks. An unattended workflow still needs permission to run its commands.
 
-Publishing has additional controls. Accepting a testing policy doesn't authorize verification pushes; you make that choice separately through `/cadence:cad-config --testing`.
+Publishing has additional controls.
 
 The [permissions and data reference](../reference/permissions.md) describes provider calls, credentials and files outside your project.
 
@@ -57,4 +57,4 @@ If you installed Cadence from its own repository before it moved to the Foundati
 /plugin install cadence@foundation
 ```
 
-Once installed, [start or adopt a project](start.md).
+Once installed, [start the agile path](../agile/start.md).

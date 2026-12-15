@@ -6,7 +6,7 @@ The agile path takes work from an epic, through a backlog of stories, to planned
 /cadence:cad-agile
 ```
 
-Run it in the project's directory. You can run it again later to add another epic, even while other work is open. An old-path project is asked before anything is moved.
+Run it in the project's directory. You can run it again later to add another epic, even while other work is open.
 
 ## The setup questions
 
@@ -17,7 +17,7 @@ The first run asks the setup questions once, all of them before anything is writ
 3. **Risky areas.** Which kinds of risky change get an extra review. Cadence scans the project first and recommends a set.
 4. **Git name and email.** The identity your commits in this project carry. Both are written to this repository's git config and nowhere else.
 5. **Records.** Asked only when git ignores the planning folder while records are set to be committed. You keep the records local, so Cadence commits none of them, or you stop and change what git ignores.
-6. **Testing policy.** Last. Cadence recommends one and you accept or adjust it, as [Start or adopt a project](../getting-started/start.md) describes.
+6. **Testing policy.** Last. Cadence recommends one and you accept or adjust it, as [Agree on a policy](../testing/policy.md) describes.
 
 A run stopped partway keeps what it wrote. The next run asks only what is still open.
 
@@ -37,7 +37,7 @@ If you've already worked the idea through in Seldon, start from the design inste
 /cadence:cad-agile --brief <design folder>
 ```
 
-The folder is the one holding `brief.md`, `prd.md`, `spine.md` and `epics.md`. The design's title becomes the epic's name, and each section of `epics.md` becomes an item in the backlog. A design that is already added is refused, and nothing is written.
+The folder is the one holding `brief.md`, `prd.md`, `spine.md` and `epics.md`. The design's title becomes the epic's name, the brief's Solution section its outcome, and each section of `epics.md` becomes an item in the backlog, in order. A design with a problem in it, or one that is already added, is refused, and nothing is written.
 
 ## Where the items go
 

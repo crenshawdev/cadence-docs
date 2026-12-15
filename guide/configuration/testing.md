@@ -74,4 +74,4 @@ Project paths that justify deeper testing because of a concrete requirement or p
 
 **Default:** `[]` · **Type:** list of strings · **Scope:** repository only.
 
-GitHub Actions job names that must succeed for a commit to be recorded as CI-verified. The active policy needs at least one required job; `[]` cannot establish a CI pass.
+GitHub Actions job names that must succeed before unattended landing merges. The active policy needs at least one required job; `[]` cannot establish a CI pass.
