@@ -54,6 +54,7 @@ An absent setting can inherit a value. An explicit `null` replaces the lower lay
 | `workflow.test_command`, `workflow.lint_command`, `review.key_file` | Honored only from your user-global configuration. `/cadence:cad-config` saves them there by itself, and a repository's value is ignored, because it would choose a command to run or a key file to read on your machine. |
 | `testing.*` | Repository-only. A change also rewrites `.github/cadence/coverage-policy.json`, which has to be committed for CI to see it. |
 | `git.forge_repo` | Must be set for this repository. A global value is refused. |
+| `git.release_files` | Counts only when this repository's own file sets it. `config.mjs set --global` refuses it, and a value you write in your own file does nothing. |
 | `git.auto_close` | Must be true in both files to authorize unattended landing. `/cadence:cad-config` offers to set the second one. |
 | `git.guard_bypass` | Must be explicitly true in both layers to turn off the git-guard hook's push and commit rails. |
 | Outside models in `review.reviewers` | Must also be in your user-global list. Adding one there lets it review every project that lists it, and every project with no list of its own. |
