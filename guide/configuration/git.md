@@ -102,13 +102,13 @@ The confirmed Forgejo web/API hostname, optionally with a port. It is asked sepa
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. It counts only when both the repository and user-global configuration set it to `true`; with either one unset the hook works as before. `/cadence:cad-agile` doesn't set the repository half on a new project, so set it there yourself.
+Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. It counts only when the top of your config file and the project's section both set it to `true`; with either one unset the hook works as before. `/cadence:cad-agile` doesn't set the project's half on a new project, so set it there yourself.
 
 ### `git.auto_close`
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Authorize unattended landing only when explicitly true in both configuration layers. Surviving blocker/high risk-surface findings and other required gates can still stop it.
+Authorize unattended landing only when explicitly true at the top of your config file and in the project's section. Surviving blocker/high risk-surface findings and other required gates can still stop it.
 
 ### `git.release_files`
 

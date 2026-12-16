@@ -29,7 +29,7 @@ Order the backlog through `/cadence:cad-backlog` and never edit `backlog.json` b
 
 A project that `/cadence:cad-agile` moved over has its old files in `.planning/_archive-old-path/`, with their names and layout unchanged, and the open work copied into the agile files above. [Switch or convert a project](../agile/switching.md) covers what moves. A project converted from the agile path of Cadence 4.5.0 to 4.7.0 keeps its finished work in `.planning/agile/_archive-4.5/`.
 
-Some things sit outside that folder. `.planning/config.json` holds the project's settings. `.planning/records/state.json` says that the project is on the agile path. `.planning/records/trace.jsonl` is the run record, below. The open release's branch is in the repository's own Git config, as `cadence.releaseBranch`.
+Some things sit outside that folder. The project's settings are in its section of your one config file, not in a file here. `.planning/records/state.json` says that the project is on the agile path. `.planning/records/trace.jsonl` is the run record, below. The open release's branch is in the repository's own Git config, as `cadence.releaseBranch`.
 
 ## Run evidence
 

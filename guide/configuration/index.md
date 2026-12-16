@@ -6,9 +6,9 @@ You don't need to tune every setting to start using Cadence. Setup asks about th
 
 | Command | Use it for |
 |---|---|
-| `/cadence:cad-config` | With the menu on, open on six groups of settings, with what this repo and your global config set. Reply with a number to list a group, or say what you want to change. With it off, the default, this opens the full walk. |
+| `/cadence:cad-config` | With the menu on, open on six groups of settings, with what this project's section and the top of your file set. Reply with a number to list a group, or say what you want to change. With it off, the default, this opens the full walk. |
 | `/cadence:cad-config --walk` | Go through the settings that have a question, up to four at a time, and stop whenever you like. Only what you change is saved. |
-| `/cadence:cad-config --roles` | Choose each role's model and effort. The first time, or with `--global`, the answers go to your own file and hold for every project. After that they're saved for this one. |
+| `/cadence:cad-config --roles` | Choose each role's model and effort. The first time, or with `--global`, the answers go to the top of your file and hold for every project. After that they're saved in this project's section. |
 | `/cadence:cad-config --review` | Set up outside reviewers and find their models. Add `redetect` to look for newer ones. |
 | `/cadence:cad-config --surfaces` | Revisit the project's risk surfaces. |
 | `/cadence:cad-config --testing` | Accept or adjust the testing policy. |
@@ -27,37 +27,72 @@ With it off, `/cadence:cad-config` opens the walk, and a sentence is answered wi
 
 ## What the menu shows
 
-`/cadence:cad-config` opens on six groups. Each line says how many settings the group holds and how many your global config and this repo set. Reply with a number to list that group's settings, or with a sentence.
+`/cadence:cad-config` opens on six groups. Each line says how many settings the group holds and how many the top of your file and this project's section set. Reply with a number to list that group's settings, or with a sentence.
 
-Pick a setting and the menu shows its value in each layer (the default, your global config and this repo) and which one wins. A setting that has no effect right now, such as a review tier when its gate is off, says so and why. You can still set it ahead of time. [Scope and authorization exceptions](#scope-and-authorization-exceptions) lists the settings that follow their own layer rules.
+Pick a setting and the menu shows its value in each layer (the default, the top of your file and this project's section) and which one wins. A setting that has no effect right now, such as a review tier when its gate is off, says so and why. You can still set it ahead of time. [Scope and authorization exceptions](#scope-and-authorization-exceptions) lists the settings that follow their own layer rules.
 
 Every change goes through the same preview before it's saved: the file it goes to, the value before and after, and which settings start or stop applying.
 
 A group that holds settings the menu doesn't ask about ends with an Advanced entry, and a group with none shows no such entry. Those settings show what they do instead of a question. Provider model settings in Advanced use their guided setup (`--review`) rather than being typed.
 
-## Repository, user-global, then defaults
+## One file, with a section for each project
 
-The normal read order is:
+All of your settings are in one file, `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names. What's at its top applies to every project. A project that differs has its own section under `projects`, holding only what is different:
 
-1. The repository's `.planning/config.json`.
-2. Your user-global `~/.claude/cadence/config.json`.
+```json
+{
+  "workflow": { "max_plan_tasks": 6 },
+  "git": { "auto_close": true },
+  "projects": {
+    "github.com/octo/toolshed": {
+      "workflow": { "max_plan_tasks": 3 },
+      "git": { "auto_close": true }
+    }
+  }
+}
+```
+
+A setting is read in this order, and the first one that has it wins:
+
+1. The project's section.
+2. The top of the file.
 3. The built-in default for that key.
 
-`CADENCE_GLOBAL_CONFIG` can relocate the user-global file. If either file is damaged, `/cadence:cad-config` names it and stops before it asks anything. Dotted names such as `parallelization.enabled` are how you write a setting on the command line. In the files they're nested objects, which merge by key. Lists replace the lower layer's list in full; they aren't appended.
+Lists replace the lower one in full; they aren't appended. An absent setting inherits. An explicit `null` replaces the lower value and has the meaning documented for that key. It isn't a general synonym for removing the setting. Dotted names such as `parallelization.enabled` are how you write a setting on the command line; in the file they're nested objects. If the file is damaged, `/cadence:cad-config` names it and stops before it asks anything.
 
-An absent setting can inherit a value. An explicit `null` replaces the lower layer's value and has the meaning documented for that key. It isn't a general synonym for removing the setting.
+### How a project is matched
+
+A project with an `origin` remote is named `host/owner/name`, such as `github.com/octo/toolshed`, the same for an https and an ssh address, whatever the letter case and with or without `.git`. The owner and host are in the name so that a clone of somebody else's repository with the same short name can't pick up your settings. The section follows the repository when its folder moves.
+
+A project with no `origin`, or one whose address has no host and owner (a local path), is named by its folder's real path, such as `/home/you/toolshed`. Moving that folder loses the match: rename the section in the file to the new path. A linked worktree uses the main worktree's path, and a project in a subfolder of its repository has that subfolder in its name, so two projects in one repository stay apart.
+
+### Converting an old project file
+
+Cadence moves a project's settings out of `.planning/config.json` into its section. The first Cadence command you run in a project does it, once:
+
+- The settings go into the section, only where leaving one out would change what's in effect. What equals your top or the default isn't copied.
+- The original is kept beside itself as `config.json.bak`, and the old file is removed. When git tracks it, the removal is left for you to commit, because Cadence's merges refuse uncommitted changes.
+- The answer names what it dropped because Cadence no longer uses it: retired and unknown settings.
+- The testing settings go to `.github/cadence/coverage-policy.json` when that file isn't there yet, and you commit it. A policy file that's already there is never overwritten, because CI enforces it. When its values differ from the old file's, nothing is converted and the answer names both values; settle them with `/cadence:cad-config --testing`, and the next command converts.
+- Every setting answers what it answered before. If one wouldn't, nothing is converted.
+
+A conversion that can't finish leaves your files as they were, and the command goes on reading the old file. A project that's a linked worktree is left alone, since its copy belongs to its branch. Nothing is converted when the old file or your file can't be parsed. The project's settings are in one place at a time: its section when it has one, otherwise its old file. An old file that comes back later, from a pull or a checkout, isn't read once a section exists, and a warning says it can be deleted.
+
+### The two-yes rule
+
+`git.auto_close` and `git.guard_bypass` are on only when the top of the file and the project's section both say yes, so a repository can't turn them on for you by bringing its own file. Converting keeps that: a project's yes is kept when the top also said yes, and a yes that did nothing is left out, so a yes you add to the top later doesn't turn it on. An outside reviewer in `review.reviewers` still has to be in the top's own list.
 
 ## Scope and authorization exceptions
 
 | Setting | Rule |
 |---|---|
-| `workflow.test_command`, `workflow.lint_command`, `review.key_file` | Honored only from your user-global configuration. `/cadence:cad-config` saves them there by itself, and a repository's value is ignored, because it would choose a command to run or a key file to read on your machine. |
-| `testing.*` | Repository-only. A change also rewrites `.github/cadence/coverage-policy.json`, which has to be committed for CI to see it. |
+| `workflow.test_command`, `workflow.lint_command`, `review.key_file` | Honored only from the top of your file. `/cadence:cad-config` saves them there by itself, and a project section's value is ignored, because it would choose a command to run or a key file to read on your machine. |
+| `testing.*` | Project-only, and held in `.github/cadence/coverage-policy.json` alone, which has to be committed for CI to see it. No settings file holds a copy. |
 | `git.forge_repo` | Must be set for this repository. A global value is refused. |
-| `git.release_files` | Counts only when this repository's own file sets it. `config.mjs set --global` refuses it, and a value you write in your own file does nothing. |
-| `git.auto_close` | Must be true in both files to authorize unattended landing. `/cadence:cad-config` offers to set the second one. |
-| `git.guard_bypass` | Must be explicitly true in both layers to turn off the git-guard hook's push and commit rails. |
-| Outside models in `review.reviewers` | Must also be in your user-global list. Adding one there lets it review every project that lists it, and every project with no list of its own. |
+| `git.release_files` | Counts only when the project's own section (or its old file) sets it. `config.mjs set --global` refuses it, and a value at the top of your file does nothing. |
+| `git.auto_close` | Must be true at the top and in the project's section to authorize unattended landing. `/cadence:cad-config` offers to set the second one. |
+| `git.guard_bypass` | Must be explicitly true at the top and in the project's section to turn off the git-guard hook's push and commit rails. |
+| Outside models in `review.reviewers` | Must also be in the top's own list. Adding one there lets it review every project that lists it, and every project with no list of its own. |
 | `worktree.baseRef` | Claude Code host setting, outside the schema. Governs where subagent worktrees start. |
 
 The pages below use **repository or user-global** for ordinary settings, **repository only** for project-bound settings and **user-global only** for machine-owned settings. The publishing and provider checks above still apply after values have been merged.
@@ -86,13 +121,13 @@ node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/config.mjs" check parallelization.e
 # Set a machine-wide default.
 node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/config.mjs" set --global parallelization.enabled=false
 
-# Remove a repository override so inheritance applies again.
+# Remove this project's override so inheritance applies again.
 node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/config.mjs" unset parallelization.enabled
 ```
 
-`set` validates all supplied pairs before writing them together. `unset` removes keys from one layer; it doesn't erase an inherited value. Add `--global` when removing a user-global setting. `keys` lists the settings, `validate` checks a configuration file, and `preview <key>=<value>` shows what a change would do without writing it.
+`set` validates all supplied pairs before writing them together. `unset` removes keys from one layer; it doesn't erase an inherited value. Add `--global` when removing a setting from the top of your file. `keys` lists the settings, `validate` checks the configuration, and `preview <key>=<value>` shows what a change would do without writing it.
 
-For a simple inheritance example, suppose your global setting disables parallelization and this repository enables it. The repository runs with `true`. Removing its override exposes the global `false`; removing both returns to the built-in `true`. Execution still checks whether the stories can safely run in parallel.
+For a simple inheritance example, suppose the top of your file disables parallelization and this project's section enables it. The project runs with `true`. Removing its override exposes the global `false`; removing both returns to the built-in `true`. Execution still checks whether the stories can safely run in parallel.
 
 ## Find a setting
 

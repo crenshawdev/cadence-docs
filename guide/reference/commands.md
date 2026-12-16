@@ -39,7 +39,7 @@ Most commands commit something: builds and fixes commit code, and the rest commi
 
 | Command | Arguments | What it does |
 |---|---|---|
-| `/cadence:cad-land` | `[base branch]` | Shows where the work stands and the issues its commits name, then publishes it the way you pick: push, open a request, tag, or leave it local. A release that isn't published yet comes first. With `git.auto_close` on in both config files, it opens the request, merges it and cleans up by itself. It always asks before it pushes a tag. |
+| `/cadence:cad-land` | `[base branch]` | Shows where the work stands and the issues its commits name, then publishes it the way you pick: push, open a request, tag, or leave it local. A release that isn't published yet comes first. With `git.auto_close` on at the top of your config file and in the project's section, it opens the request, merges it and cleans up by itself. It always asks before it pushes a tag. |
 
 See [finish and publish](../working/publish.md) before using it.
 
