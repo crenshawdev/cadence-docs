@@ -67,6 +67,7 @@ A config that still holds a retired setting keeps working. `set` refuses to writ
 
 - `release_branch_name` under `git`: the open release's branch is kept in the repository's own Git config, as `cadence.releaseBranch`.
 - `mode` under `review`: each reviewer's findings are always checked separately.
+- `gate` under `review.triggers.risk_surface`: the risk review always blocks, so there's nothing to choose.
 - `deferred` as a review gate: it runs as `blocking`, with one warning.
 - `stakes`: `/cadence:cad-config` offers to turn it into the role settings it stood for, and removes it.
 

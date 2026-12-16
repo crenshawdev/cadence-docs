@@ -27,7 +27,7 @@ Tiers and efforts under `review.triggers` are for outside models. Claude's revie
 | `blocking` | Each finding is checked. The serious ones that stand are fixed, or you override them with a reason, before the work goes on. |
 | `adjudicated` | Each finding is checked, then you decide. You're asked about each serious one, and pick from the rest. |
 
-**The risk review always blocks,** whatever its gate says, `off` included. That holds in a build, in `/cadence:cad-task` and in `/cadence:cad-debug`.
+**The risk review always blocks,** and no setting changes that. It holds in a build, in `/cadence:cad-task` and in `/cadence:cad-debug`.
 
 Each reviewer's findings are checked on their own before duplicates are merged. With Claude Code's `Workflow` tool, the risk review and the `adjudicated` gate run as a workflow, with one checking agent for each reviewer that raised something. Otherwise your session does the checking. A workflow uses tokens faster.
 
@@ -206,14 +206,6 @@ External-provider model tier for reviewing a story's committed diff. The Claude 
 **Allowed values:** `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`.
 
 Requested external-provider reasoning effort for reviewing a story's committed diff. The Claude subagent uses its agent file's effort.
-
-### `review.triggers.risk_surface.gate`
-
-**Default:** `"blocking"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"off"`, `"advisory"`, `"blocking"`, `"adjudicated"`.
-
-Kept for configs that hold it. The risk review is `blocking` whatever this says.
 
 ### `review.triggers.risk_surface.tier`
 
