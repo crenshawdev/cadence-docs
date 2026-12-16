@@ -109,3 +109,11 @@ Turn off the git-guard hook's push and commit rails. The hook still asks before 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
 Authorize unattended landing only when explicitly true in both configuration layers. Surviving blocker/high risk-surface findings and other required gates can still stop it.
+
+### `git.release_files`
+
+**Default:** `false` · **Type:** boolean · **Scope:** repository only.
+
+Have `/cadence:cad-release` set the release's version and date its changelog before it writes the release's record, and commit those files on the release's branch. The version goes into `.claude-plugin/plugin.json` and `package.json`, without its `v`, in whichever of the two exist; only the value of the top-level `version` changes. In `CHANGELOG.md`, the entries under `## [Unreleased]` move under `## [<version>] - <date>`, the date being today's in UTC, and an empty `## [Unreleased]` stays above it. A file that doesn't exist is skipped, and `package-lock.json` isn't touched.
+
+The release stops before anything is written when a manifest isn't valid JSON or has no top-level `version`; when Unreleased has no entries and the version has no entries either; when the version already has a section and Unreleased still holds entries; and when one of these files has changes that no commit has. Only the repository's own file turns it on. A value in your own file does nothing, and `config.mjs set --global` refuses it.
