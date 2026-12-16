@@ -6,9 +6,11 @@ Accept or adjust the project's policy through:
 /cadence:cad-config --testing
 ```
 
-The [testing chapter](../testing/policy.md) explains the decisions behind these settings. All nine `testing.*` keys are repository-only. A user-global write is refused, and a hand-edited global testing section is ignored during the merge.
+The [testing chapter](../testing/policy.md) explains the decisions behind these settings. All nine `testing.*` keys are repository-only. A user-global write is refused, and a testing section in your own config file, at the top or in a project's section, is ignored.
 
-Defaults alone don't activate the policy: `testing.scope` must name an accepted scope. Policy acceptance records the source scope, thresholds, commands and required jobs together. Change them through that policy discussion rather than treating a failing gate as permission to loosen them. Any change rewrites `.github/cadence/coverage-policy.json`, which has to be committed for CI to see it.
+The policy lives in one file, `.github/cadence/coverage-policy.json` under the project root, and in no config file. CI reads that same file, so it has to be committed. `/cadence:cad-config --testing` and `config.mjs set testing.*` write it and nothing else, and a project's own settings never hold a copy. A policy file that is there but isn't a JSON object stops `test-policy check` and a release; it is never read as "no policy accepted".
+
+Defaults alone don't activate the policy: `testing.scope` must name an accepted scope. Policy acceptance records the source scope, thresholds, commands and required jobs together. Change them through that policy discussion rather than treating a failing gate as permission to loosen them. Any change rewrites the policy file with the defaults filled in.
 
 The accepted coverage commands describe what CI runs. Cadence compares them as text against workflow files; they are separate from `workflow.test_command`, the user-global command for local test execution.
 

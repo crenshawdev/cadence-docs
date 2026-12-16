@@ -59,7 +59,7 @@ These go through your own `gh`, `glab` or `tea`, signed in as you:
 
 - **Setup** can create a private repository, after you say yes.
 - **Unfixed findings** can become issues, the ones you pick. Cadence looks for a duplicate first, takes out the credentials it recognizes, and asks again before a risk finding goes to a public tracker.
-- **`/cadence:cad-land`** opens a request when you choose that, or a whole request, merge and cleanup by itself when `git.auto_close` is on in both your config files. It doesn't delete the branch on the host.
+- **`/cadence:cad-land`** opens a request when you choose that, or a whole request, merge and cleanup by itself when `git.auto_close` is on at the top of your config file and in the project's section. It doesn't delete the branch on the host.
 - **Reading only:** the issues your commits name, the state of a request, and the CI results of one commit on GitHub.
 
 And these go through `git`:
@@ -76,7 +76,7 @@ And these go through `git`:
 - It asks before a request is opened or merged with `gh`, `glab` or `tea`.
 - If a config file is damaged it asks about every push and commit.
 
-`git.guard_bypass`, set in both config files, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own scripts doesn't go through it: the unattended land, the release's merge and branch delete, and the merges of a sprint. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
+`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own scripts doesn't go through it: the unattended land, the release's merge and branch delete, and the merges of a sprint. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
 
 **`welcome`** runs when a session starts or resumes. It shows you `cadence-core/welcome.txt` once for each new text, and remembers the last one in the plugin's data folder. It makes no network calls.
 
@@ -100,7 +100,7 @@ Their agents run Cadence's own scripts, and may call the outside models you turn
 
 Cadence writes here, outside your repository's files:
 
-- `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting that belongs to you.
+- `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting, yours or a project's, and when the first command in a project converts its old `.planning/config.json` into a section of it.
 - `CAPTURE.md` beside it, from `/cadence:cad-capture --cadence`. It holds your sentence, the command and the repository's address.
 - `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.

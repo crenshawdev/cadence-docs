@@ -22,7 +22,7 @@ Accepting the settings doesn't install a working CI job. On an agile project an 
 
 Cadence 3.11.1 retires `test_attack`, `test_evidence`, `check_inspection` and `independent_rerun` from the `workflow` settings, along with the evidence, inspection and re-run steps they turned on. Nothing reads them any more, with or without a policy.
 
-A config that still holds one gets a warning on every read, and setting one is refused. The warning names the two commands that remove it, and Cadence doesn't edit your config files for you. Other settings in the same file keep working.
+A config that still holds one gets a warning on every read, and setting one is refused. The warning names the two commands that remove it, and Cadence doesn't remove a retired setting from your config for you. Other settings in the same file keep working.
 
 ## Existing human-verification criteria
 

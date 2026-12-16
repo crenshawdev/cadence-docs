@@ -17,7 +17,7 @@ Cadence's Git hook detects a limited set of command shapes and asks or refuses w
 
 That limit matters. The hook is a workflow control, not an operating-system security boundary. Claude Code's own permissions and your environment remain part of what controls execution.
 
-Authorized unattended publishing uses a separate script that validates its inputs and invokes Git with an argument array. It requires both configuration layers to opt in.
+Authorized unattended publishing uses a separate script that validates its inputs and invokes Git with an argument array. It requires the top of your config file and the project's section to opt in.
 
 [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md#what-the-guard-doesnt-see) lists what the hook can't see. Git that Cadence's own scripts run, such as a release's merge, doesn't pass through it either.
 

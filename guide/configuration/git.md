@@ -102,10 +102,18 @@ The confirmed Forgejo web/API hostname, optionally with a port. It is asked sepa
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. It counts only when both the repository and user-global configuration set it to `true`; with either one unset the hook works as before. `/cadence:cad-agile` doesn't set the repository half on a new project, so set it there yourself.
+Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. It counts only when the top of your config file and the project's section both set it to `true`; with either one unset the hook works as before. `/cadence:cad-agile` doesn't set the project's half on a new project, so set it there yourself.
 
 ### `git.auto_close`
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Authorize unattended landing only when explicitly true in both configuration layers. Surviving blocker/high risk-surface findings and other required gates can still stop it.
+Authorize unattended landing only when explicitly true at the top of your config file and in the project's section. Surviving blocker/high risk-surface findings and other required gates can still stop it.
+
+### `git.release_files`
+
+**Default:** `false` · **Type:** boolean · **Scope:** repository only.
+
+Have `/cadence:cad-release` set the release's version and date its changelog before it writes the release's record, and commit those files on the release's branch. The version goes into `.claude-plugin/plugin.json` and `package.json`, without its `v`, in whichever of the two exist; only the value of the top-level `version` changes. In `CHANGELOG.md`, the entries under `## [Unreleased]` move under `## [<version>] - <date>`, the date being today's in UTC, and an empty `## [Unreleased]` stays above it. A file that doesn't exist, and that the release's branch doesn't hold, is skipped, and `package-lock.json` isn't touched.
+
+The release stops before anything is written when a manifest isn't valid JSON or has no top-level `version`; when Unreleased has no entries and the version has no entries either; when the version already has a section and Unreleased still holds entries; and when one of these files has changes that no commit has, which includes a file the branch holds and you deleted without committing the deletion; and when a file the call would change isn't valid UTF-8. An empty Unreleased with the entries already under the version's section is the state a re-run starts from, so that stops nothing. Only the repository's own file turns it on. A value in your own file does nothing, and `config.mjs set --global` refuses it.
