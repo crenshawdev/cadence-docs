@@ -92,7 +92,7 @@ Work you send back isn't lost. The stories you're happy with are copied onto the
 
 ## Lessons
 
-`cadence-core/workflows/retrospective.md`
+`cadence-core/prompts/retrospective.md`
 
 After each sprint Cadence shows the evidence and drafts what to change. Each change becomes a backlog item, so it has to compete with the rest of the work. When the same lesson turns up in a second sprint, and you confirm that it's the same one, it becomes a standing rule that every later plan and build is given. Once is an incident.
 
