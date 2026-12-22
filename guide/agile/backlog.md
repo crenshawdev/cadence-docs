@@ -43,9 +43,9 @@ Your sentence becomes one item at the bottom of the backlog, and the work you we
 
 Refinement runs on the release's branch. When no release is open, Cadence asks which version is next and makes `release/<version>` from the main branch.
 
-Then it takes enough from the top for a sprint, reads the code those entries touch, and proposes stories. Each story says what it delivers and has its own acceptance lines, the files it will change, the stories it builds on, the requirements it delivers and a size of S, M or L. Size is the amount of work, never hours, and anything that comes out as an L is split.
+Then it lists the entries that need refining, suggests enough for a sprint, and you pick which to take. It reads the code those touch and proposes stories. Each story says what it delivers and has its own acceptance lines, the files it will change, the stories it builds on, the requirements it delivers and a size of S, M or L. Size is the amount of work, never hours, and anything that comes out as an L is split.
 
-You get one question, with all the stories in it. If checking an acceptance line costs money, such as running a model, the question says so and how many runs one check takes. Approve the stories, or say what to change, the number of entries included. Nothing is written before you approve. The stories are then saved as ready.
+Next you get one question, with all the stories in it. If checking an acceptance line costs money, such as running a model, the question says so and how many runs one check takes. Approve the stories, or say what to change. Nothing is written before you approve. The stories are then saved as ready.
 
 A story that was held comes back here with the reason. One that was too big, or that failed its check twice, is usually split. When what held it has been settled since, the hold is lifted.
 

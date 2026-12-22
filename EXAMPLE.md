@@ -20,7 +20,7 @@ After that, `/cad-next` takes each step in turn:
 /cad-land          # publish it
 ```
 
-**Refinement.** The first `/cad-next` asks which version you're working toward and makes a branch for it. It reads the top of the backlog and the code those items touch, and proposes stories: what each delivers, how you'd check it, which files it changes and how big it is. You approve them in one answer, or say what to change.
+**Refinement.** The first `/cad-next` asks which version you're working toward and makes a branch for it. It lists what in the backlog needs refining, and you pick which to take. Then it reads the code those touch and proposes stories: what each delivers, how you'd check it, which files it changes and how big it is. You approve them in one answer, or say what to change.
 
 **Sprint planning.** The next run lists the ready stories and suggests a set. Take it, or name your own.
 

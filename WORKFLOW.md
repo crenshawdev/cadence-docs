@@ -12,7 +12,7 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 |---|---|---|---|
 | [Start](guide/agile/start.md) | `/cad-agile` | The branch you're on. | The setup questions that aren't answered yet, then the epic and its rough items. On a project from an earlier Cadence, whether to bring it over. |
 | [The backlog](guide/agile/backlog.md) | `/cad-backlog` | The branch you're on. | Only when it can't tell what you mean. |
-| [Refinement](guide/agile/backlog.md) | `/cad-next` | The release's branch, `release/<version>`. | The version, when no release is open. Then one approval for the stories and their sizes. |
+| [Refinement](guide/agile/backlog.md) | `/cad-next` | The release's branch, `release/<version>`. | The version, when no release is open. Then your pick of the entries, and one approval for the stories and their sizes. |
 | [Sprint planning](guide/agile/sprint-planning.md) | `/cad-next` | The release's branch. | Which stories go in. |
 | [The build](guide/agile/build.md) | `/cad-next` | The sprint's branch. | As below. |
 | [The sprint's review](guide/agile/review.md) | `/cad-next` | The sprint's branch. An accepted sprint is merged into the release's. | Whether you accept it. If not, whether to send it back or fix it inside. |
