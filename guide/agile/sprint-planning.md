@@ -27,7 +27,7 @@ Take the suggested set, or name stories by their IDs. A pick that breaks one of 
 
 ## What the run leaves
 
-The sprint, in `.planning/agile/sprints/<N>/sprint.json`, with its stories in backlog order and a copy of the done-when lines of the items they came from. It's committed unless you keep records local.
+The sprint, saved in the database, with its stories in backlog order and a copy of the done-when lines of the items they came from.
 
 ## Next
 

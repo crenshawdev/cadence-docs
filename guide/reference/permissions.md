@@ -1,6 +1,6 @@
 # Permissions and data
 
-Cadence sends no telemetry and keeps its records in your repository. Outside reviewers are off until you turn them on. Publishing goes through your own Git and forge CLI. Everything else it touches outside the project is listed here, so you don't have to read the scripts to find out.
+Cadence sends no telemetry and keeps its records in a database on your machine. Outside reviewers are off until you turn them on. Publishing goes through your own Git and forge CLI. Everything else it touches outside the project is listed here, so you don't have to read the scripts to find out.
 
 ## Outside reviewers
 
@@ -24,7 +24,7 @@ Once a model is turned on, its reviews run when their gate says so. You aren't a
 | When | What it's sent |
 |---|---|
 | A story's plan is reviewed | The whole plan, and the whole story input it was made from: the story, the item and decisions behind it, and the project's standing rules. |
-| `/cadence:cad-plan-review` | The whole plan, the project and requirements files when they're there, and the sources the plan names. |
+| `/cadence:cad-plan-review` | The whole plan, the project note and requirements when they're saved, and the sources the plan names. |
 | A story, a sprint, a task or a debug fix is reviewed | The complete diff of the commits under review, with file names, removed lines and context. A risk review sends the whole range, not only the lines that matched. |
 | A fix is reviewed again | The diff of the fix, or the changed plan, with the findings it was for. |
 | `/cadence:cad-decision-review` | The whole document that holds the decision. |
@@ -100,12 +100,12 @@ Their agents run Cadence's own scripts, and may call the outside models you turn
 
 Cadence writes here, outside your repository's files:
 
+- The database, `cadence.db`, in `~/.claude/cadence/` or the folder `database.folder` names. It holds every project's records, including how a story's working tree looked when its build started.
 - `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting, yours or a project's, and when the first command in a project converts its old `.planning/config.json` into a section of it.
 - `CAPTURE.md` beside it, from `/cadence:cad-capture --cadence`. It holds your sentence, the command and the repository's address.
 - `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.
 - The repository's own Git config: your name and email when setup asked for them, and `cadence.releaseBranch`.
-- Git's own folder: how the working tree looked when a story started.
 - Scratch folders each run makes for itself with `mktemp -d`, in your temp folder, with copies of plans, diffs, prompts, reports and test output. Your system clears them.
 - The file `HEADROOM_CLEAR_POINT` names, when the Headroom plugin asks for it.
 
@@ -124,6 +124,6 @@ To stop the prompts, add rules for the commands you trust with `/permissions`. A
 
 ## Privacy
 
-No telemetry and no analytics. Planning records go wherever you push your repository, apart from the run trace and other working files that Cadence tells Git to ignore. Commands that build, test or install your project can use the network. Cadence runs inside Claude Code, so what your session sees goes wherever Claude Code sends it, under the host's policy and not this plugin's.
+No telemetry and no analytics. Planning records stay in the database on your machine. No record is committed, so pushing your repository doesn't send them. Commands that build, test or install your project can use the network. Cadence runs inside Claude Code, so what your session sees goes wherever Claude Code sends it, under the host's policy and not this plugin's.
 
 [Back to the guide](../index.md)

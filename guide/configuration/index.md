@@ -87,6 +87,7 @@ A conversion that can't finish leaves your files as they were, and the command g
 | Setting | Rule |
 |---|---|
 | `workflow.test_command`, `workflow.lint_command`, `review.key_file` | Honored only from the top of your file. `/cadence:cad-config` saves them there by itself, and a project section's value is ignored, because it would choose a command to run or a key file to read on your machine. |
+| `database.folder` | Honored only from the top of your file, so a cloned repository can't choose where your records are kept. |
 | `testing.*` | Project-only, and held in `.github/cadence/coverage-policy.json` alone, which has to be committed for CI to see it. No settings file holds a copy. |
 | `git.forge_repo` | Must be set for this repository. A global value is refused. |
 | `git.release_files` | Counts only when the project's own section (or its old file) sets it. `config.mjs set --global` refuses it, and a value at the top of your file does nothing. |
@@ -101,6 +102,7 @@ The pages below use **repository or user-global** for ordinary settings, **repos
 
 A config that still holds a retired setting keeps working. `set` refuses to write one and says what replaced it.
 
+- `commit_docs` under `planning`: Cadence commits no planning record. A config that still holds it gets one notice and it's ignored. Drop it with `config.mjs unset planning.commit_docs`, and add `--global` for your own file.
 - `release_branch_name` under `git`: the open release's branch is kept in the repository's own Git config, as `cadence.releaseBranch`.
 - `mode` under `review`: each reviewer's findings are always checked separately.
 - `gate` under `review.triggers.risk_surface`: the risk review always blocks, so there's nothing to choose.

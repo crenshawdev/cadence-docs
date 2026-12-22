@@ -1,20 +1,24 @@
 # Project records
 
-Cadence keeps project state on disk so another session can continue from it. These settings control whether planning documents are committed, and recall.
+Cadence keeps each project's records in a database so another session can continue from them. These settings control which folder holds the database, and recall. [State and records](../how-it-works/records.md) says what's in it.
 
-Committing planning documents makes that record available wherever the repository goes. Turning it off changes what Cadence commits; it doesn't erase existing history or make already tracked files private. Review what is tracked before publishing.
-
-Some of it is never committed, whatever you choose: the run trace under `.planning/records/`, a landing that isn't finished, a debug session's notes, and the open release's branch name, which is in the repository's Git config. A plan's reviews and results sit in a folder beside the story or the sprint they belong to.
-
-The testing policy's committed `.github/cadence/coverage-policy.json` is separate from `.planning/`. Cadence rewrites it whenever a testing setting changes, and CI needs it even when planning documents aren't committed.
+The testing policy's committed `.github/cadence/coverage-policy.json` is separate. Cadence rewrites it whenever a testing setting changes, and CI needs it.
 
 ## Settings
 
-### `planning.commit_docs`
+### `database.folder`
 
-**Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
+**Default:** `null`, which means `~/.claude/cadence/` · **Type:** string or null · **Scope:** user-global only.
 
-Commit planning documents, in commits of their own. `false` tells Cadence not to; it doesn't remove files from earlier commits. If Git ignores `.planning/`, setup asks you to choose one or the other.
+The full path of the folder that holds the database, `cadence.db`. The folder has to exist already, and it can be on another drive. When it isn't there, Cadence stops and says so. On a removable drive, name a folder inside the drive, because the drive's own empty mount folder can stay behind when it's unplugged. A project's settings can't set it.
+
+Cadence doesn't move an existing database. To keep yours, close your other Claude Code sessions, move `cadence.db` and any file beside it whose name starts with `cadence.db` to the new folder, then change the setting:
+
+```sh
+node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/config.mjs" set --global database.folder=/full/path/to/folder
+```
+
+A save from another session in between would start a new database in the old folder.
 
 ### `memory.backend`
 

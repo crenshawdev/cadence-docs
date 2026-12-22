@@ -16,7 +16,6 @@ The first run asks for the settings a project can't do without. It asks only wha
 - **Where the repository is hosted.** GitHub, GitLab, Forgejo or Gitea. With no `origin`, Cadence offers to create a private repository, or goes on without one.
 - **Risky areas.** Which kinds of change always get a review: logins, database changes, money, concurrency, destructive operations, secrets, public APIs and untrusted input. Cadence scans the project and says what it found, and recommends all eight, because an area it didn't find can still matter.
 - **Git name and email,** when Git doesn't have them. They're saved in this repository's Git config.
-- **Records.** Asked when Git ignores `.planning/` while records are set to be committed. Keep them local, or stop and change what Git ignores.
 - **Testing policy.** Cadence recommends one, and you accept or adjust it, as [Agree on a policy](../testing/policy.md) describes. A project with no code yet is asked what stack it will use first. If your CI has no coverage job, an item to build one goes to the top of the backlog.
 
 A run that stops partway keeps what it wrote, and the next one asks only what's still open.
@@ -43,10 +42,9 @@ When the backlog already holds something, Cadence asks whether the new items go 
 
 ## What the run leaves
 
-- The epic, in `.planning/agile/epics/<epic>/epic.json`.
-- Its items, in `.planning/agile/backlog.json`.
-- A commit for the epic, and on the first run one before it for the setup, unless you keep records local. Nothing is pushed.
+- The epic and its items, saved in the database.
+- A commit of the testing policy, on the run that writes it. No record is committed, and nothing is pushed.
 
-On a protected branch such as `main`, Cadence asks before it commits there. When a commit is refused, what was written stays, and the next run commits it without adding the epic twice.
+On a protected branch such as `main`, Cadence asks before it commits there. When Git refuses the commit, Cadence says why and ends before adding the epic.
 
 `/cadence:cad-next` is next. The items are still rough, so it usually starts by [refining them into stories](backlog.md).

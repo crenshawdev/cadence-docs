@@ -82,7 +82,9 @@ The scripts that make a decision mostly split in two. The decision is a pure fun
 
 That split is why the invariants hold. The judgment that is easy to get wrong is the part that never touches the disk and is tested to death, and the part that touches the disk is too small to hide a bug in. Prose keeps the judgment, the scripts keep the invariants, and the scripts are boring on purpose.
 
-A script that writes a planning file does it through `cadence-core/bin/lib/planning-store.mjs`, and that module defines the records folder's name and the helpers that build paths into it, though some scripts, `cadence-core/bin/agile.mjs` among them, spell the name in their own paths too.
+Records are read and saved through `cadence-core/bin/lib/record-store.mjs`, by kind and ID. It runs the storage program, which is the only thing that opens the database, and `self-verify` fails a script that names a record file itself, apart from the code that moves older projects over.
+
+A script that writes a file under `.planning/` does it through `cadence-core/bin/lib/planning-store.mjs`, and that module defines the records folder's name and the helpers that build paths into it, though some scripts, `cadence-core/bin/agile.mjs` among them, spell the name in their own paths too.
 
 Before a `planning.mjs` call reaches its handler, `cadence-core/bin/planning/project-gate.mjs` judges whether the call may run on this project, and a refusal names the reason and the next step.
 

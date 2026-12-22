@@ -4,7 +4,7 @@ Use the full `/cadence:cad-` name in Claude Code. Square brackets mean an option
 
 `/cadence:cad-task`, `/cadence:cad-debug`, `/cadence:cad-spike`, the reviews and `/cadence:cad-land` also work in a repository with no Cadence project.
 
-Most commands commit something: builds and fixes commit code, and the rest commit the records they write, unless `planning.commit_docs` is false. Only `/cadence:cad-land` publishes your work. The read-only ones say so below.
+Builds and fixes commit code. No command commits a planning record: they're saved in [the database](../how-it-works/records.md). Only `/cadence:cad-land` publishes your work. The read-only ones say so below.
 
 ## The agile path
 
@@ -20,16 +20,16 @@ Most commands commit something: builds and fixes commit code, and the rest commi
 | Command | Arguments | What it does |
 |---|---|---|
 | `/cadence:cad-task` | `[task description] [--plan]` | Does one small piece of work now, committed and checked. `--plan` writes a plan first, and Cadence also chooses that when the order of the steps matters. Work the size of a feature is refused. On an agile project a task is an urgent fix: it branches off the main branch, merges into it after you say yes, and is pulled into the open release's branch. If that pull collides, it lists the files and offers an agent or leaves them to you. Work that isn't urgent goes to `/cadence:cad-capture`. It pushes nothing. |
-| `/cadence:cad-spike` | `<question>` | Answers one question with a throwaway experiment. You agree on what would settle it and on a limit, in time or in tries. The verdict is kept in `SPIKE.md`. |
+| `/cadence:cad-spike` | `<question>` | Answers one question with a throwaway experiment. You agree on what would settle it and on a limit, in time or in tries. The verdict is saved with the spike's note. |
 
 ## Review and investigate
 
 | Command | Arguments | What it does |
 |---|---|---|
-| `/cadence:cad-plan-review` | `<path>` | Reviews a plan before anyone builds from it: one written by hand, imported or just edited. It follows the plan review's gate, so it does nothing while `review.triggers.plan.gate` is `off`. |
+| `/cadence:cad-plan-review` | `<path or task name>` | Reviews a plan before anyone builds from it: one written by hand, imported or just edited, or a saved task's. It follows the plan review's gate, so it does nothing while `review.triggers.plan.gate` is `off`. |
 | `/cadence:cad-decision-review` | `[path]` | Tries to prove one decision wrong, and checks each objection against the code and the documentation. With no objection, it checks what the decision rests on. Changes nothing. |
 | `/cadence:cad-minimalism-review` | `[path or directory]` | Lists code that works and doesn't need to exist, the biggest saving first. Changes nothing. |
-| `/cadence:cad-debug` | `<symptom> [--diagnose]`, `list`, `status <slug>` or `continue <slug>` | Finds a bug's cause before changing anything, and keeps what it learned in a file, so a `/clear` loses nothing. It asks before each fix, and commits one that works. `--diagnose` stops at the cause. |
+| `/cadence:cad-debug` | `<symptom> [--diagnose]`, `list`, `status <slug>` or `continue <slug>` | Finds a bug's cause before changing anything, and saves what it learned, so a `/clear` loses nothing. It asks before each fix, and commits one that works. `--diagnose` stops at the cause. |
 | `/cadence:cad-docs-verify` | `[path or glob]` | Checks what the docs claim about paths, commands, names and settings against the code. With no path it takes the README, the other user pages and `docs/`. Changes nothing. |
 | `/cadence:cad-why` | `<path>[:<line>]` | Says why a file or a line is the way it is: the commits behind it, with the story, task, decision and review each belongs to. Read-only. |
 

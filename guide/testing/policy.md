@@ -14,7 +14,7 @@ You accept it for the project. Planning, implementation, review, debugging and v
 
 Cadence reads the existing tests, coverage settings and workflows. The recommendation names the testing scope, thresholds, production files, exclusions, coverage commands and required CI jobs. It also identifies areas that warrant deeper testing and whether the packaged product needs verification.
 
-Accept it or adjust it. Cadence then saves the settings, writes `.github/cadence/coverage-policy.json` and says what's still missing. When CI has no coverage job, an agile project gets an item to build one at the top of its backlog. The policy file has to be committed, even if you keep planning records local.
+Accept it or adjust it. Cadence then saves the settings, writes `.github/cadence/coverage-policy.json` and says what's still missing. When CI has no coverage job, an agile project gets an item to build one at the top of its backlog. The policy file has to be committed, though no planning record is.
 
 ## Choose the depth
 

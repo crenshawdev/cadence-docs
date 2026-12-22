@@ -39,7 +39,7 @@ Findings about tests follow the [same completion rule](../testing/scope.md#know-
 | Command | Use it when |
 |---|---|
 | `/cadence:cad-plan-review <path to a plan>` | You wrote, imported or edited a plan. Only the findings you pick are fixed. |
-| `/cadence:cad-decision-review .planning/agile/project.md` | One decision matters enough to have somebody try to prove it wrong. |
+| `/cadence:cad-decision-review the project note` | One decision matters enough to have somebody try to prove it wrong. |
 | `/cadence:cad-minimalism-review src/` | You want to know what could be deleted. |
 
 A consult is different. It asks another model for ideas when the work is stuck, it's off until you turn it on, and you say yes each time.

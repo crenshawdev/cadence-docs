@@ -32,11 +32,11 @@ And it asks whether to write the retrospective as shown. Say what to change and 
 
 ## The write
 
-The retrospective is saved as `.planning/agile/sprints/<N>/retro.json`, and each change joins the bottom of the backlog.
+The retrospective is saved in the database, and each change joins the bottom of the backlog.
 
-A lesson you confirmed becomes a standing rule when a commit of this sprint shows it. Rules are kept in `.planning/agile/rules.json` and every later plan and build is given them. When no commit shows it, it stays a backlog item, and that doesn't hold up the close.
+A lesson you confirmed becomes a standing rule when a commit of this sprint shows it. Every later plan and build is given the standing rules. When no commit shows it, it stays a backlog item, and that doesn't hold up the close.
 
-Then the sprint is closed. Both steps are committed, unless you keep records local.
+Then the sprint is closed.
 
 ## A run that stops
 

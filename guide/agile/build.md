@@ -82,7 +82,7 @@ A story that had failed its check gets a fresh repair on the next run.
 
 ## What the run leaves
 
-The story's commits on the sprint's branch, then one commit for the records unless you keep them local. A story's commits in a repository inside the project stay on the branch that's checked out there.
+The story's commits on the sprint's branch. The records are saved in the database, so there's no commit for them. A story's commits in a repository inside the project stay on the branch that's checked out there.
 
 The report names each story as done, failed or not built, with the reason, any files that were added to it and why, and where its review findings are.
 

@@ -100,7 +100,7 @@ After each sprint Cadence shows the evidence and drafts what to change. Each cha
 
 `cadence-core/references/conventions.md`
 
-Plans, results and decisions are files under `.planning/`, and only scripts write them. A refused call leaves them whole. A new session reads them instead of relying on a conversation, which is why you can run `/clear` between steps. Git is the log, so there's no separate history to keep in step with it.
+Plans, results and decisions are records in a database on your machine, and only scripts save them. A refused call saves nothing. A new session reads them instead of relying on a conversation, which is why you can run `/clear` between steps. Git holds the code and its history, and no record is committed. [State and records](guide/how-it-works/records.md) says where the database is.
 
 Every `/cad-next` takes one step, which a script names from the records. A run that stops partway is picked up by the next one.
 

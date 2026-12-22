@@ -4,7 +4,7 @@
 
 [The guide](guide/agile/start.md) explains each step. This page is the overview: what runs where, what it asks, and which agent does the work. [METHOD.md](METHOD.md) has the reasons.
 
-Run `/clear` between commands. Each one reads `.planning/` and Git back in, so a cleared window loses nothing.
+Run `/clear` between commands. Each one reads the records and Git back in, so a cleared window loses nothing.
 
 ## 1. The steps
 
@@ -65,7 +65,7 @@ The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config --
 
 *Five roles in twenty-five files. The instructions for a role are written once, and every file of that role loads them.*
 
-Planning runs as one workflow and building side by side as another. Both use a small agent that does nothing but run Cadence's scripts, so the records are written the same way however a story is built.
+Planning runs as one workflow and building side by side as another. Both use a small agent that does nothing but run Cadence's scripts, so the records are saved the same way however a story is built.
 
 ## 4. Reviews
 

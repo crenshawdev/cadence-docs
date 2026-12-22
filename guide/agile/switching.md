@@ -8,6 +8,8 @@ This page covers two moves onto the agile path: switching a project planned in p
 
 Run it in the project's directory. In a folder with nothing from an earlier Cadence there's nothing to move, and [Start the agile path](start.md) takes it from there.
 
+This Cadence keeps records in its database and doesn't work from records kept in files. Both moves still write the open work as files under `.planning/agile/`. When one puts work in the backlog, or converting makes an epic, this Cadence's commands refuse the project as still in files and say to go on with it in Cadence 6.
+
 Until a project planned in phases is moved, the commands that work from its records, such as `/cadence:cad-next` and `/cadence:cad-task`, refuse it and point to `/cadence:cad-agile`.
 
 ## What can stop the switch
@@ -75,12 +77,12 @@ In the backlog the unfinished phases come first, then the findings item, then th
 ## What the run leaves
 
 - The old files in the archive, and the open work copied into `.planning/agile/`.
-- A commit, `docs: move to the agile path`, holding the marker, the records ignore file, what moved and was copied, and the config and coverage policy when setup changed them. It takes nothing else you staged. No commit is made when records are kept local, and nothing is pushed.
+- No commit of them. Git shows the files it tracked at the old places as changed, and committing them is yours to do. A testing policy that setup wrote is committed. Nothing is pushed.
 - A report of how many paths were archived and how many things were copied.
 
 A switch stopped partway is finished by the next `/cadence:cad-agile`.
 
-`/cadence:cad-why` still reads the archive, so the history stays answerable. The run then says how many items the backlog holds and asks whether you want to add an epic now. You don't have to: `/cadence:cad-next` can start on what was carried over.
+`/cadence:cad-why` still reads the archive, so the history stays answerable. The run then says how many items the backlog holds and asks whether you want to add an epic now. When work was carried over, answer no and go on in Cadence 6.
 
 ## Convert a project the 4.5.0 to 4.7.0 agile path made
 
@@ -107,6 +109,6 @@ No new `project.md` is written. `tasks/`, `filed.md` and `declined.md` stay wher
 
 If `.planning/agile/_archive-4.5/` is already there, or a record can't be read, the run refuses, names it and writes nothing. Clear that and run it again.
 
-The conversion is committed as `docs: convert to the agile path`, unless records are kept local. Nothing is pushed. The run reports the epic it made, how many backlog items it made and how many paths it archived. It then asks whether to add an epic now, as after a switch.
+Converting commits none of this. Git shows the files it tracked at the old places as changed, and committing them is yours to do. Nothing is pushed. The run reports the epic it made, how many backlog items it made and how many paths it archived. It then asks whether to add an epic now, as after a switch.
 
 A conversion stopped partway is finished by the next `/cadence:cad-agile`. When it stopped before the project was marked as on the agile path, that run asks the Convert question again first, and Convert finishes it.

@@ -85,5 +85,5 @@ and needs no re-pin.
 
 ## What this file does not carry
 
-No published trace evidence. `.planning/records/trace.jsonl` holds how each risk
-check and review was settled, and no sizes or costs. Cadence tells git to ignore it.
+No published run evidence. Cadence saves how each risk check and review was
+settled in [its database](guide/how-it-works/records.md), with no sizes or costs.

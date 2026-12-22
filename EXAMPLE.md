@@ -2,7 +2,7 @@
 
 **One small CLI tool, from the first question to the first release.**
 
-Run `/clear` between commands. Each command reads `.planning/` and Git back in, so a cleared window loses nothing, and a conversation carried from one command to the next costs tokens on every turn. The report at the end of a step says when it's safe.
+Run `/clear` between commands. Each command reads the records and Git back in, so a cleared window loses nothing, and a conversation carried from one command to the next costs tokens on every turn. The report at the end of a step says when it's safe.
 
 Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The first run asks for what the project needs: which models review, where the repository is hosted, which risky areas to watch, what stack you'll use and how it should be tested. Anything it can work out by itself it tells you instead. Then it asks what the epic is called and what it should achieve, and for its rough items one at a time, each with what must be true when it's done. They can stay rough.
 
@@ -32,4 +32,4 @@ After that, `/cad-next` takes each step in turn:
 
 **The release.** You decide when. `/cad-release` merges the release's branch into main and tags it, all on your machine. `/cad-land` publishes it: it pushes main or opens a request, then asks about the tag once the remote has the release.
 
-Two commands are there when you need them. `/cad-debug` looks for a bug's cause before it changes anything, and keeps its notes in a file. `/cad-capture` puts a stray idea in the backlog without pulling you off what you're doing.
+Two commands are there when you need them. `/cad-debug` looks for a bug's cause before it changes anything, and saves its notes. `/cad-capture` puts a stray idea in the backlog without pulling you off what you're doing.

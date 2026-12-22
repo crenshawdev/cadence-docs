@@ -31,9 +31,9 @@ Cadence recommends neither answer. It doesn't ask while the sprint can't be acce
 
 ## Accepted
 
-The sprint's branch is merged into the release's branch, and the retrospective is next. The sprint's branch is kept. If the merge renumbers a backlog item, the report says so.
+The sprint's branch is merged into the release's branch, and the retrospective is next. The sprint's branch is kept.
 
-When both branches changed the same lines, Cadence settles the backlog itself, names the files that are left and stops. Settle those, commit, and run `/cadence:cad-next` again. When both changed the same record differently, such as an item's done-when lines, you say which side is right.
+When both branches changed the same lines, Cadence names the files and leaves the merge open. Settle them, commit, and run `/cadence:cad-next` again.
 
 ## Something isn't right
 
