@@ -124,6 +124,6 @@ To stop the prompts, add rules for the commands you trust with `/permissions`. A
 
 ## Privacy
 
-No telemetry and no analytics. Planning records stay in the database on your machine. No record is committed, so pushing your repository doesn't send them. Commands that build, test or install your project can use the network. Cadence runs inside Claude Code, so what your session sees goes wherever Claude Code sends it, under the host's policy and not this plugin's.
+No telemetry and no analytics. Planning records stay in the database on your machine. No record is committed, so pushing your repository doesn't send them. Records an earlier Cadence committed are still in your repository's history, and pushing that history sends them. Commands that build, test or install your project can use the network. Cadence runs inside Claude Code, so what your session sees goes wherever Claude Code sends it, under the host's policy and not this plugin's.
 
 [Back to the guide](../index.md)

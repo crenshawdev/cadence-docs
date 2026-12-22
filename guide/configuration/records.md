@@ -12,7 +12,7 @@ The testing policy's committed `.github/cadence/coverage-policy.json` is separat
 
 The full path of the folder that holds the database, `cadence.db`. The folder has to exist already, and it can be on another drive. When it isn't there, Cadence stops and says so. On a removable drive, name a folder inside the drive, because the drive's own empty mount folder can stay behind when it's unplugged. A project's settings can't set it.
 
-Cadence doesn't move an existing database. To keep yours, close your other Claude Code sessions, move `cadence.db` and any file beside it whose name starts with `cadence.db` to the new folder, then change the setting:
+Cadence doesn't move an existing database. Pick a folder with no `cadence.db` in it, because moving yours there would replace that one and lose its records. To keep yours, close your other Claude Code sessions, move `cadence.db` and any file beside it whose name starts with `cadence.db` to the new folder, then change the setting:
 
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/config.mjs" set --global database.folder=/full/path/to/folder
