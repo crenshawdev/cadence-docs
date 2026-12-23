@@ -82,7 +82,7 @@ A review criticizes work on a schedule. A consult is help when the work is stuck
 
 ## Where you decide
 
-`cadence-core/workflows/review.md`, `cadence-core/references/seam-ask-user.md`
+`cadence-core/prompts/review-show.md`, `cadence-core/references/seam-ask-user.md`
 
 Accepting a sprint is your decision, so Cadence shows what it delivered, asks, and recommends nothing. It also recommends nothing when you choose how to publish, or when work would land on a protected branch.
 
