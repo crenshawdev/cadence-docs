@@ -28,7 +28,7 @@ Each change is saved, and the new order is shown.
 ## Add an item
 
 ```text
-/cadence:cad-capture <text>
+/cadence:cad-backlog add <text>
 ```
 
 Your sentence becomes one item at the bottom of the backlog, and the work you were doing goes on.

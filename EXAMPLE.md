@@ -32,4 +32,4 @@ After that, `/cad-next` takes each step in turn:
 
 **The release.** You decide when. `/cad-release` merges the release's branch into main and tags it, all on your machine. `/cad-land` publishes it: it pushes main or opens a request, then asks about the tag once the remote has the release.
 
-Two commands are there when you need them. `/cad-debug` looks for a bug's cause before it changes anything, and saves its notes. `/cad-capture` puts a stray idea in the backlog without pulling you off what you're doing.
+Two commands are there when you need them. `/cad-debug` looks for a bug's cause before it changes anything, and saves its notes. `/cad-backlog add` puts a stray idea in the backlog without pulling you off what you're doing.

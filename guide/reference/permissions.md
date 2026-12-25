@@ -102,7 +102,6 @@ Cadence writes here, outside your repository's files:
 
 - The database, `cadence.db`, in `~/.claude/cadence/` or the folder `database.folder` names. It holds every project's records, including how a story's working tree looked when its build started.
 - `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting, yours or a project's, and when the first command in a project converts its old `.planning/config.json` into a section of it.
-- `CAPTURE.md` beside it, from `/cadence:cad-capture --cadence`. It holds your sentence, the command and the repository's address.
 - `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.
 - The repository's own Git config: your name and email when setup asked for them, and `cadence.releaseBranch`.

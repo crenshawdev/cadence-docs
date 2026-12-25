@@ -19,7 +19,7 @@ Builds and fixes commit code. No command commits a planning record: they're save
 
 | Command | Arguments | What it does |
 |---|---|---|
-| `/cadence:cad-task` | `[task description] [--plan]` | Does one small piece of work now, committed and checked. `--plan` writes a plan first, and Cadence also chooses that when the order of the steps matters. Work the size of a feature is refused. On an agile project a task is an urgent fix: it branches off the main branch, merges into it after you say yes, and is pulled into the open release's branch. If that pull collides, it lists the files and offers an agent or leaves them to you. Work that isn't urgent goes to `/cadence:cad-capture`. It pushes nothing. |
+| `/cadence:cad-task` | `[task description] [--plan]` | Does one small piece of work now, committed and checked. `--plan` writes a plan first, and Cadence also chooses that when the order of the steps matters. Work the size of a feature is refused. On an agile project a task is an urgent fix: it branches off the main branch, merges into it after you say yes, and is pulled into the open release's branch. If that pull collides, it lists the files and offers an agent or leaves them to you. Work that isn't urgent goes to `/cadence:cad-backlog add`. It pushes nothing. |
 | `/cadence:cad-spike` | `<question>` | Answers one question with a throwaway experiment. You agree on what would settle it and on a limit, in time or in tries. The verdict is saved with the spike's note. |
 
 ## Review and investigate
@@ -43,10 +43,9 @@ Builds and fixes commit code. No command commits a planning record: they're save
 
 See [finish and publish](../working/publish.md) before using it.
 
-## Capture and configure
+## Configure and get help
 
 | Command | Arguments | What it does |
 |---|---|---|
-| `/cadence:cad-capture` | `<text>`, or `--cadence [todo, seed or note] <text>` | Adds the text as an item at the bottom of the backlog, and the work you were doing goes on. `--cadence` is for something about Cadence itself, and saves it to a list beside your own config. |
 | `/cadence:cad-config` | `[<key>=<value> ...]`, `<a sentence>`, `--walk`, `--review [redetect]`, `--surfaces`, `--testing` or `--roles [--global]` | Shows and changes the settings, and shows each change before it saves. With the menu on (`workflow.config_menu=true`, off by default), no argument opens six groups, and a sentence finds the settings you mean. With it off, no argument opens the walk through every setting. `--review` sets up outside models, `--surfaces` picks the risky areas, `--testing` sets the testing policy, and `--roles` sets the model and effort of each agent. See the [configuration reference](../configuration/index.md). |
 | `/cadence:cad-help` | `[command name]` | Shows a short command reference in the session, or one command's entry. Read-only. |
