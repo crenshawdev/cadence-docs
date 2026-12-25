@@ -4,12 +4,17 @@
 
 Run `/clear` between commands. Each command reads the records and Git back in, so a cleared window loses nothing, and a conversation carried from one command to the next costs tokens on every turn. The report at the end of a step says when it's safe.
 
-Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The first run asks for what the project needs: which models review, where the repository is hosted, which risky areas to watch, what stack you'll use and how it should be tested. Anything it can work out by itself it tells you instead. Then it asks what the epic is called and what it should achieve, and for its rough items one at a time, each with what must be true when it's done. They can stay rough.
+Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The first run asks for what the project needs: which models review, where the repository is hosted, which risky areas to watch, and whether Cadence should write tests. Anything it can work out by itself it doesn't ask. Then it asks what the epic is called, what it should achieve, whether it's a catch-all and whether it's part of an initiative.
+
+With the epic saved, `/cad-backlog add --story Print the result as JSON` puts work in it, one line for each item.
+
+For now, `/cad-next` and `/cad-release` work only in a project that Cadence 6 set up, and don't see what those two commands save. This is the whole path, as it runs there.
 
 After that, `/cad-next` takes each step in turn:
 
 ```
-/cad-agile         # add the epic and its rough items to the backlog
+/cad-agile         # add the epic
+/cad-backlog add   # add an item to it
 /cad-backlog       # see the backlog, or change its order
 /cad-next          # cut the top of it into stories you approve
 /cad-next          # plan a sprint from the ready stories

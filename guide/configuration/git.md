@@ -10,15 +10,13 @@ Branch choices and authorization are related, but they answer different question
 
 An agile project runs on these branches:
 
-- **The main branch.** `git.base_branch`, or the first of `git.protected_branches` when that isn't set. Releases start from it and are merged into it. Setup saves it when your project uses another name than `main`.
+- **The main branch.** `git.base_branch`, or the first of `git.protected_branches` when that isn't set. Releases start from it and are merged into it.
 - **The release's branch.** Every release gets its own, `release/<version>`. When none is open, the first `/cadence:cad-next` that needs one asks for the version. Refinement, sprint planning and the retrospective run on it, and accepted sprints are merged into it. `/cadence:cad-release` deletes it afterwards. Its name is kept in the repository's own Git config as `cadence.releaseBranch`, where every worktree sees it and no commit carries it.
 - **A sprint's branch.** `cadence/sprint-<N>`, made from the release's branch. The build and the review run on it. [Build the sprint](../agile/build.md) and [The sprint review](../agile/review.md) describe what's merged and when.
 - **An urgent fix.** `cadence/fix-<slug>`, made by `/cadence:cad-task` from the first protected branch. It's merged back after you say yes, then pulled into the open release's branch. If the merge is refused, the fix stays on its branch.
 - **A release's request.** `cadence/publish-<tag>`, when `/cadence:cad-land` has to publish a release through a request.
 
 **Repositories inside the project.** When a project holds another repository, such as a separate `tests/` clone that the project ignores, Cadence commits there on whatever branch is checked out. It checks and reviews that work like the rest. It never merges, undoes or tags it, and says where the commits are.
-
-To bring over a project from an earlier Cadence, see [Switch or convert a project](../agile/switching.md).
 
 ## Branch and forge choices
 
@@ -88,7 +86,7 @@ The forge selected at setup. `null` means it has not been answered. The configur
 
 **Format:** two or more slash-separated segments containing letters, digits, `.`, `_` or `-`. No segment may begin with `-` or equal `.` or `..`. `null` leaves it unset.
 
-The repository identity used for forge calls, such as `owner/name`; nested GitLab groups are supported. `null` means it has not been answered. Setup offers a remote-derived value for confirmation.
+The repository identity used for forge calls, such as `owner/name`; nested GitLab groups are supported. `null` means it has not been answered. Setup takes it from the remote.
 
 ### `git.forge_host`
 

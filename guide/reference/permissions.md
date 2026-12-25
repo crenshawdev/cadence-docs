@@ -57,7 +57,6 @@ What Cadence keeps on your own machine isn't filtered this way: the plans, the d
 
 These go through your own `gh`, `glab` or `tea`, signed in as you:
 
-- **Setup** can create a private repository, after you say yes.
 - **Unfixed findings** can become issues, the ones you pick. Cadence looks for a duplicate first, takes out the credentials it recognizes, and asks again before a risk finding goes to a public tracker.
 - **`/cadence:cad-land`** opens a request when you choose that, or a whole request, merge and cleanup by itself when `git.auto_close` is on at the top of your config file and in the project's section. It doesn't delete the branch on the host.
 - **Reading only:** the issues your commits name, the state of a request, and the CI results of one commit on GitHub.

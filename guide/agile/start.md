@@ -1,50 +1,47 @@
 # Start the agile path
 
-The agile path takes work from an epic, through a backlog of stories, to planned sprints, a review and a release. One command starts it and adds each epic.
+The agile path takes work from an epic, through a backlog, to planned sprints, a review and a release. One command starts it and adds each epic.
 
 ```text
 /cadence:cad-agile
 ```
 
-Run it in the project's directory. You can run it again later to add another epic, even while other work is open.
+Run it in the project's directory. You can run it again later to add another epic, even while other work is open. Text after the command is the new epic's title, as in `/cadence:cad-agile Export to CSV`.
+
+What it saves goes in Cadence's database. For now only `/cadence:cad-agile` and `/cadence:cad-backlog` read it. The other commands don't see it yet, and for now `/cadence:cad-next` and `/cadence:cad-release` need a project that Cadence 6 set up.
 
 ## The setup questions
 
-The first run asks for the settings a project can't do without. It asks only what isn't saved yet, and when there's only one possible answer it says what it chose and goes on. Every question comes before anything is written. They cover:
+The first run asks what the project needs, once:
 
-- **Reviewers.** Claude reviews your work by default. Cadence looks for keys for OpenAI, Gemini, DeepSeek and DeepInfra, and offers the ones that answered as a second opinion. An outside model is sent the plan or the change it reviews, so it reviews here only once your own config names it too, and `/cadence:cad-config --review` does that.
-- **Where the repository is hosted.** GitHub, GitLab, Forgejo or Gitea. With no `origin`, Cadence offers to create a private repository, or goes on without one.
-- **Risky areas.** Which kinds of change always get a review: logins, database changes, money, concurrency, destructive operations, secrets, public APIs and untrusted input. Cadence scans the project and says what it found, and recommends all eight, because an area it didn't find can still matter.
+- **Reviewers.** Which outside models review your work beside Claude. Cadence looks for keys for OpenAI, Gemini, DeepSeek and DeepInfra, offers the ones that work with the models it would use, and says why another can't review. Without a key there's no question, and Claude reviews alone.
+- **Code host.** GitHub, GitLab, Forgejo or none. It's asked only when the repository's address doesn't say GitHub or GitLab. Forgejo also needs the address you browse to.
+- **Risky areas.** Which kinds of change get an extra review: logins, database changes, billing, concurrency, destructive operations, secrets, public APIs, untrusted input and memory handled by hand. Pick any of them, or none. Every match costs tokens.
 - **Git name and email,** when Git doesn't have them. They're saved in this repository's Git config.
-- **Testing policy.** Cadence recommends one, and you accept or adjust it, as [Agree on a policy](../testing/policy.md) describes. A project with no code yet is asked what stack it will use first. If your CI has no coverage job, an item to build one goes to the top of the backlog.
+- **Tests.** Whether Cadence should write tests.
 
-A run that stops partway keeps what it wrote, and the next one asks only what's still open.
+An answer that can't be used is asked for again, with the reason. The answers are saved when you press Done, before the questions about the epic.
 
-Setup doesn't ask about a version. The first `/cadence:cad-next` that needs the release's branch asks for that.
+## Add an epic
 
-## Add an epic from questions
+Cadence asks what the epic is called, what it should achieve, whether it's a catch-all, and whether it's part of an initiative. A catch-all is an epic that never finishes on its own, such as small fixes, so it needs a review date. An initiative is really large work that takes in several epics. Pick one you already have, or make a new one there.
 
-With no argument, Cadence asks what the epic is called and what it should achieve. Then it asks for rough items one at a time, each with what must be true when it's done, until you say that's all. Refinement cuts them into stories later, so they can stay rough.
+The epic is saved after the last answer, by itself. To put work in it, [add items to the backlog](backlog.md#add-an-item).
 
-## Add an epic from a Seldon design
-
-If you've already worked the idea through in Seldon, start from the design instead:
+## Change an epic
 
 ```text
-/cadence:cad-agile --brief <design folder>
+/cadence:cad-agile edit <epic> [--initiative <number or none>] [--catch-all <yes or no>] [--review <date or none>] [<what should change>]
 ```
 
-The folder is the one holding `brief.md`, `prd.md`, `spine.md` and `epics.md`. The design's title becomes the epic's name and the brief's Solution its outcome. Each section of `epics.md` becomes a backlog item in the same order, with its boundaries, what it depends on, its done-when lines, its requirements and the decisions that apply to it. Cadence refuses a design with a problem in it, or one that was added before, and says what to change.
+The flags are saved at once. A date looks like `2027-03-01`. A flag without a value, or with one Cadence can't use, asks its question, and so does a catch-all that would have no review date. `--initiative` without a number is also how you make a new initiative for the epic.
 
-## Where the items go
+For the title or the description, say what you want in your own words after the flags. Claude writes the new text, and you see the old and the new. Nothing is saved until you say yes. With nothing after the number, Claude asks what should change.
 
-When the backlog already holds something, Cadence asks whether the new items go at the top or the bottom, and recommends neither. Pick the top when the epic matters more than what's there.
+## Where the questions appear
 
-## What the run leaves
+- **In the terminal** they open in a panel, and code runs the whole command without Claude. Escape closes the panel and saves nothing from the questions on screen.
+- **On your phone,** or where the panel can't open, Claude asks them in Claude Code's question box and passes your answers along. When you send a message from your phone while the panel is open, it closes and the questions move there.
+- **In a `claude -p` run** they're printed. Resume the session with your answers to go on.
 
-- The epic and its items, saved in the database.
-- A commit of the testing policy, on the run that writes it. No record is committed, and nothing is pushed.
-
-On a protected branch such as `main`, Cadence asks before it commits there. When Git refuses the commit, Cadence says why and ends before adding the epic.
-
-`/cadence:cad-next` is next. The items are still rough, so it usually starts by [refining them into stories](backlog.md).
+While the panel is open, `/cadence:cad-agile` and `/cadence:cad-backlog` ask you to finish or close it before anything that needs a question. A line that needs none still works.

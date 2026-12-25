@@ -1,6 +1,6 @@
 # How settings resolve
 
-You don't need to tune every setting to start using Cadence. Setup asks about the choices the project needs, and `/cadence:cad-config` lets you revisit them. This reference covers every setting, including the ones the menu and the walk leave out.
+You don't need to tune every setting to start using Cadence. Setup asks about the choices the project needs, and saves them in the database, which the other commands don't read yet. `/cadence:cad-config` changes the settings they do read. This reference covers every setting, including the ones the menu and the walk leave out.
 
 ## Choose the right entry point
 

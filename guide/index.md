@@ -8,14 +8,14 @@ The agile path works in epics, a backlog, stories, sprints and releases, and sta
 
 This guide follows the work: start a project, build it and check what it delivered. Testing has its own section because deciding when to stop is part of the job. The configuration reference is there when you need to change how Cadence behaves.
 
-If you're new to Cadence, start with [installation](getting-started/install.md). If it's already installed, [start the agile path](agile/start.md). If the project was made with an earlier Cadence, [switch or convert it](agile/switching.md): the same command does it.
+If you're new to Cadence, start with [installation](getting-started/install.md). If it's already installed, [start the agile path](agile/start.md). Cadence 7 starts fresh, so it doesn't bring over a project an earlier Cadence made.
 
 ## Find what you need
 
 | If you want to… | Start here |
 |---|---|
 | Start on the agile path | [Start the agile path](agile/start.md) |
-| Bring over a project from an earlier Cadence | [Switch or convert a project](agile/switching.md) |
+| Add to the backlog or change its order | [The backlog and refinement](agile/backlog.md) |
 | Keep testing proportionate | [Bound the testing effort](testing/scope.md) |
 | Change a setting | [Configuration](configuration/index.md) |
 | Look up a command | [Command reference](reference/commands.md) |

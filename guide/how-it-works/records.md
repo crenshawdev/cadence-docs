@@ -18,7 +18,7 @@ No record is committed, so a branch or a clone doesn't carry them. Backing up th
 |---|---|
 | Project note | What the project is and its constraints. |
 | Requirements | The open requirements. |
-| Backlog | The one ordered backlog and its rough items. |
+| Backlog | The one ordered backlog and its items. |
 | Epics | An epic's record. |
 | Stories | What each delivers, its files, its plan, its commits, how its check went and why it's held. |
 | Sprints | A sprint's record. |
@@ -32,14 +32,14 @@ No record is committed, so a branch or a clone doesn't carry them. Backing up th
 | Snapshots | How the working tree looked when a story's build started. |
 | Notes | Tasks, spikes and debug investigations. A resume after `/clear` reads them. |
 
-Order the backlog through `/cadence:cad-backlog`. The [agile section](../agile/start.md) says which step saves each record, and [release](../agile/release.md) covers the release records.
+Add to the backlog and order it through `/cadence:cad-backlog`. The [agile section](../agile/start.md) says which step saves each record, and [release](../agile/release.md) covers the release records.
 
 ## What is still a file
 
 - Your settings, in `~/.claude/cadence/config.json`.
 - The testing policy, in `.github/cadence/coverage-policy.json`, which you commit.
 - `.planning/records/state.json`, which says that the project is on the agile path.
-- The archives. A project that `/cadence:cad-agile` moved over has its old files in `.planning/_archive-old-path/`, and one converted from the agile path of Cadence 4.5.0 to 4.7.0 has them in `.planning/agile/_archive-4.5/`. [Switch or convert a project](../agile/switching.md) covers what moves.
+- The archives. A project that an earlier Cadence moved to the agile path has its old files in `.planning/_archive-old-path/` or `.planning/agile/_archive-4.5/`.
 
 The open release's branch is in the repository's own Git config, as `cadence.releaseBranch`.
 
