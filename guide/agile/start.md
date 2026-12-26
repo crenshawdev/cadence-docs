@@ -16,7 +16,6 @@ The first run asks what the project needs, once:
 
 - **Reviewers.** Which outside models review your work beside Claude. Cadence looks for keys for OpenAI, Gemini, DeepSeek and DeepInfra, offers the ones that work with the models it would use, and says why another can't review. Without a key there's no question, and Claude reviews alone.
 - **Code host.** GitHub, GitLab, Forgejo or none. It's asked only when the repository's address doesn't say GitHub or GitLab. Forgejo also needs the address you browse to.
-- **Risky areas.** Which kinds of change get an extra review: logins, database changes, billing, concurrency, destructive operations, secrets, public APIs, untrusted input and memory handled by hand. Pick any of them, or none. Every match costs tokens.
 - **Git name and email,** when Git doesn't have them. They're saved in this repository's Git config.
 - **Tests.** Whether Cadence should write tests.
 

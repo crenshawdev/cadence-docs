@@ -35,7 +35,7 @@ An agent builds the story from its plan, one commit for each task. If it finds i
 
 What it committed then goes through:
 
-1. **The risk check.** A script scans the commits for the risky areas you picked at setup. A match gets a blocking review, whatever your settings say.
+1. **The risk check.** A script scans the commits for the risky areas Cadence watches. A match gets a blocking review, whatever your settings say.
 2. **The diff review,** when `review.triggers.diff.gate` is on. It's off by default. With `review.triggers.diff.when` at `phase_end`, the sprint's review does one over the whole sprint instead.
 3. **The story check.** Another agent checks each acceptance line by running it or looking at it, and the story is done when all of them pass. A line it can neither run nor look at fails, unless the plan gave it to a named CI job.
 

@@ -70,7 +70,7 @@ Accepted CI coverage commands. Threshold placeholders are `{lines}`, `{branches}
 
 **Default:** `[]` · **Type:** list of strings · **Scope:** repository only.
 
-Project paths that justify deeper testing because of a concrete requirement or plausible consequential defect. They get deeper tests at every scope, and so do the risky areas you picked at setup. The stopping rule still applies.
+Project paths that justify deeper testing because of a concrete requirement or plausible consequential defect. They get deeper tests at every scope, and so do the risky areas Cadence watches. The stopping rule still applies.
 
 ### `testing.required_jobs`
 

@@ -4,7 +4,7 @@
 
 Run `/clear` between commands. Each command reads the records and Git back in, so a cleared window loses nothing, and a conversation carried from one command to the next costs tokens on every turn. The report at the end of a step says when it's safe.
 
-Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The first run asks for what the project needs: which models review, where the repository is hosted, which risky areas to watch, and whether Cadence should write tests. Anything it can work out by itself it doesn't ask. Then it asks what the epic is called, what it should achieve, whether it's a catch-all and whether it's part of an initiative.
+Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The first run asks for what the project needs: which models review, where the repository is hosted, and whether Cadence should write tests. Anything it can work out by itself it doesn't ask. Then it asks what the epic is called, what it should achieve, whether it's a catch-all and whether it's part of an initiative.
 
 With the epic saved, `/cad-backlog add --story Print the result as JSON` puts work in it, one line for each item.
 

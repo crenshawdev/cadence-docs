@@ -42,7 +42,7 @@ The place counts from 1. A move is saved at once. `drop` shows the title and ask
 /cadence:cad-backlog add [--story | --bug | --spike] [--epic <number>] <line>
 ```
 
-Your line becomes the item's title, exactly as you typed it, at the bottom of the backlog. Cadence asks only for what you left out. With one open epic the item goes there without a question.
+Your line becomes the item's title, exactly as you typed it. A bug goes to the top of the backlog, and a story or a spike to the bottom. Cadence asks only for what you left out. With one open epic the item goes there without a question.
 
 When the project has no open epic, the same run asks for one, with [the questions `/cadence:cad-agile` asks](start.md#add-an-epic), and saves the epic and the item together. In a new project it asks the setup questions first.
 
