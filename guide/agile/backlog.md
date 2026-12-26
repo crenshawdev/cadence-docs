@@ -1,6 +1,6 @@
 # The backlog and refinement
 
-The backlog is one ordered list of stories, bugs and spikes for the whole project. This page covers the list, and then how its top becomes stories that are ready for a sprint.
+The backlog is one ordered list of stories, bugs and spikes for the whole project. This page covers the list, and then how what's on it becomes stories that are ready to build.
 
 ## See the backlog
 
@@ -56,24 +56,24 @@ The type and the epic are saved at once. For the title, the description or the a
 
 An acceptance criterion that stays word for word the same keeps whether it's been met. A changed one counts as not met.
 
-## Refine the top entries into stories
+## Pick what to start and refine it
 
 ```text
 /cadence:cad-next
+/cadence:cad-next 12
+/cadence:cad-next epic 3
 ```
 
-For now this works only in a project that Cadence 6 set up, on the backlog that project already has. It doesn't see the items you add with `/cadence:cad-backlog`.
+`/cadence:cad-next` shows what you can start: the backlog in your order, with `✓` on what's ready, and below it the open epics that have no stories yet. An item is ready once it has an acceptance criterion, and a spike always counts as ready. The top one is recommended, because you put it there. In the terminal this opens the backlog's window, where `c` starts the selected line and the other keys work as above. Elsewhere the list is printed.
 
-`/cadence:cad-next` takes the project's next step. It refines when no sprint is open, no ready story can be planned, and the backlog holds something that needs refining: an item that hasn't been cut, or a story that was held or sent back.
+Pick an item that isn't ready, or an epic with no stories, and Claude drafts it. Anything else says why it can't start. A ready story or bug can't be built yet, and a spike can't run yet. An epic that has stories names its open ones, and a catch-all takes its items one at a time with `/cadence:cad-backlog add`.
 
-Refinement runs on the release's branch. When no release is open, Cadence asks which version is next and makes `release/<version>` from the main branch.
+The first time you pick something from an epic, Cadence asks which branch the epic's work goes on: the one you're on, another that exists, or a new one. It's saved with the epic, and you're on it before Claude reads the code. When that branch is gone, you're asked again. [`/cadence:cad-agile edit <epic> --branch <name>`](start.md#change-an-epic) changes it.
 
-Then it lists the entries that need refining, suggests enough for a sprint, and you pick which to take. It reads the code those touch and proposes stories. Each story says what it delivers and has its own acceptance lines, the files it will change, the stories it builds on, the requirements it delivers and a size of S, M or L. Size is the amount of work, never hours, and anything that comes out as an L is split.
+Claude reads the code and asks only what the epic, your words and the code don't answer. Then you see each story in full: its title, description and acceptance criteria. Work too big for one story is split. Say yes to save a story, no to leave it out, or say what to change and you see it again. Nothing is saved until every story has an answer.
 
-Next you get one question, with all the stories in it. If checking an acceptance line costs money, such as running a model, the question says so and how many runs one check takes. Approve the stories, or say what to change. Nothing is written before you approve. The stories are then saved as ready.
-
-A story that was held comes back here with the reason. One that was too big, or that failed its check twice, is usually split. When what held it has been settled since, the hold is lifted.
+The first part of a split item keeps its number, place and type, and the others come right after it. An epic's stories go to the bottom of the backlog, in the order they have to be built.
 
 ## Next
 
-Cadence says what comes next. With ready stories that's usually [sprint planning](sprint-planning.md).
+What's ready can't be built yet.

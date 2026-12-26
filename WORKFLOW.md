@@ -12,15 +12,11 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 |---|---|---|---|
 | [Start](guide/agile/start.md) | `/cad-agile` | The branch you're on. | The setup questions in a new project, then the epic's. A yes before new text is saved. |
 | [The backlog](guide/agile/backlog.md) | `/cad-backlog` | The branch you're on. | What you left out when you add an item. A yes before an item is dropped or new text is saved. |
-| [Refinement](guide/agile/backlog.md) | `/cad-next` | The release's branch, `release/<version>`. | The version, when no release is open. Then your pick of the entries, and one approval for the stories and their sizes. |
-| [Sprint planning](guide/agile/sprint-planning.md) | `/cad-next` | The release's branch. | Which stories go in. |
-| [The build](guide/agile/build.md) | `/cad-next` | The sprint's branch. | As below. |
-| [The sprint's review](guide/agile/review.md) | `/cad-next` | The sprint's branch. An accepted sprint is merged into the release's. | Whether you accept it. If not, whether to send it back or fix it inside. |
-| [The retrospective](guide/agile/retrospective.md) | `/cad-next` | The release's branch. | Whether to write it as shown, and whether a lesson repeats an earlier one. |
+| [Refinement](guide/agile/backlog.md) | `/cad-next` | The epic's branch. | What to start, the epic's branch the first time, and a yes for each drafted story. |
 | [The release](guide/agile/release.md) | `/cad-release` | The release's branch, then the main one. | Nothing. |
 | [Publishing](guide/working/publish.md) | `/cad-land` | The branch you want to publish. | How to publish. And always before a tag is pushed. |
 
-The first two save in Cadence's database, which the other commands don't read yet. For now `/cad-next` and `/cad-release` need a project that Cadence 6 set up.
+The first three use Cadence's database. `/cad-next` can't build yet, and for now `/cad-release` needs a project that Cadence 6 set up.
 
 On a protected branch, Cadence asks before it commits there, unless you've set `git.on_protected` otherwise.
 

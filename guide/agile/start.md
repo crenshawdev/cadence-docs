@@ -8,7 +8,7 @@ The agile path takes work from an epic, through a backlog, to planned sprints, a
 
 Run it in the project's directory. You can run it again later to add another epic, even while other work is open. Text after the command is the new epic's title, as in `/cadence:cad-agile Export to CSV`.
 
-What it saves goes in Cadence's database. For now only `/cadence:cad-agile` and `/cadence:cad-backlog` read it. The other commands don't see it yet, and for now `/cadence:cad-next` and `/cadence:cad-release` need a project that Cadence 6 set up.
+What it saves goes in Cadence's database. `/cadence:cad-agile`, `/cadence:cad-backlog` and `/cadence:cad-next` read it. `/cadence:cad-next` refines what you pick but can't build yet, and for now `/cadence:cad-release` needs a project that Cadence 6 set up.
 
 ## The setup questions
 
@@ -30,16 +30,18 @@ The epic is saved after the last answer, by itself. To put work in it, [add item
 ## Change an epic
 
 ```text
-/cadence:cad-agile edit <epic> [--initiative <number or none>] [--catch-all <yes or no>] [--review <date or none>] [<what should change>]
+/cadence:cad-agile edit <epic> [--initiative <number or none>] [--catch-all <yes or no>] [--review <date or none>] [--branch <name>] [<what should change>]
 ```
 
 The flags are saved at once. A date looks like `2027-03-01`. A flag without a value, or with one Cadence can't use, asks its question, and so does a catch-all that would have no review date. `--initiative` without a number is also how you make a new initiative for the epic.
+
+`--branch` names the branch the epic's work goes on. The branch has to exist, here or in your last fetch, and it can't be main or master. The name is saved without switching. `/cadence:cad-next` switches to it the next time you pick something from the epic, and items that are already finished stay on the old one.
 
 For the title or the description, say what you want in your own words after the flags. Claude writes the new text, and you see the old and the new. Nothing is saved until you say yes. With nothing after the number, Claude asks what should change.
 
 ## Where the questions appear
 
-- **In the terminal** they open in a panel, and code runs the whole command without Claude. Escape closes the panel and saves nothing from the questions on screen.
+- **In the terminal** they open in a panel, and code runs the whole command without Claude. Escape closes the panel and saves nothing from the questions on screen. When you'd lose something, such as ticks or text you haven't saved, the panel asks first and says what: `y` closes it, and any other key keeps it open.
 - **On your phone,** or where the panel can't open, Claude asks them in Claude Code's question box and passes your answers along. When you send a message from your phone while the panel is open, it closes and the questions move there.
 - **In a `claude -p` run** they're printed. Resume the session with your answers to go on.
 

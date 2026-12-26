@@ -47,8 +47,7 @@ The [permissions and data reference](../reference/permissions.md) describes prov
 /plugin update cadence@foundation
 ```
 
-Cadence 7 starts fresh. It doesn't bring over a project that was planned in phases or made by the agile path of Cadence 4.5.0 to 4.7.0. A newer version can also have a setup question yours hasn't answered, and `/cadence:cad-next` names it.
-
+Cadence 7 starts fresh. It doesn't bring over a project that was planned in phases or made by the agile path of Cadence 4.5.0 to 4.7.0.
 ```text
 /plugin uninstall cadence@foundation
 ```

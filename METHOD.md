@@ -90,19 +90,13 @@ Everywhere else it asks only when there's more than one possible answer. A quest
 
 Work you send back isn't lost. The stories you're happy with are copied onto the release's branch, tested there and merged, and the rest go back to the backlog.
 
-## Lessons
-
-`cadence-core/prompts/retrospective.md`
-
-After each sprint Cadence shows the evidence and drafts what to change. Each change becomes a backlog item, so it has to compete with the rest of the work. When the same lesson turns up in a second sprint, and you confirm that it's the same one, it becomes a standing rule that every later plan and build is given. Once is an incident.
-
 ## Records
 
 `cadence-core/references/conventions.md`
 
 Plans, results and decisions are records in a database on your machine, and only scripts save them. A refused call saves nothing. A new session reads them instead of relying on a conversation, which is why you can run `/clear` between steps. Git holds the code and its history, and no record is committed. [State and records](guide/how-it-works/records.md) says where the database is.
 
-Every `/cad-next` takes one step, which a script names from the records. A run that stops partway is picked up by the next one.
+`/cad-next` shows what you can start, as code reads it from the database, and you pick. What you've said yes to is saved, so a run that stops partway loses none of it.
 
 ## Git
 

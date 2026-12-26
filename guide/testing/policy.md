@@ -6,7 +6,7 @@ You accept it for the project. Planning, implementation, review, debugging and v
 
 ## Set it up
 
-`/cadence:cad-next` waits until the project has a policy. `/cadence:cad-agile` doesn't set one, it only asks whether Cadence should write tests. To set or change the policy:
+`/cadence:cad-agile` doesn't set one, it only asks whether Cadence should write tests. To set or change the policy:
 
 ```text
 /cadence:cad-config --testing

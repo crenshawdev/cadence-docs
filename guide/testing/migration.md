@@ -1,6 +1,6 @@
 # Existing projects and migration
 
-Updating Cadence doesn't silently accept a testing policy for every repository. On the agile path, `/cadence:cad-next` waits until the project has one. Anywhere else, nothing changes until you accept one.
+Updating Cadence doesn't silently accept a testing policy for every repository. Nothing changes until you accept one.
 
 To adopt the policy in a project already using Cadence:
 
