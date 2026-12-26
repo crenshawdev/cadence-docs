@@ -64,7 +64,7 @@ An acceptance criterion that stays word for word the same keeps whether it's bee
 /cadence:cad-next epic 3
 ```
 
-`/cadence:cad-next` shows what you can start: the backlog in your order, with `✓` on what's ready, and below it the open epics that have no stories yet. An item is ready once it has an acceptance criterion, and a spike always counts as ready. The top one is recommended, because you put it there. In the terminal this opens the backlog's window, where `c` starts the selected line and the other keys work as above. Elsewhere the list is printed.
+`/cadence:cad-next` shows what you can start: the backlog in your order, with `✓` on what's ready, and below it the open epics that have no stories yet. An item is ready once it has an acceptance criterion, and a spike always counts as ready. The top one is recommended, because it's first in your backlog. In the terminal this opens the backlog's window, where `c` starts the selected line and the other keys work as above. Elsewhere the list is printed.
 
 Pick an item that isn't ready, or an epic with no stories, and Claude drafts it. Anything else says why it can't start. A ready story or bug can't be built yet, and a spike can't run yet. An epic that has stories names its open ones, and a catch-all takes its items one at a time with `/cadence:cad-backlog add`.
 
