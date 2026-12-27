@@ -1,6 +1,6 @@
 # Start the agile path
 
-The agile path takes work from an epic, through a backlog, to planned sprints, a review and a release. One command starts it and adds each epic.
+The agile path takes work from an epic, through a backlog, to items that are built, reviewed and merged, and then a release. One command starts it and adds each epic.
 
 ```text
 /cadence:cad-agile
@@ -8,7 +8,7 @@ The agile path takes work from an epic, through a backlog, to planned sprints, a
 
 Run it in the project's directory. You can run it again later to add another epic, even while other work is open. Text after the command is the new epic's title, as in `/cadence:cad-agile Export to CSV`.
 
-What it saves goes in Cadence's database. `/cadence:cad-agile`, `/cadence:cad-backlog` and `/cadence:cad-next` read it. `/cadence:cad-next` refines what you pick but can't build yet, and for now `/cadence:cad-release` needs a project that Cadence 6 set up.
+What it saves goes in Cadence's database. `/cadence:cad-agile`, `/cadence:cad-backlog` and `/cadence:cad-next` read it. `/cadence:cad-next` refines what you pick and builds it. A spike can't run yet, and for now `/cadence:cad-release` needs a project that Cadence 6 set up.
 
 ## The setup questions
 

@@ -23,9 +23,10 @@ Once a model is turned on, its reviews run when their gate says so. You aren't a
 
 | When | What it's sent |
 |---|---|
-| A story's plan is reviewed | The whole plan, and the whole story input it was made from: the story, the item and decisions behind it, and the project's standing rules. |
+| `/cadence:cad-next` reviews a plan | The item's title, description and criteria, and the plan's tasks and choices. |
+| `/cadence:cad-next` reviews a build | The same item, the tasks, and the diff of everything built for it, in the repositories inside the project too. |
 | `/cadence:cad-plan-review` | The whole plan, the project note and requirements when they're saved, and the sources the plan names. |
-| A story, a sprint, a task or a debug fix is reviewed | The complete diff of the commits under review, with file names, removed lines and context. A risk review sends the whole range, not only the lines that matched. |
+| A task or a debug fix is reviewed | The complete diff of the commits under review, with file names, removed lines and context. A risk review sends the whole range, not only the lines that matched. |
 | A fix is reviewed again | The diff of the fix, or the changed plan, with the findings it was for. |
 | `/cadence:cad-decision-review` | The whole document that holds the decision. |
 | You say yes to a consult | A description of the problem: the goal, what was tried, what each try showed and the exact failure. No files. |
@@ -75,7 +76,7 @@ And these go through `git`:
 - It asks before a request is opened or merged with `gh`, `glab` or `tea`.
 - If a config file is damaged it asks about every push and commit.
 
-`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own scripts doesn't go through it: the unattended land, the release's merge and branch delete, and the merges of a sprint. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
+`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own scripts doesn't go through it: the unattended land, the release's merge and branch delete, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
 
 **`welcome`** runs when a session starts or resumes. It shows you `cadence-core/welcome.txt` once for each new text, and remembers the last one in the plugin's data folder. It makes no network calls.
 
@@ -89,8 +90,6 @@ Cadence uses Context7 when you have it, to look up how a library behaves. It doe
 
 Some commands start a Claude Code workflow, which runs several agents at once:
 
-- `cadence:plan-wave` plans a sprint's stories.
-- `cadence:build-wave` builds stories side by side, each in its own worktree, then merges and checks them.
 - `cadence:review-panel` runs the risk review and any `adjudicated` review, with a checking agent for each reviewer that raised something.
 
 Their agents run Cadence's own scripts, and may call the outside models you turned on. After a review, Cadence reads that run's file and journal from Claude Code's session folder to collect the findings. It changes neither.
@@ -99,7 +98,7 @@ Their agents run Cadence's own scripts, and may call the outside models you turn
 
 Cadence writes here, outside your repository's files:
 
-- The database, `cadence.db`, in `~/.claude/cadence/` or the folder `database.folder` names. It holds every project's records, including how a story's working tree looked when its build started.
+- The database, `cadence.db`, in `~/.claude/cadence/` or the folder `database.folder` names. It holds every project's records.
 - `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting, yours or a project's, and when the first command in a project converts its old `.planning/config.json` into a section of it.
 - `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.
@@ -110,6 +109,8 @@ Cadence writes here, outside your repository's files:
 It also reads the plugin's own files, your key file during a provider call, and Claude Code's settings files to learn where worktrees start.
 
 ## Shell commands
+
+`/cadence:cad-next` and `/cadence:cad-backlog` run Cadence's own program. It runs `git` to read the repositories, make and switch branches and merge, `claude agents --json` to see whether another session is busy in the project, and `node` for the outside reviews and to choose each agent's model. Claude Code's permission check doesn't see those.
 
 No Cadence command pre-approves `Bash`, so each shell command goes through Claude Code's permission check, and your rules decide whether it asks. Claude Code sees the command Cadence runs, such as one of its scripts, and not each command that script runs inside. What they run:
 

@@ -4,7 +4,7 @@
 
 Cadence is a Claude Code plugin for software you'll keep running after the session ends. It keeps the project's decisions, plans and results in [a database on your machine](how-it-works/records.md), where the next session can find them.
 
-The agile path works in epics, a backlog, stories, sprints and releases, and starts with `/cadence:cad-agile`. [The agile path](agile/start.md) has its own section.
+The agile path works in epics, a backlog, stories and releases, and starts with `/cadence:cad-agile`. [The agile path](agile/start.md) has its own section.
 
 This guide follows the work: start a project, build it and check what it delivered. Testing has its own section because deciding when to stop is part of the job. The configuration reference is there when you need to change how Cadence behaves.
 

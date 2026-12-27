@@ -1,6 +1,6 @@
 # A worked example
 
-**One small CLI tool, from the first question to stories that are ready to build.**
+**One small CLI tool, from the first question to a story that is built and merged.**
 
 Run `/clear` between commands. Each command reads the records and Git back in, so a cleared window loses nothing, and a conversation carried from one command to the next costs tokens on every turn. The report at the end of a step says when it's safe.
 
@@ -8,19 +8,19 @@ Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The fi
 
 With the epic saved, `/cad-backlog add --story Print the result as JSON` puts work in it, one line for each item.
 
-`/cad-next` reads what those two commands save. It shows what you can start and gets what you pick refined, but it can't build yet.
+`/cad-next` reads what those two commands save. It shows what you can start, gets what you pick refined and builds it. A spike can't run yet.
 
 ```
 /cad-agile         # add the epic
 /cad-backlog add   # add an item to it
 /cad-backlog       # see the backlog, or change its order
 /cad-next          # see what you can start
-/cad-next 1        # draft the item you picked, and approve the stories
+/cad-next 1        # approve the story, rule on the plan, and have it built
 ```
 
 **Refinement.** The first pick from an epic asks which branch the epic's work goes on, and Cadence switches to it. Claude reads the code the item touches, asks what it can't find out, and drafts the stories: what each delivers and how you'd check it. You answer each story with a yes, a no or what to change. Only the ones you said yes to are saved.
 
-**The build.** It isn't there yet.
+**The build.** The planner writes the tasks. You're asked about whatever the story and the code don't settle, such as which format the output takes. Then the item is built on a branch of its own, `cadence/1`, reviewed and checked against what you approved, and merged into the epic's branch. When something is still wrong after one round of fixes, you're asked about it.
 
 **The release.** For now `/cad-release` works only in a project that Cadence 6 set up. It merges the release's branch into main and tags it, all on your machine. `/cad-land` publishes it: it pushes main or opens a request, then asks about the tag once the remote has the release.
 

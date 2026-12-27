@@ -13,31 +13,31 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 | [Start](guide/agile/start.md) | `/cad-agile` | The branch you're on. | The setup questions in a new project, then the epic's. A yes before new text is saved. |
 | [The backlog](guide/agile/backlog.md) | `/cad-backlog` | The branch you're on. | What you left out when you add an item. A yes before an item is dropped or new text is saved. |
 | [Refinement](guide/agile/backlog.md) | `/cad-next` | The epic's branch. | What to start, the epic's branch the first time, and a yes for each drafted story. |
+| [Plan and build](guide/agile/build.md) | `/cad-next` | The epic's branch, then the item's. | Every choice the plan leaves open, and whatever the builder is stuck on. |
+| [Review, check and merge](guide/agile/review.md) | `/cad-next` | The item's branch, then the epic's. | Only what's still wrong after one round of fixes. |
 | [The release](guide/agile/release.md) | `/cad-release` | The release's branch, then the main one. | Nothing. |
 | [Publishing](guide/working/publish.md) | `/cad-land` | The branch you want to publish. | How to publish. And always before a tag is pushed. |
 
-The first three use Cadence's database. `/cad-next` can't build yet, and for now `/cad-release` needs a project that Cadence 6 set up.
+All but the last two use Cadence's database. A spike can't run yet, and for now `/cad-release` needs a project that Cadence 6 set up.
 
 On a protected branch, Cadence asks before it commits there, unless you've set `git.on_protected` otherwise.
 
-### Inside a build
+### Inside an item
 
 | What happened | What Cadence does |
 |---|---|
-| A plan or a task needs a file its story didn't list | Adds it, says why, and goes on. When another story being built has that file, it waits for that story. |
-| The plan checker finds a blocker | One revision and one more check. If it still stands, you choose to build anyway or leave the story out. |
-| A plan has too many tasks | Holds the story, so it can be split. |
-| The agent is cut off | Goes on from the next task. It asks only when a second try commits nothing new. |
-| The plan can't be carried out | Stops and asks: approve the change, adjust it, or stop the story. |
-| Somebody has to look or decide, or three tries failed | Stops and asks. |
-| The suite is still red after a repair | Goes on repairing, unless the agent thinks tests were red before it started. Then it asks. |
-| A risky area was touched | A blocking review, whatever the settings say. |
-| A story fails its check | One repair and one more check. If it fails again it's held for the sprint's review, and the others carry on. |
-| Two stories conflict when they're merged | Leaves the merge open and names the files. You settle and commit them. |
+| The story is too big for one plan | Splits it and shows you the parts. |
+| A finding in the plan or the code holds up | Fixes it, without asking. |
+| An outside model doesn't answer | Names it and goes on. |
+| The agent is cut off | The next run goes on from the first task that isn't done. |
+| The builder can't go on | Asks you about that one thing. |
+| A test still fails, a criterion isn't met or a finding stands after the fixes | Asks you, one thing at a time. A criterion can't be left. |
+| The epic's branch moved on | Merges it into the item's branch first. The builder settles a clash. |
+| Git or a hook refuses the merge | Undoes it everywhere and shows what Git said. |
 
 > **The loop that was deliberately not built**
 >
-> Review, revise, review again until it converges. Cadence refuses it everywhere. The plan checker gets one revision, and a fix gets one more review. After that it's your call. Loops like that burn tokens on getting two models to agree.
+> Review, revise, review again until it converges. Cadence refuses it everywhere. Code is fixed once and looked at once more. After that it's your call. Loops like that burn tokens on getting two models to agree.
 
 ## 2. How hard an agent thinks
 
@@ -59,22 +59,24 @@ The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config --
 
 ## 3. Who starts what
 
-![The /cad-next build starts a planner, an executor and a verifier for each story, plus a plan checker when workflow.plan_check is on. A review runs Claude's reviewer and any outside model you turned on.](figures/spawn-map.svg)
+![/cad-next starts a planner for the plan, a plan checker and a reviewer to look at it, an executor to build it, and a reviewer and a verifier to look at what was built. Outside models you turned on review beside Claude's reviewer.](figures/spawn-map.svg)
 
 *Five roles in twenty-five files. The instructions for a role are written once, and every file of that role loads them.*
 
-Planning runs as one workflow and building side by side as another. Both use a small agent that does nothing but run Cadence's scripts, so the records are saved the same way however a story is built.
+`/cad-next` starts these one step at a time. Code says which agent is next, each agent gets its order from the database, and hands its result back to it.
 
 ## 4. Reviews
 
+`/cad-next` reviews every plan and every build, whatever the gates say. These are the other commands' reviews:
+
 | Review | When | What it reads | Gate when you haven't set one |
 |---|---|---|---|
-| `plan` | after a story is planned, and `/cad-plan-review` | the plan, against what it was made from | `advisory`, or `blocking` when the story touches a risky area |
-| `diff` | after each story, or once for the sprint when `review.triggers.diff.when` is `phase_end` | the commits | `off` |
-| `risk_surface` | after a build, a task or a debug fix that touches a risky area | the commits | always `blocking` |
+| `plan` | `/cad-plan-review` | the plan, against what it was made from | `advisory`, or `blocking` when the plan touches a risky area |
+| `diff` | after a task | the commits | `off` |
+| `risk_surface` | after a task or a debug fix that touches a risky area | the commits | always `blocking` |
 
 `advisory` saves the findings as they were raised. `blocking` and `adjudicated` check each one against the code first. Under `blocking` the serious ones are fixed, or overridden by you with a reason. Under `adjudicated` you decide about each. [Review findings](guide/working/reviews.md) goes further, and [Reviews](guide/configuration/reviews.md) has the settings.
 
 ## 5. Asking a second model
 
-When `/cad-debug` or a build is stuck, it can offer to ask an outside model for ideas. That's off until you set `review.consult.enabled`, it asks every time, and it needs a model your own config turns on. What comes back is ideas to check. Claude isn't offered as its own second opinion.
+When `/cad-debug` is stuck, it can offer to ask an outside model for ideas. That's off until you set `review.consult.enabled`, it asks every time, and it needs a model your own config turns on. What comes back is ideas to check. Claude isn't offered as its own second opinion.

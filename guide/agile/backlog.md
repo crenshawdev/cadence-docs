@@ -17,7 +17,7 @@ It opens the open items in a full window, top first. Each line has the item's nu
 | `u` | Puts the item you carry back where it was. |
 | `t` | Sends the item to the top. While you carry it, `Enter` still has to keep it there. |
 | `Shift` with an arrow | Moves the item one place. |
-| `d` | Asks before it drops the item. `y` drops it, and any other key keeps it. |
+| `d` | Asks before it drops the item, and says when its tasks go too. `y` drops it, and any other key keeps it. |
 | `Esc` | Closes the window. An item you carry stays where it was. |
 
 Every change is saved at once, without Claude. When a save fails, the item goes back and the bottom line says why.
@@ -34,7 +34,7 @@ The window needs Claude Code's fullscreen layout. Without it, on your phone and 
 /cadence:cad-backlog drop 12
 ```
 
-The place counts from 1. A move is saved at once. `drop` shows the title and asks first, because it deletes the item. An item with tasks can't be dropped. A line Cadence can't read changes nothing and shows the lines that work.
+The place counts from 1. A move is saved at once. `drop` shows the title and asks first, because it deletes the item. When the item is planned or partly built, the question says so, and its tasks go with it. Its Git branch stays. It can't be dropped while it's being built. A line Cadence can't read changes nothing and shows the lines that work.
 
 ## Add an item
 
@@ -56,6 +56,8 @@ The type and the epic are saved at once. For the title, the description or the a
 
 An acceptance criterion that stays word for word the same keeps whether it's been met. A changed one counts as not met.
 
+New text for the description or the criteria of a planned item deletes its tasks and your rulings on its plan, and the question says so. The next `/cadence:cad-next` plans it again from the code on its branch. A new title, type or epic leaves the plan alone. While the item is being built, its text can't be changed.
+
 ## Pick what to start and refine it
 
 ```text
@@ -64,9 +66,9 @@ An acceptance criterion that stays word for word the same keeps whether it's bee
 /cadence:cad-next epic 3
 ```
 
-`/cadence:cad-next` shows what you can start: the backlog in your order, with `✓` on what's ready, and below it the open epics that have no stories yet. An item is ready once it has an acceptance criterion, and a spike always counts as ready. The top one is recommended, because it's first in your backlog. In the terminal this opens the backlog's window, where `c` starts the selected line and the other keys work as above. Elsewhere the list is printed.
+`/cadence:cad-next` shows what you can start: the backlog in your order, with `✓` on what's ready and `▶` on what's started, and below it the open epics that have no stories yet. An item is ready once it has an acceptance criterion, and a spike always counts as ready. The top one is recommended, because it's first in your backlog. With one item started, `/cadence:cad-next` carries on with it, and with two or more the highest of those is recommended. In the terminal this opens the backlog's window, where `c` starts the selected line and the other keys work as above. Elsewhere the list is printed.
 
-Pick an item that isn't ready, or an epic with no stories, and Claude drafts it. Anything else says why it can't start. A ready story or bug can't be built yet, and a spike can't run yet. An epic that has stories names its open ones, and a catch-all takes its items one at a time with `/cadence:cad-backlog add`.
+Pick an item that isn't ready, or an epic with no stories, and Claude drafts it. Pick a ready story or bug and it's [planned and built](build.md). Anything else says why it can't start. A spike can't run yet. An epic that has stories names its open ones, and a catch-all takes its items one at a time with `/cadence:cad-backlog add`.
 
 The first time you pick something from an epic, Cadence asks which branch the epic's work goes on: the one you're on, another that exists, or a new one. It's saved with the epic, and you're on it before Claude reads the code. When that branch is gone, you're asked again. [`/cadence:cad-agile edit <epic> --branch <name>`](start.md#change-an-epic) changes it.
 
@@ -76,4 +78,4 @@ The first part of a split item keeps its number, place and type, and the others 
 
 ## Next
 
-What's ready can't be built yet.
+Once a story's text is in, the same run goes on to [plan and build it](build.md). After an epic is broken into stories, you're asked which one to start.

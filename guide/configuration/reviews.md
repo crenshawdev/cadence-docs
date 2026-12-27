@@ -8,6 +8,8 @@ Two choices shape a review: who does it, and what happens to what it finds.
 
 That looks for models from OpenAI, Gemini, DeepSeek and DeepInfra, using the keys on your machine, and helps you pick one for each tier. Without any of them, a Claude agent with a fresh context does the reviewing and needs no key.
 
+`/cadence:cad-next` reviews every plan and every build, whatever the gates below say. It asks the outside models picked in the project's setup, once for the plan and once for the code. Of the settings on this page it takes the tier and the effort of the plan and diff reviews, and a model saved for another tier when none is saved for that one.
+
 ## Outside reviewers
 
 An outside model is sent the plan, the changes or the document it reviews, with the files it's checked against. [Permissions and data](../reference/permissions.md#what-an-outside-model-is-sent) lists exactly what. Because of that, two lists have to name it: the one in force for the project, and the one in your own file. A repository can leave one out, and it can't add one. A project with no list of its own uses yours, so adding a model to your file lets it review there too.
@@ -27,7 +29,7 @@ Tiers and efforts under `review.triggers` are for outside models. Claude's revie
 | `blocking` | Each finding is checked. The serious ones that stand are fixed, or you override them with a reason, before the work goes on. |
 | `adjudicated` | Each finding is checked, then you decide. You're asked about each serious one, and pick from the rest. |
 
-**The risk review always blocks,** and no setting changes that. It holds in a build, in `/cadence:cad-task` and in `/cadence:cad-debug`.
+**The risk review always blocks,** and no setting changes that. It holds in `/cadence:cad-task` and in `/cadence:cad-debug`.
 
 Each reviewer's findings are checked on their own before duplicates are merged. With Claude Code's `Workflow` tool, the risk review and the `adjudicated` gate run as a workflow, with one checking agent for each reviewer that raised something. Otherwise your session does the checking. A workflow uses tokens faster.
 
@@ -181,7 +183,7 @@ Requested external-provider reasoning effort for reviewing a written plan. The C
 
 **Allowed values:** `"off"`, `"advisory"`, `"blocking"`, `"adjudicated"`.
 
-What the review of a story's or a sprint's changes does with its findings.
+What the review of a change's commits does with its findings. `/cadence:cad-next` reviews every build whatever this says.
 
 ### `review.triggers.diff.when`
 
@@ -189,7 +191,7 @@ What the review of a story's or a sprint's changes does with its findings.
 
 **Allowed values:** `"per_plan"`, `"phase_end"`.
 
-When the diff review runs, while its gate is on. `per_plan` reviews each story after it's built. `phase_end` reviews everything the sprint changed once, at the sprint's review. Any other value means `per_plan`.
+Nothing reads it now.
 
 ### `review.triggers.diff.tier`
 

@@ -10,10 +10,8 @@
 
 - [Start the agile path](agile/start.md)
 - [The backlog and refinement](agile/backlog.md)
-- [Plan a sprint](agile/sprint-planning.md)
-- [Build the sprint](agile/build.md)
-- [The sprint review](agile/review.md)
-- [The retrospective](agile/retrospective.md)
+- [Plan and build an item](agile/build.md)
+- [Review, check and merge](agile/review.md)
 - [Release](agile/release.md)
 
 # Working with Cadence

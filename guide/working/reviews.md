@@ -4,10 +4,12 @@ A review is a second opinion about a particular plan, change or decision. What i
 
 ## When reviews run
 
+`/cadence:cad-next` reviews every plan and every build whatever the gates say, and you don't see its findings unless something is left after the fixes. [Review, check and merge](../agile/review.md) describes that. The rest of this page is about the other commands.
+
 | Review | What it reads | When you haven't set a gate |
 |---|---|---|
-| Plan | A written plan, before any code. | Advisory, or blocking when the story touches a risky area. |
-| Diff | Each story's commits, or the whole sprint's. | Off. |
+| Plan | A written plan, before any code. | Advisory, or blocking when the plan touches a risky area. |
+| Diff | A task's commits. | Off. |
 | Risk | Commits that touch one of the project's risky areas. | Always blocking. |
 
 Claude reviews with a fresh context. Models you've turned on can review the same work beside it, as [Reviews](../configuration/reviews.md) describes.

@@ -6,59 +6,43 @@ One idea sits under most of it. A check that never happened must not look like a
 
 ## Planning
 
-`skills/cad-planner-contract/SKILL.md`, `cadence-core/templates/PLAN.md`
+`skills/cad-planner-contract/SKILL.md`, `database/src/run.rs`
 
-A story comes with acceptance lines, and the planner's job is a plan that meets them. It takes the lines one at a time and follows each through the code: what sets it off, what it passes through, and where the result shows. Along the way it notes what's already there, what's missing, and every place a new piece has to be joined to an old one. Generated work usually fails at those joints. The pieces all exist and nothing calls them. So each joint belongs to a task, and to a check.
+A story comes with acceptance criteria, and the planner's job is tasks that meet them and add nothing. It follows each criterion through the code, so it knows what's already there, what's missing and where a new piece joins an old one. Generated work usually fails at those joints. The pieces all exist and nothing calls them.
 
-The first task or two make the thinnest version that runs from end to end, and the later ones fill it in. The builder is then always working on something that runs.
+Every task says what has to become true, in which files, which existing code to use and how to tell that it's done. No check needs a person.
 
-Every task names its files, says what has to become true, and says how to tell that it's done. That last part carries the weight, because the builder may build the task any way that passes it. It has to be able to fail, so the planner runs it once before returning the plan, and a check that already passes gets rewritten. A task can also name where to start reading, the decisions it carries out, and the existing tests that hold the behavior it changes.
-
-A plan can't quietly deliver less than was decided. "A simple version for now" is work left out without telling anyone. When a story can't be planned whole, the planner says it's too big, and why, and the story goes back to be split.
-
-The plan checker is optional (`workflow.plan_check`). It works out what the story needs before it opens the plan, so it compares the plan with its own answer and not with the plan's account of itself. A blocker gets one revision and one more check. After that it comes to you, because a loop that runs until two models agree mostly buys agreement.
+Anything the story and the code don't settle is a choice, and it's yours. The plan checker adds the ones the planner left out. Code refuses to save the tasks, and so to build, while a choice has no ruling.
 
 ## Building
 
-`skills/cad-executor-contract/SKILL.md`, `cadence-core/workflows/build.md`
+`skills/cad-executor-contract/SKILL.md`, `database/src/branch.rs`
 
-A fresh agent builds each story from its plan, one commit for each task.
+Each item is built on a branch of its own, so the epic's branch only ever holds finished items. One agent builds the tasks in order, one commit for each.
 
 Before it runs a task's check, it writes down what the check should print. Then it runs it and compares. A surprise counts even when the check passes, because it means something the plan assumed was wrong. Writing the prediction first is what stops a model from deciding afterwards that it expected exactly what it got. The habit comes from Andrej Karpathy's "A Recipe for Training Neural Networks".
 
-Building a task another way than the plan pictured is ordinary work and isn't recorded. A deviation is when the plan itself turns out wrong: a check or a decision says something that's false or impossible. The agent records those, and stops when one changes what the story delivers.
-
-When a task needs a file its story didn't list, the agent adds the file, says why in its report, and carries on. It waits only when another story being built at the same time has that file.
+The program takes a finished task only when the repositories are on the item's branch and everything is committed. The whole suite runs after the last task, and again after fixes.
 
 It stops after three failed attempts at the same check. It also stops when a package won't install, and never tries a similar name, because the name may be invented, or registered by someone counting on the mistake.
 
-The whole suite runs once, after the last task. A red suite gets one repair. If it's still red, the agent lists the tests it thinks were already failing, and you decide about those.
+## Review and check
 
-Stories with no file in common can be built at the same time, each in its own worktree. Cadence does that only when every condition holds, and says which one didn't when it builds them one at a time instead.
+`skills/cad-verifier-contract/SKILL.md`, `skills/cad-reviewer-contract/SKILL.md`
 
-## Checking a story
+The plan and the code go through the same steps. Reviewers look. Another agent tries to prove each finding wrong, and one that can't be settled holds. What holds up is fixed once without asking you, and what's still wrong after that is yours to rule on, one thing at a time. A loop that runs until two models agree mostly buys agreement.
 
-`skills/cad-verifier-contract/SKILL.md`, `cadence-core/workflows/build-check.md`
+The code also gets a check of each acceptance criterion, by running it or looking at it. A criterion passes when the agent has seen it hold. Code merges the item only when the check was made on exactly the commits and criteria being merged.
 
-Another agent checks the built story against its acceptance lines, by running it or looking at it. It first makes sure it's looking at what was built, with no uncommitted files that could make a line pass. A line passes when the agent has seen it hold. One it can neither run nor look at fails.
+The other commands' reviews follow the gates you set:
 
-The script records the result and moves the story. Nothing else can mark a story done, the agent that built it included.
-
-A story that fails gets one repair and one more check. If it fails again it's held, the stories that don't depend on it carry on, and the sprint's review is where you decide what happens to it.
-
-## Reviews
-
-`cadence-core/references/review-triggers.md`, `skills/cad-reviewer-contract/SKILL.md`
-
-Every automatic review goes through one procedure, whoever does the reviewing.
+`cadence-core/references/review-triggers.md`
 
 | Review | Reads | When nobody set a gate |
 |---|---|---|
-| `plan` | a story's plan, before any code | `advisory`: reported, and nothing waits |
-| `diff` | a story's commits, or the whole sprint's | `off` |
+| `plan` | a plan, before any code | `advisory`: reported, and nothing waits |
+| `diff` | a task's commits | `off` |
 | `risk_surface` | commits that touch a risky area | always `blocking` |
-
-A plan is the cheapest place to find a mistake, so that review is on. A story whose files touch a risky area gets a blocking plan review, unless you set that gate yourself.
 
 A finding has to name a line and the failure it causes. A different way of building the same thing isn't a finding.
 
@@ -84,11 +68,9 @@ A review criticizes work on a schedule. A consult is help when the work is stuck
 
 `cadence-core/prompts/review-show.md`, `cadence-core/references/seam-ask-user.md`
 
-Accepting a sprint is your decision, so Cadence shows what it delivered, asks, and recommends nothing. It also recommends nothing when you choose how to publish, or when work would land on a protected branch.
+Cadence recommends nothing when you choose how to publish, or when work would land on a protected branch.
 
 Everywhere else it asks only when there's more than one possible answer. A question that can go one way isn't a question, so it says what it did instead.
-
-Work you send back isn't lost. The stories you're happy with are copied onto the release's branch, tested there and merged, and the rest go back to the backlog.
 
 ## Records
 
@@ -96,7 +78,7 @@ Work you send back isn't lost. The stories you're happy with are copied onto the
 
 Plans, results and decisions are records in a database on your machine, and only scripts save them. A refused call saves nothing. A new session reads them instead of relying on a conversation, which is why you can run `/clear` between steps. Git holds the code and its history, and no record is committed. [State and records](guide/how-it-works/records.md) says where the database is.
 
-`/cad-next` shows what you can start, as code reads it from the database, and you pick. What you've said yes to is saved, so a run that stops partway loses none of it.
+`/cad-next` shows what you can start, as code reads it from the database, and you pick. A spike can't run yet. What you've said yes to is saved, so a run that stops partway loses none of it.
 
 ## Git
 
