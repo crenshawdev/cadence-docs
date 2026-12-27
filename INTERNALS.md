@@ -92,21 +92,15 @@ Read the code: the `*-decision.mjs` cores under `cadence-core/bin/lib` and their
 
 ## Workflows
 
-The plugin root has a `workflows/` directory, apart from `cadence-core/workflows/`, which holds the prose each command follows. It has the three scripts Claude Code's `Workflow` tool runs.
-
-**`workflows/plan-wave.js`** plans a sprint's stories: the planner, the plan saved and sized, the optional checker with one revision and one more check, and the plan review when it's advisory. `agile.mjs sprint plan-prep` gives it its work.
-
-**`workflows/build-wave.js`** builds stories side by side: one agent for each story in its own worktree, then the merges, the suite once over all of them, the risk checks, the advisory reviews and the story checks. `agile.mjs sprint wave-prep` gives it its work.
+The plugin root has a `workflows/` directory, apart from `cadence-core/workflows/`, which holds the prose each command follows. It has the one script Claude Code's `Workflow` tool runs.
 
 **`workflows/review-panel.js`** runs one agent for each reviewer, then one checking agent for each reviewer that raised something. It runs for the risk review and for any review at the `adjudicated` gate.
-
-In the first two, a small agent does nothing but run Cadence's scripts, because a workflow script can't touch the disk. Each story comes back as finished or as handed back with a reason, and a hand-back is always something the session or you have to settle. The session reads where each story stands from the records with `agile.mjs sprint wave-state`, because a workflow's closing notice can be cut short.
 
 After a review panel, `planning.mjs workflow-run` reads the run's file and journal from Claude Code's session folder, along with the saved replies of the outside models, and puts the findings and rulings together for the session. It changes neither. Without the `Workflow` tool the session does the panel's job itself.
 
 A workflow script can't import anything, so a test holds the findings schema in `review-panel.js` equal to the one in `cadence-core/bin/review-provider.mjs`.
 
-Read the code: the three scripts, `cadence-core/bin/lib/agile-plan-run.mjs` and `cadence-core/bin/lib/agile-wave-run.mjs` (what they're given and what happens after), `cadence-core/bin/lib/workflow-run.mjs` (reading a panel's results).
+Read the code: `workflows/review-panel.js`, `cadence-core/bin/lib/workflow-run.mjs` (reading a panel's results).
 
 ## A plan's file list
 
