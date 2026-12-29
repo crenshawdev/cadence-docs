@@ -1,6 +1,6 @@
 # Finish and publish
 
-`/cadence:cad-release` merges a release into your main branch and tags it, on your machine. `/cadence:cad-land` publishes work. They're separate steps.
+`/cadence:cad-release` publishes a release by itself. `/cadence:cad-land` publishes everything else.
 
 ```text
 /cadence:cad-land
@@ -10,11 +10,9 @@ It first shows where things stand: the branch, what's committed and not pushed, 
 
 If you have uncommitted changes it asks what to do with them: commit them, leave them out, or stop.
 
-## A release that isn't published
+## Releases
 
-When `/cadence:cad-release` has cut a release the remote doesn't have yet, that comes first. Cadence offers to push the main branch, or to open a request from a branch at the release's commit. With a testing policy or `git.auto_close` it has to be a request.
-
-Merge that request with a merge commit, then run `/cadence:cad-land` again. Once the remote has the release, it asks whether to push the tag.
+A [release](../agile/release.md) doesn't need this command. `/cadence:cad-release` merges it, tags it and pushes it, and running it again picks up one that stopped. Where the main branch only takes a request, it opens and merges one, which works on GitHub only for now.
 
 ## Choose how to publish
 

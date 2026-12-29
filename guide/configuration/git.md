@@ -10,12 +10,12 @@ Branch choices and authorization are related, but they answer different question
 
 An agile project runs on these branches:
 
-- **The main branch.** `git.base_branch`, or the first of `git.protected_branches` when that isn't set. Releases start from it and are merged into it.
+- **The main branch.** `git.base_branch`. When that isn't set, `/cadence:cad-release` and `/cadence:cad-next` take the remote's default branch, else `main` or `master`, and the other commands take the first of `git.protected_branches`. Releases are merged into it.
 - **The epic's branch.** The first time you pick something from an epic with `/cadence:cad-next`, it asks which branch the epic's work goes on: the one you're on, another that exists, or a new one made from your local main. It's saved with the epic, and Cadence switches to it each time it drafts for that epic.
-- **The release's branch.** Every release gets its own, `release/<version>`. `/cadence:cad-release` deletes it afterwards. Its name is kept in the repository's own Git config as `cadence.releaseBranch`, where every worktree sees it and no commit carries it.
+- **The released branch.** `/cadence:cad-release` releases the branch you're on, with the finished items of the epics that work on it, and keeps that branch. A project an earlier Cadence set up can still hold a `release/<version>` branch, named in the repository's own Git config as `cadence.releaseBranch`, where every worktree sees it and no commit carries it.
 - **An item's branch.** `cadence/<item>`, made from the epic's branch. The item is built, reviewed and checked on it, then merged back and deleted. [Plan and build](../agile/build.md) and [Review, check and merge](../agile/review.md) describe what's merged and when.
 - **An urgent fix.** `cadence/fix-<slug>`, made by `/cadence:cad-task` from the first protected branch. It's merged back after you say yes, then pulled into the open release's branch. If the merge is refused, the fix stays on its branch.
-- **A release's request.** `cadence/publish-<tag>`, when `/cadence:cad-land` has to publish a release through a request.
+- **A release's request.** `cadence/publish-<version>`, on the remote only, when the main branch only takes a request. `/cadence:cad-release` removes it once the tag is there. That works on GitHub only for now.
 
 **Repositories inside the project.** When a project holds another repository, such as a separate `tests/` clone that the project ignores, `/cadence:cad-next` builds on the item's branch there too and merges it with the rest, when the project ignores that folder. The other commands commit there on whatever branch is checked out, never merge or tag that work, and say where the commits are.
 
@@ -53,13 +53,13 @@ Whether Cadence switches to the open release's branch by itself when work belong
 
 **Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
 
-The main branch: a release starts from it and is merged into it, and `/cadence:cad-land` returns to it. `null` uses the first protected branch.
+The main branch: `/cadence:cad-release` merges into it, `/cadence:cad-next` keeps work off it and `/cadence:cad-land` returns to it. With `null`, `/cadence:cad-release` and `/cadence:cad-next` take the remote's default branch, else `main` or `master`, and the other commands take the first protected branch. A repository inside the project goes by its own remote.
 
 ### `git.create_tag`
 
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
-Make a tag after a merge has landed, named from the version in the project's manifest and spelled like its earlier tags. This is for projects that aren't on the agile path. On it, `/cadence:cad-release` makes the tag.
+Make a tag after `/cadence:cad-land` has landed a merge, named from the version in the project's manifest and spelled like its earlier tags. `/cadence:cad-release` always tags, under the version you give it, whatever this says.
 
 ### `git.on_land_cleanup`
 
@@ -113,6 +113,6 @@ Authorize unattended landing only when explicitly true at the top of your config
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository only.
 
-Have `/cadence:cad-release` set the release's version and date its changelog before it writes the release's record, and commit those files on the release's branch. The version goes into `.claude-plugin/plugin.json` and `package.json`, without its `v`, in whichever of the two exist; only the value of the top-level `version` changes. In `CHANGELOG.md`, the entries under `## [Unreleased]` move under `## [<version>] - <date>`, the date being today's in UTC, and an empty `## [Unreleased]` stays above it. A file that doesn't exist, and that the release's branch doesn't hold, is skipped, and `package-lock.json` isn't touched.
+Have `/cadence:cad-release` set the release's version and date its changelog, and commit those files on the released branch before the merge. The version goes into `.claude-plugin/plugin.json` and `package.json`, without its `v`; only the value of the top-level `version` changes. In `CHANGELOG.md`, the entries under `## [Unreleased]` move under `## [<version>] - <date>`, the date being today's in UTC, and an empty `## [Unreleased]` stays above it. Only files git tracks are changed, and `package-lock.json` isn't touched.
 
-The release stops before anything is written when a manifest isn't valid JSON or has no top-level `version`; when Unreleased has no entries and the version has no entries either; when the version already has a section and Unreleased still holds entries; and when one of these files has changes that no commit has, which includes a file the branch holds and you deleted without committing the deletion; and when a file the call would change isn't valid UTF-8. An empty Unreleased with the entries already under the version's section is the state a re-run starts from, so that stops nothing. Only the repository's own file turns it on. A value in your own file does nothing, and `config.mjs set --global` refuses it.
+The release stops before anything is written when a manifest isn't valid JSON or has no top-level `version`; when Unreleased has no entries and the version has none either; when the version already has a section and Unreleased still holds entries; and when a file it would change isn't valid UTF-8. An empty Unreleased with the entries already under the version's section stops nothing. Only the repository's own file turns it on. A value in your own file does nothing, and `config.mjs set --global` refuses it.

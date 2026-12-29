@@ -1,51 +1,55 @@
 # Release
 
-A release ships the stories accepted since the last one.
+A release takes what's finished on the branch you're on into your main branch under a version, and publishes it.
 
 ```text
-/cadence:cad-release
+/cadence:cad-release v7.0.0
 ```
 
-You run it when you decide to. `/cadence:cad-next` never starts a release. For now `/cadence:cad-release` needs a project that Cadence 6 set up.
+You run it when you decide to. `/cadence:cad-next` never starts a release. Typed without a version, it asks for one, and that's the only thing it asks.
 
-## The version
+## What ships
 
-Every release gets a branch of its own, `release/<version>`. `/cadence:cad-release` ships under that version and asks nothing about it, so the branch, the record and the tag always agree. By default it doesn't change `package.json`, a plugin manifest or your changelog. Commit those on the release's branch before you run it.
+The finished items of the epics that work on the branch you're on, which haven't shipped yet. What has shipped is never in a later release. A repository inside the project, such as `tests/`, isn't released with it, and the question names it.
 
-With `git.release_files` set to `true` in the repository's own config, it does that for you. It puts the number, without its `v`, in `.claude-plugin/plugin.json` and `package.json`, whichever exist, and moves the entries under `## [Unreleased]` in `CHANGELOG.md` under a heading for the number and today's date, leaving an empty `## [Unreleased]` above it. It commits those files on the release's branch before it saves the record, so the merge and the tag hold them. Write the changelog's entries and commit them first: an empty Unreleased section stops the release before anything is written, unless the changelog already has a section for this version holding the entries, as it does when you run the release again after one that stopped. Uncommitted changes in one of those files stop it too, as does a file you deleted without committing the deletion and a file that isn't valid UTF-8 and would need changing. A file that doesn't exist, and that the branch doesn't hold, is skipped. See [Git and publishing](../configuration/git.md).
+## Before it starts
 
-## What it shows
+It stops before it asks anything when:
 
-- Each epic with the stories that ship under it, and the stories with no epic last.
-- The requirements that ship and the ones still open. A requirement ships once every story that names it has landed. Open ones stop nothing.
-- Commits that aren't part of it. Work in a repository inside the project, such as `tests/`, stays on the branch it's on there, and the tag doesn't cover it.
+- nothing on this branch is finished;
+- a Cadence agent or another session is still working;
+- something is uncommitted, or a merge is open, in the project;
+- the remote can't be reached;
+- your main branch has commits that aren't on the remote;
+- Cadence can't tell which branch is your main one. Set `git.base_branch`.
 
-When nothing was accepted since the last release, it says so and ends.
+The version has to be a name git can use as a tag, and no tag or branch may have it already.
 
 ## What it does
 
-1. With `git.release_files` on, sets the version in the manifests and dates the changelog, and commits those files on the release's branch.
-2. Saves the release's record in the database.
-3. Merges the release's branch into the main branch, as one merge commit.
-4. Tags that commit, with notes made from the stories as the tag's message.
-5. Deletes the release's branch, here and on its remote. A branch holding a commit the tag doesn't have is kept, and Cadence says so.
+1. With `git.release_files` on, sets the version in your files and commits them on your branch. See [Git and publishing](../configuration/git.md).
+2. Brings your main branch up to the remote's and merges your branch into it, as one merge commit called "Release v7.0.0".
+3. Tags that commit. The tag lists the items under their epics.
+4. Pushes the main branch, then the tag. Without a remote it stops after the tag.
 
-The main branch is `git.base_branch`, or the first of `git.protected_branches` when that isn't set.
+You're back on your own branch as soon as it's merged and tagged, and the branch stays. When git refuses the merge, the tag or the commit with the new version, your branch, your files, the items and the tag are as they were.
 
-If the release's branch changed after the record was saved, the files and the record are made again, once, before the merge.
+## A main branch that only takes requests
 
-## Publish it
+Going through a request works on GitHub only for now, with `gh` installed and signed in. Cadence pushes the release to `cadence/publish-v7.0.0`, opens a request called "Release v7.0.0", waits for the required checks, merges it with a merge commit and then pushes the tag. Your main branch gets two merge commits: the tagged one and GitHub's own.
 
-The main branch and the tag are only on your machine until `/cadence:cad-land` publishes them:
+On another host, open the request yourself, merge it with a merge commit, and run `/cadence:cad-release` again to push the tag. A repository that takes no merge commits can't be released this way, because a squash or a rebase leaves the tagged commit off the main branch.
 
-- It offers to push the main branch, or to open a request from a branch at the release's commit. With a testing policy or `git.auto_close`, it has to be a request.
-- Merge that request with a merge commit. A squash or a rebase leaves the tagged commit off the main branch.
-- Once the remote has the release, run `/cadence:cad-land` again and it asks about the tag. Pushing the tag can start a release job, which is why it goes last.
+## While it's on its way
+
+In the terminal a panel shows how far it is: the checks, the merge, the tag and the release job, which is a GitHub workflow that starts on tags. You can keep working in the chat, and closing the panel doesn't stop the release. Quitting the session does, and running the command again goes on. From your phone or in a headless run there's no panel, and Claude makes the calls.
+
+When a required check fails, Claude says why and asks whether to fix it. After your yes it commits the fix on the released branch and runs the release again. When the release job fails, the tag stays on the remote, and you get the link to rerun it.
 
 ## A release that stops partway
 
-Run `/cadence:cad-release` again and it goes on from the step that's next. When something has to be settled first, such as an extra commit on the release's branch, it says what.
+Run `/cadence:cad-release` again, from any branch. It goes on with the release that isn't published yet, under its version. It merges again only when the released branch has something new or someone else's commits reached the main branch first, and takes along what you've finished since. Another version is refused until that one is out.
 
 ## Next
 
-Urgent fixes between releases go through `/cadence:cad-task`, which works from the main branch.
+Urgent fixes between releases go through `/cadence:cad-task`, which works from the main branch. [Finish and publish](../working/publish.md) covers everything that isn't a release.

@@ -35,7 +35,7 @@ This guide writes the full `/cadence:cad-` names so you can use the examples dir
 
 Cadence's shell commands go through Claude Code's permission checks. Your permission mode and allowed-command rules determine when it asks. An unattended workflow still needs permission to run its commands.
 
-`/cadence:cad-land` publishes your work. One other command can change a remote: `/cadence:cad-release` deletes the branch it has merged.
+Two commands change a remote. `/cadence:cad-release` publishes a release by itself, through a request on GitHub only for now, and `/cadence:cad-land` publishes everything else.
 
 Before Cadence asks you something it sends one push notification, when Claude Code offers the tool for it, saying which command is waiting and what for.
 

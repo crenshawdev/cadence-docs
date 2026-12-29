@@ -84,7 +84,7 @@ Plans, results and decisions are records in a database on your machine, and only
 
 `cadence-core/references/git-guard.md`, `cadence-core/bin/git-guard.mjs`
 
-One change is one commit, with its files staged by name. Two commands publish: `/cad-land`, which does what you pick, and `/cad-release`, which removes its own merged branch from the remote. A hook also asks before a push that could reach a protected branch. It guards against drift and misses some shapes on purpose. [INTERNALS.md](INTERNALS.md) lists them.
+One change is one commit, with its files staged by name. Two commands publish: `/cad-release`, which publishes a release by itself and goes through a request on GitHub only for now, and `/cad-land`, which publishes everything else the way you pick. A hook also asks before a push that could reach a protected branch. It guards against drift and misses some shapes on purpose. [INTERNALS.md](INTERNALS.md) lists them.
 
 ## The prompts are checked too
 

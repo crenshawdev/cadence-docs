@@ -22,6 +22,6 @@ With the epic saved, `/cad-backlog add --story Print the result as JSON` puts wo
 
 **The build.** The planner writes the tasks. You're asked about whatever the story and the code don't settle, such as which format the output takes. Then the item is built on a branch of its own, `cadence/1`, reviewed and checked against what you approved, and merged into the epic's branch. When something is still wrong after one round of fixes, you're asked about it.
 
-**The release.** For now `/cad-release` works only in a project that Cadence 6 set up. It merges the release's branch into main and tags it, all on your machine. `/cad-land` publishes it: it pushes main or opens a request, then asks about the tag once the remote has the release.
+**The release.** `/cad-release` releases the branch you're on and publishes it by itself. It asks for the version, merges the finished items into main, tags them and pushes both. Where main only takes a request, it opens one, waits for the checks and merges it, which works on GitHub only for now. `/cad-land` publishes everything else.
 
 Two commands are there when you need them. `/cad-debug` looks for a bug's cause before it changes anything, and saves its notes. `/cad-backlog add` puts a stray idea in the backlog without pulling you off what you're doing.

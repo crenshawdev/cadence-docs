@@ -15,10 +15,10 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 | [Refinement](guide/agile/backlog.md) | `/cad-next` | The epic's branch. | What to start, the epic's branch the first time, and a yes for each drafted story. |
 | [Plan and build](guide/agile/build.md) | `/cad-next` | The epic's branch, then the item's. | Every choice the plan leaves open, and whatever the builder is stuck on. |
 | [Review, check and merge](guide/agile/review.md) | `/cad-next` | The item's branch, then the epic's. | Only what's still wrong after one round of fixes. |
-| [The release](guide/agile/release.md) | `/cad-release` | The release's branch, then the main one. | Nothing. |
+| [The release](guide/agile/release.md) | `/cad-release` | The branch you release, then the main one. | The version, and a yes before a failed check is fixed. |
 | [Publishing](guide/working/publish.md) | `/cad-land` | The branch you want to publish. | How to publish. And always before a tag is pushed. |
 
-All but the last two use Cadence's database. A spike can't run yet, and for now `/cad-release` needs a project that Cadence 6 set up.
+All but the last use Cadence's database. A spike can't run yet. `/cad-release` publishes a release by itself, through a request on GitHub only for now, and `/cad-land` publishes everything else.
 
 On a protected branch, Cadence asks before it commits there, unless you've set `git.on_protected` otherwise.
 

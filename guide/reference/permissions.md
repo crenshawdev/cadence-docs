@@ -60,12 +60,13 @@ These go through your own `gh`, `glab` or `tea`, signed in as you:
 
 - **Unfixed findings** can become issues, the ones you pick. Cadence looks for a duplicate first, takes out the credentials it recognizes, and asks again before a risk finding goes to a public tracker.
 - **`/cadence:cad-land`** opens a request when you choose that, or a whole request, merge and cleanup by itself when `git.auto_close` is on at the top of your config file and in the project's section. It doesn't delete the branch on the host.
-- **Reading only:** the issues your commits name, the state of a request, and the CI results of one commit on GitHub.
+- **`/cadence:cad-release`** opens a release's request where main only takes one, and merges it once the required checks pass. That works on GitHub only for now.
+- **Reading only:** the issues your commits name, the state of a request, the CI results of one commit on GitHub, what a release's main branch requires, and its release job.
 
 And these go through `git`:
 
-- `/cadence:cad-land` pushes what you chose to publish, including a branch `cadence/publish-<tag>` when a release has to go through a request. It asks before it pushes a tag.
-- `/cadence:cad-release` deletes the release's branch on its remote once the tag holds everything in it. That happens before you publish the release.
+- `/cadence:cad-release` publishes a release by itself. Once you've given the version, it pushes the main branch and the tag without asking again. For a request it pushes a branch `cadence/publish-<version>`, and removes it once the tag is there.
+- `/cadence:cad-land` pushes everything else, the way you chose. It asks before it pushes a tag.
 
 ## The hooks
 
@@ -76,7 +77,7 @@ And these go through `git`:
 - It asks before a request is opened or merged with `gh`, `glab` or `tea`.
 - If a config file is damaged it asks about every push and commit.
 
-`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own scripts doesn't go through it: the unattended land, the release's merge and branch delete, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
+`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own program and scripts doesn't go through it: the unattended land, a release's merge and pushes, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
 
 **`welcome`** runs when a session starts or resumes. It shows you `cadence-core/welcome.txt` once for each new text, and remembers the last one in the plugin's data folder. It makes no network calls.
 
