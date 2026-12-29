@@ -4,13 +4,13 @@ What was built is reviewed and checked before it reaches the epic's branch. This
 
 ## The first look
 
-Claude's reviewer reads everything on the item's branch, and so do the outside models you turned on. Another agent checks each acceptance criterion by running it or looking at it, and a criterion it can neither run nor look at isn't met. A second reviewer tries to prove each finding wrong.
+Claude's reviewer looks for bugs in everything on the item's branch, and so do the outside models you turned on. A second reviewer reads the same code against one page on how to write code, `cadence-core/references/how-to-write-the-code.md`, and raises only what will cost whoever changes it next. Another agent checks each acceptance criterion by running it or looking at it, and a criterion it can neither run nor look at isn't met. Then one more reviewer tries to prove each finding wrong.
 
 What holds up, every criterion that isn't met and every failing test then go to the builder once, together, without asking you. It fixes them and runs the suite again.
 
 ## The second look
 
-The check goes through all the criteria again. Claude's reviewer looks too when there are new commits or a finding was to be fixed, at what was fixed and at anything the fixes broke. The outside models don't look again, because every look costs money there.
+The check goes through all the criteria again. Claude's reviewer looks too when there are new commits or a bug was to be fixed, at what was fixed and at anything the fixes broke. The code isn't read against the page again, and nobody checks whether those findings were fixed. The outside models don't look again, because every look costs money there.
 
 ## What's left
 

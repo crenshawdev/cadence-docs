@@ -28,9 +28,11 @@ It stops after three failed attempts at the same check. It also stops when a pac
 
 ## Review and check
 
-`skills/cad-verifier-contract/SKILL.md`, `skills/cad-reviewer-contract/SKILL.md`
+`skills/cad-verifier-contract/SKILL.md`, `skills/cad-reviewer-contract/SKILL.md`, `cadence-core/references/how-to-write-the-code.md`
 
 The plan and the code go through the same steps. Reviewers look. Another agent tries to prove each finding wrong, and one that can't be settled holds. What holds up is fixed once without asking you, and what's still wrong after that is yours to rule on, one thing at a time. A loop that runs until two models agree mostly buys agreement.
+
+The code is also read once against the page on how to write code, by a reviewer that does nothing else. Code that works can still cost whoever changes it next, and a look for bugs doesn't raise that. What holds up goes to the builder with the rest, and nobody checks whether it was fixed.
 
 The code also gets a check of each acceptance criterion, by running it or looking at it. A criterion passes when the agent has seen it hold. Code merges the item only when the check was made on exactly the commits and criteria being merged.
 

@@ -59,7 +59,7 @@ The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config --
 
 ## 3. Who starts what
 
-![/cad-next starts a planner for the plan, a plan checker and a reviewer to look at it, an executor to build it, and a reviewer and a verifier to look at what was built. Outside models you turned on review beside Claude's reviewer.](figures/spawn-map.svg)
+![/cad-next starts a planner for the plan, a plan checker and a reviewer to look at it, an executor to build it, and two reviewers and a verifier to look at what was built. Outside models you turned on review beside Claude's reviewer.](figures/spawn-map.svg)
 
 *Five roles in twenty-five files. The instructions for a role are written once, and every file of that role loads them.*
 
