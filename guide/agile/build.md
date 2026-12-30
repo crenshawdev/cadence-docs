@@ -8,6 +8,26 @@ Pick a ready story or bug and Cadence plans it, asks you about what the plan had
 
 One run takes one item all the way. A story you've just refined goes straight on. After an epic is broken into stories you're asked which one to start, and "None for now" ends the run.
 
+## The design
+
+When an item needs a new class, or a change in what a class holds, what you can ask of it or how that can end, the planner writes a design before any tasks. It has the problem, how it can end, the solution with a class diagram that marks what's new and changed, and what you notice. When the item needs none of those, the tasks are written right away.
+
+The design opens in a window of its own. The panel asks its open questions, each with what Claude picked, why, the downside and the sentence of the design that has the pick. After them it asks "Is this how you'd do it?".
+
+- Say yes and take every pick, and the design is agreed as you saw it. The planner writes the tasks from it.
+- Say yes with another answer to one of the questions, and the planner puts it in the text. You see the design again.
+- Say no, or type your own words, and the design changes and you see it again, as often as you like.
+
+What you've answered is in the text, so it isn't asked again.
+
+Closing the panel saves no answer, and `/cadence:cad-next 12` shows the design and asks again. When the window can't open, the run stops and says why. The design is still saved, and the next `/cadence:cad-next 12` shows it.
+
+On your phone you get the design's text in the chat, without the diagram and with a line that says where it is. The window opens on your computer too, and when it can't, the run on your phone stops as well. In a `claude -p` run or another session without the panel you get the same text, and no window opens.
+
+A design that turns out wrong, while it's planned or built, comes back to you with the reason. The plan and its tasks go, and what's committed stays on the item's branch.
+
+With designs turned off in setup, there's no design to see. The planner writes the tasks right away, and a builder that can't go on always asks you.
+
 ## The plan
 
 The planner reads the code on the epic's branch and writes the tasks. Each says what has to become true, in which files, which existing code to use and how to tell that it's done. When the story is too big for one plan, Claude splits it and shows you the parts, as in refinement. Say yes and the first part is planned. Say no to the first part and the run ends, and the next one plans the story as one.
@@ -33,6 +53,8 @@ One agent builds the tasks in order, one commit for each in every repository it 
 Then it runs the project's whole test suite: `workflow.test_command` from your own config, or else the project's own test script. With tests turned off in setup, it writes none, and an existing suite still runs.
 
 When it can't go on, you're asked about that one thing: what Claude would do and the downside. Take that or say what to do instead. You can also leave the task or the fix it's stuck on. At a clash, or with uncommitted changes that aren't its own, you can stop there instead, and everything stays as it is.
+
+The design is the exception. When the builder finds that the design itself can't work, you aren't asked that way. The item goes back to the planner, and you see the changed design with what was wrong.
 
 ## Stopping and going on
 

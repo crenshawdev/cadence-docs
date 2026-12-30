@@ -23,8 +23,8 @@ Once a model is turned on, its reviews run when their gate says so. You aren't a
 
 | When | What it's sent |
 |---|---|
-| `/cadence:cad-next` reviews a plan | The item's title, description and criteria, and the plan's tasks and choices. |
-| `/cadence:cad-next` reviews a build | The same item, the tasks, and the diff of everything built for it, in the repositories inside the project too. |
+| `/cadence:cad-next` reviews a plan | The item's title, description and criteria, the agreed design when there is one, and the plan's tasks and choices. |
+| `/cadence:cad-next` reviews a build | The same item, the agreed design when there is one, the tasks, and the diff of everything built for it, in the repositories inside the project too. |
 | `/cadence:cad-plan-review` | The whole plan, the project note and requirements when they're saved, and the sources the plan names. |
 | A task or a debug fix is reviewed | The complete diff of the commits under review, with file names, removed lines and context. A risk review sends the whole range, not only the lines that matched. |
 | A fix is reviewed again | The diff of the fix, or the changed plan, with the findings it was for. |
@@ -101,6 +101,7 @@ Cadence writes here, outside your repository's files:
 
 - The database, `cadence.db`, in `~/.claude/cadence/` or the folder `database.folder` names. It holds every project's records.
 - `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting, yours or a project's, and when the first command in a project converts its old `.planning/config.json` into a section of it.
+- `designs/item-12.md` in `~/.claude/cadence/`, the copy of a started item's design that its window reads. It's deleted when the item is finished.
 - `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.
 - The repository's own Git config: your name and email when setup asked for them, and `cadence.releaseBranch`.
@@ -111,7 +112,7 @@ It also reads the plugin's own files, your key file during a provider call, and 
 
 ## Shell commands
 
-`/cadence:cad-next` and `/cadence:cad-backlog` run Cadence's own program. It runs `git` to read the repositories, make and switch branches and merge, `claude agents --json` to see whether another session is busy in the project, and `node` for the outside reviews and to choose each agent's model. Claude Code's permission check doesn't see those.
+`/cadence:cad-next` and `/cadence:cad-backlog` run Cadence's own program. It runs `git` to read the repositories, make and switch branches and merge, `claude agents --json` to see whether another session is busy in the project, `node` for the outside reviews and to choose each agent's model, and itself again for the window that shows a design. Claude Code's permission check doesn't see those.
 
 No Cadence command pre-approves `Bash`, so each shell command goes through Claude Code's permission check, and your rules decide whether it asks. Claude Code sees the command Cadence runs, such as one of its scripts, and not each command that script runs inside. What they run:
 

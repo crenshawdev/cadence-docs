@@ -4,7 +4,7 @@
 
 Run `/clear` between commands. Each command reads the records and Git back in, so a cleared window loses nothing, and a conversation carried from one command to the next costs tokens on every turn. The report at the end of a step says when it's safe.
 
-Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The first run asks for what the project needs: which models review, where the repository is hosted, and whether Cadence should write tests. Anything it can work out by itself it doesn't ask. Then it asks what the epic is called, what it should achieve, whether it's a catch-all and whether it's part of an initiative.
+Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The first run asks for what the project needs: which models review, where the repository is hosted, whether Cadence should write tests and whether you want to see designs. Anything it can work out by itself it doesn't ask. Then it asks what the epic is called, what it should achieve, whether it's a catch-all and whether it's part of an initiative.
 
 With the epic saved, `/cad-backlog add --story Print the result as JSON` puts work in it, one line for each item.
 
@@ -20,7 +20,7 @@ With the epic saved, `/cad-backlog add --story Print the result as JSON` puts wo
 
 **Refinement.** The first pick from an epic asks which branch the epic's work goes on, and Cadence switches to it. Claude reads the code the item touches, asks what it can't find out, and drafts the stories: what each delivers and how you'd check it. You answer each story with a yes, a no or what to change. Only the ones you said yes to are saved.
 
-**The build.** The planner writes the tasks. You're asked about whatever the story and the code don't settle, such as which format the output takes. Then the item is built on a branch of its own, `cadence/1`, reviewed and checked against what you approved, and merged into the epic's branch. When something is still wrong after one round of fixes, you're asked about it.
+**The build.** When the story needs a new class or changes what one does, you first see the design in a window and say whether it's how you'd do it. The planner writes the tasks. You're asked about whatever the story and the code don't settle, such as which format the output takes. Then the item is built on a branch of its own, `cadence/1`, reviewed and checked against what you approved, and merged into the epic's branch. When something is still wrong after one round of fixes, you're asked about it.
 
 **The release.** `/cad-release` releases the branch you're on and publishes it by itself. It asks for the version, merges the finished items into main, tags them and pushes both. Where main only takes a request, it opens one, waits for the checks and merges it, which works on GitHub only for now. `/cad-land` publishes everything else.
 

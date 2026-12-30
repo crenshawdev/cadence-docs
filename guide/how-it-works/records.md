@@ -20,7 +20,7 @@ No record is committed, so a branch or a clone doesn't carry them. Backing up th
 | Requirements | The open requirements. |
 | Backlog | The one ordered backlog and its items. |
 | Epics | An epic's record. |
-| Items | What each one says, its acceptance criteria, its tasks, the version it shipped in and, while it's started, what's left to settle. |
+| Items | What each one says, its acceptance criteria, its tasks, the version it shipped in and, while it's started, its design and what's left to settle. |
 | Landings | A landing in progress, and what each run of its test command printed. |
 | Reviews | Each review's findings, the ruling on each and its write-up. |
 | Answers to findings | The findings you said no to, and the ones filed as issues. |
@@ -32,6 +32,7 @@ Add to the backlog and order it through `/cadence:cad-backlog`. The [agile secti
 ## What is still a file
 
 - Your settings, in `~/.claude/cadence/config.json`.
+- A started item's design, in `~/.claude/cadence/designs/item-12.md`. The database has the design, and this copy is only there for the window. It goes when the item is finished.
 - The testing policy, in `.github/cadence/coverage-policy.json`, which you commit.
 - `.planning/records/state.json`, which says that the project is on the agile path.
 - The archives. A project that an earlier Cadence moved to the agile path has its old files in `.planning/_archive-old-path/` or `.planning/agile/_archive-4.5/`.

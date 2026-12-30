@@ -56,7 +56,7 @@ The type and the epic are saved at once. For the title, the description or the a
 
 An acceptance criterion that stays word for word the same keeps whether it's been met. A changed one counts as not met.
 
-New text for the description or the criteria of a planned item deletes its tasks and your rulings on its plan, and the question says so. The next `/cadence:cad-next` plans it again from the code on its branch. A new title, type or epic leaves the plan alone. While the item is being built, its text can't be changed.
+New text for the description or the criteria of a planned item deletes its design, its tasks and your rulings on its plan, and the question says so. The next `/cadence:cad-next` plans it again from the code on its branch. A new title, type or epic leaves the plan alone. While the item is being built, its text can't be changed.
 
 ## Pick what to start and refine it
 

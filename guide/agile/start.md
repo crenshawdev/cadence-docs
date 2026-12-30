@@ -18,6 +18,7 @@ The first run asks what the project needs, once:
 - **Code host.** GitHub, GitLab, Forgejo or none. It's asked only when the repository's address doesn't say GitHub or GitLab. Forgejo also needs the address you browse to.
 - **Git name and email,** when Git doesn't have them. They're saved in this repository's Git config.
 - **Tests.** Whether Cadence should write tests.
+- **Designs.** Whether you want to see the design before anything is built. An item with a design waits for your yes before its tasks are written.
 
 An answer that can't be used is asked for again, with the reason. The answers are saved when you press Done, before the questions about the epic.
 

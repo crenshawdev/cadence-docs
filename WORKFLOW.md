@@ -13,7 +13,7 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 | [Start](guide/agile/start.md) | `/cad-agile` | The branch you're on. | The setup questions in a new project, then the epic's. A yes before new text is saved. |
 | [The backlog](guide/agile/backlog.md) | `/cad-backlog` | The branch you're on. | What you left out when you add an item. A yes before an item is dropped or new text is saved. |
 | [Refinement](guide/agile/backlog.md) | `/cad-next` | The epic's branch. | What to start, the epic's branch the first time, and a yes for each drafted story. |
-| [Plan and build](guide/agile/build.md) | `/cad-next` | The epic's branch, then the item's. | Every choice the plan leaves open, and whatever the builder is stuck on. |
+| [Plan and build](guide/agile/build.md) | `/cad-next` | The epic's branch, then the item's. | Whether the design is how you'd do it, every choice the plan leaves open, and whatever the builder is stuck on. |
 | [Review, check and merge](guide/agile/review.md) | `/cad-next` | The item's branch, then the epic's. | Only what's still wrong after one round of fixes. |
 | [The release](guide/agile/release.md) | `/cad-release` | The branch you release, then the main one. | The version, and a yes before a failed check is fixed. |
 | [Publishing](guide/working/publish.md) | `/cad-land` | The branch you want to publish. | How to publish. And always before a tag is pushed. |
