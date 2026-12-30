@@ -6,6 +6,8 @@ What was built is reviewed and checked before it reaches the epic's branch. This
 
 Claude's reviewer looks for bugs in everything on the item's branch, and so do the outside models you turned on. A second reviewer reads the same code against one page on how to write code, `cadence-core/references/how-to-write-the-code.md`, and raises only what will cost whoever changes it next. Another agent checks each acceptance criterion by running it or looking at it, and a criterion it can neither run nor look at isn't met. Then one more reviewer tries to prove each finding wrong.
 
+After a build, Cadence itself looks for code in the item that's also somewhere else in the project, also in code the item didn't touch, and gives what it finds to the reviewer that reads the code against the page. A few lines inside a longer function are enough. That reviewer decides which ones are real copies, and those go to the builder with the rest. Looking alike isn't enough. It happens once for each build, and not again after the fixes. Tests are left out. In Rust that includes the ones in the same file as the code, and in the other languages only whole test files. The languages are JavaScript, TypeScript, Python, Java, Kotlin, Scala, C#, Go, Rust, C, C++, PHP, Ruby, Swift and Clojure. JavaScript and TypeScript are compared with each other, and so are C and C++. Every other language is compared with itself.
+
 What holds up, every criterion that isn't met and every failing test then go to the builder once, together, without asking you. It fixes them and runs the suite again.
 
 ## The second look
