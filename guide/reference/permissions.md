@@ -101,7 +101,7 @@ Cadence writes here, outside your repository's files:
 
 - The database, `cadence.db`, in `~/.claude/cadence/` or the folder `database.folder` names. It holds every project's records.
 - `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting, yours or a project's, and when the first command in a project converts its old `.planning/config.json` into a section of it.
-- `designs/item-12.md` in `~/.claude/cadence/`, the copy of a started item's design that its window reads. It's deleted when the item is finished.
+- `designs/item-12.md` in `~/.claude/cadence/`, the copy of a started item's design that its window reads. It's deleted when the item is finished or dropped.
 - `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.
 - The repository's own Git config: your name and email when setup asked for them, and `cadence.releaseBranch`.
