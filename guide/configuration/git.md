@@ -23,7 +23,7 @@ Worktree starting points remain a separate host setting, explained under [execut
 
 **Default:** `["main", "master"]` · **Type:** list of strings · **Scope:** repository or user-global.
 
-Branches where `git.on_protected` decides about commits and merges. An empty list protects nothing.
+Branches where `git.on_protected` decides about commits and merges, and which a push asks about, in the project and in the repositories inside it. An empty list protects nothing.
 
 ### `git.on_protected`
 
@@ -43,7 +43,7 @@ The main branch: `/cadence:cad-release` merges into it, and `/cadence:cad-next` 
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. It counts only when the top of your config file and the project's section both set it to `true`; with either one unset the hook works as before. `/cadence:cad-agile` doesn't set the project's half on a new project, so set it there yourself.
+Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. It counts only when the top of your config file and the project's section both set it to `true`; with either one unset the hook works as before. The project's setting counts for pushes from the repositories inside it too. `/cadence:cad-agile` doesn't set the project's half on a new project, so set it there yourself.
 
 ### `git.release_files`
 
