@@ -14,20 +14,11 @@
 - [Review, check and merge](agile/review.md)
 - [Release](agile/release.md)
 
-# Testing
-
-- [Agree on a policy](testing/policy.md)
-- [Bound the testing effort](testing/scope.md)
-- [Coverage and supported tools](testing/coverage.md)
-- [Required CI jobs](testing/ci.md)
-- [Existing projects and migration](testing/migration.md)
-
 # Configuration
 
 - [How settings resolve](configuration/index.md)
 - [Roles and models](configuration/roles.md)
 - [Reviews](configuration/reviews.md)
-- [Testing](configuration/testing.md)
 - [Execution and parallelism](configuration/execution.md)
 - [Git and publishing](configuration/git.md)
 - [Project records](configuration/records.md)

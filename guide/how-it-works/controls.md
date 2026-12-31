@@ -7,8 +7,7 @@ Some Cadence rules are executable checks. Others are instructions the model must
 | Configuration validation | A proposed write uses known keys and allowed values. | Valid settings can still be unsuitable for the project. |
 | Plan and code review | A second reading can identify defects and unsupported assumptions. | Review is model judgment; findings need evidence and can be wrong. |
 | Automated tests | The checked behavior met the assertions in that run. | Weak assertions can pass while the requirement is wrong. |
-| Coverage gate | The measured scope meets enabled thresholds. | Percentages don't establish assertion quality or complete source selection. |
-| CI status | Required matching jobs succeeded for a specific commit. | Success says nothing about required behavior the jobs never checked. |
+| CI status | The checks a release's request waits for succeeded. | Success says nothing about required behavior the checks never looked at. |
 
 ## Git controls aren't a sandbox
 
@@ -21,7 +20,5 @@ That limit matters. The hook is a workflow control, not an operating-system secu
 ## Documentation checks also have a boundary
 
 Cadence's self-verification checks selected links between its runtime prose and code: keys, invocations, paths, role files and byte budgets. It can catch a reference to something that doesn't exist. It can't prove that a model obeyed an instruction or that a paragraph accurately explains every behavior.
-
-The [testing policy](../testing/scope.md) has the same distinction. The suite and coverage gate can execute. Deciding that a test earns its maintenance cost is still an engineering judgment, made visible in the plan and bounded by the completion rule.
 
 A check that couldn't run must remain unresolved. Describing that limitation is part of the result.

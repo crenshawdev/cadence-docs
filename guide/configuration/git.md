@@ -1,6 +1,6 @@
 # Git and publishing
 
-Branch choices and authorization are related, but they answer different questions. Choosing a forge or a release branch doesn't authorize unattended publishing.
+Branch choices and authorization are related, but they answer different questions. Choosing a release branch doesn't authorize unattended publishing.
 
 ## The publishing permission
 
@@ -20,11 +20,9 @@ An agile project runs on these branches:
 
 **Repositories inside the project.** When a project holds another repository, such as a separate `tests/` clone that the project ignores, `/cadence:cad-next` builds on the item's branch there too and merges it with the rest, when the project ignores that folder. The other commands commit there on whatever branch is checked out, never merge or tag that work, and say where the commits are.
 
-## Branch and forge choices
+## Branch choices
 
 Worktree starting points remain a separate host setting, explained under [execution](execution.md).
-
-Forge setup records the provider and the repository it should address. For Forgejo, the host is the web/API host, optionally with its port; an SSH endpoint may be different. `git.forge_repo` is repository-only because a global repository identity would point unrelated projects at the same target.
 
 ## Settings
 
@@ -73,30 +71,6 @@ After a merge, switch to the base branch, pull, and delete the merged branch her
 **Default:** `true` · **Type:** boolean · **Scope:** repository or user-global.
 
 At the start of landing, say which issues this branch's commits name and which are still open. It closes nothing.
-
-### `git.forge_provider`
-
-**Default:** `null` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"forgejo"`, `"github"`, `"gitlab"`, `null`.
-
-The forge selected at setup. `null` means it has not been answered. The configured provider is used instead of inferring it anew from the remote.
-
-### `git.forge_repo`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository only.
-
-**Format:** two or more slash-separated segments containing letters, digits, `.`, `_` or `-`. No segment may begin with `-` or equal `.` or `..`. `null` leaves it unset.
-
-The repository identity used for forge calls, such as `owner/name`; nested GitLab groups are supported. `null` means it has not been answered. Setup takes it from the remote.
-
-### `git.forge_host`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
-
-**Format:** a hostname with an optional decimal port from 1–65535 (no leading zero). Host labels contain letters, digits and internal hyphens. `null` leaves it unset.
-
-The confirmed Forgejo web/API hostname, optionally with a port. It is asked separately from the SSH remote. Leave it `null` for GitHub and GitLab.
 
 ### `git.guard_bypass`
 

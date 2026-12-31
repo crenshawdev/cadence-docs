@@ -2,8 +2,6 @@
 
 Cadence keeps each project's records in a database so another session can continue from them. These settings control which folder holds the database, and recall. [State and records](../how-it-works/records.md) says what's in it.
 
-The testing policy's committed `.github/cadence/coverage-policy.json` is separate. Cadence rewrites it whenever a testing setting changes, and CI needs it.
-
 ## Settings
 
 ### `database.folder`

@@ -30,7 +30,6 @@ Add to the backlog and order it through `/cadence:cad-backlog`. The [agile secti
 
 - Your settings, in `~/.claude/cadence/config.json`.
 - A started item's design, in `~/.claude/cadence/designs/item-12.md`. The database has the design, and this copy is only there for the window. It goes when the item is finished or dropped.
-- The testing policy, in `.github/cadence/coverage-policy.json`, which you commit.
 - `.planning/records/state.json`, which says that the project is on the agile path.
 - The archives. A project that an earlier Cadence moved to the agile path has its old files in `.planning/_archive-old-path/` or `.planning/agile/_archive-4.5/`.
 

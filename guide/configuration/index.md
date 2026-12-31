@@ -11,7 +11,6 @@ You don't need to tune every setting to start using Cadence. Setup asks about th
 | `/cadence:cad-config --roles` | Choose each role's model and effort. The first time, or with `--global`, the answers go to the top of your file and hold for every project. After that they're saved in this project's section. |
 | `/cadence:cad-config --review` | Set up outside reviewers and find their models. Add `redetect` to look for newer ones. |
 | `/cadence:cad-config --surfaces` | Revisit the project's risk surfaces. |
-| `/cadence:cad-config --testing` | Accept or adjust the testing policy. |
 | `/cadence:cad-config make reviews cheaper` | With the menu on, say what you want in a sentence. Cadence finds the settings you mean, shows each one's current value, new value and file, and writes only after you say yes. |
 | `/cadence:cad-config parallelization.enabled=false` | Set one or more settings directly. |
 
@@ -73,7 +72,6 @@ Cadence moves a project's settings out of `.planning/config.json` into its secti
 - The settings go into the section, only where leaving one out would change what's in effect. What equals your top or the default isn't copied.
 - The original is kept beside itself as `config.json.bak`, and the old file is removed. When git tracks it, the removal is left for you to commit, because Cadence's merges refuse uncommitted changes. The new section is in your own file, so before you commit that removal, tell everybody else who works on the project, and run a Cadence command in the project on your other machines. Anyone who pulls the commit before running a command has neither the old file nor a section, and their project falls back to their top and the defaults. The old file is still in git's history for one who pulled first.
 - The answer names what it dropped because Cadence no longer uses it: retired and unknown settings.
-- The testing settings go to `.github/cadence/coverage-policy.json` when that file isn't there yet, and you commit it. A policy file that's already there is never overwritten, because CI enforces it. When its values differ from the old file's, nothing is converted and the answer names both values; settle them with `/cadence:cad-config --testing`, and the next command converts.
 - Every setting answers what it answered before. If one wouldn't, nothing is converted.
 
 A conversion that can't finish leaves your files as they were, and the command goes on reading the old file. A project that's a linked worktree is left alone, since its copy belongs to its branch. So is one whose `.planning` folder is a symlink, or otherwise isn't the project's own folder, such as a link to another project's: converting it would store that project's settings under this project's name and delete its file, so its old file is read where it is. A project reached through a symlink higher up, such as a symlinked home folder, still converts. Nothing is converted when the old file or your file can't be parsed. The project's settings are in one place at a time: its section when it has one, otherwise its old file. An old file that comes back later, from a pull or a checkout, isn't read once a section exists, with one exception: a `false` in it for `git.auto_close` or `git.guard_bypass` keeps that setting off in that checkout. Nothing else in it is read, and a `true` there turns nothing on. A warning names each setting whose value in the old file differs from the one in effect, and says when a no there is keeping one off. When nothing differs, it says the file can be deleted. An old file that is there but can't be read, can't be parsed or isn't a JSON object may hold that no, so it keeps both settings off in that checkout, and the warning names it and says to repair or delete it. Only a file that isn't there counts as no old file.
@@ -88,8 +86,6 @@ A conversion that can't finish leaves your files as they were, and the command g
 |---|---|
 | `workflow.test_command`, `workflow.lint_command`, `review.key_file` | Honored only from the top of your file. `/cadence:cad-config` saves them there by itself, and a project section's value is ignored, because it would choose a command to run or a key file to read on your machine. |
 | `database.folder` | Honored only from the top of your file, so a cloned repository can't choose where your records are kept. |
-| `testing.*` | Project-only, and held in `.github/cadence/coverage-policy.json` alone, which has to be committed for CI to see it. No settings file holds a copy. |
-| `git.forge_repo` | Must be set for this repository. A global value is refused. |
 | `git.release_files` | Counts only when the project's own section (or its old file) sets it. `config.mjs set --global` refuses it, and a value at the top of your file does nothing. |
 | `git.auto_close` | Must be true at the top and in the project's section to authorize unattended landing. `/cadence:cad-config` offers to set the second one. |
 | `git.guard_bypass` | Must be explicitly true at the top and in the project's section to turn off the git-guard hook's push and commit rails. |
@@ -108,6 +104,10 @@ A config that still holds a retired setting keeps working. `set` refuses to writ
 - `gate` under `review.triggers.risk_surface`: the risk review always blocks, so there's nothing to choose.
 - `deferred` as a review gate: it runs as `blocking`, with one warning.
 - `stakes`: `/cadence:cad-config` offers to turn it into the role settings it stood for, and removes it.
+- `scope`, `strong_areas`, `required_jobs` and `coverage` with its `lines`, `branches`, `statements`, `include`, `exclude` and `commands`, under `testing`: Cadence has no testing policy anymore.
+- `forge_provider`, `forge_repo` and `forge_host` under `git`: Cadence takes the code host from the project's setup.
+
+A config file that still holds a setting that went in version 7 gets a warning from `/cadence:cad-config` and `/cadence:cad-next` until it's taken out with `config.mjs unset <key>`, with `--global` for the top of the file. Cadence leaves a project's `.github/cadence/coverage-policy.json` and the CI job built from it alone: both are the project's own and go on working.
 
 ## Inspect and change values
 
@@ -135,7 +135,6 @@ For a simple inheritance example, suppose the top of your file disables parallel
 
 - [Roles and models](roles.md)
 - [Reviews](reviews.md)
-- [Testing](testing.md)
 - [Execution and parallelism](execution.md)
 - [Git and publishing](git.md)
 - [Project records](records.md)
