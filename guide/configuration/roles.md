@@ -6,7 +6,7 @@ Choose the model and starting reasoning effort for each role. You don't need to 
 /cadence:cad-config --roles
 ```
 
-The interview explains each role before asking what it should use. The first time, its answers go to your own file and hold for every project. After that they're saved for this project only, unless you add `--global`. It ends with one more question, about which risky areas should not make a story's plan review blocking.
+The interview explains each role before asking what it should use. The first time, its answers go to your own file and hold for every project. After that they're saved for this project only, unless you add `--global`.
 
 ## How the choices resolve
 

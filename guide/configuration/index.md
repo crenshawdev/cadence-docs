@@ -6,11 +6,9 @@ You don't need to tune every setting to start using Cadence. Setup asks about th
 
 | Command | Use it for |
 |---|---|
-| `/cadence:cad-config` | With the menu on, open on six groups of settings, with what this project's section and the top of your file set. Reply with a number to list a group, or say what you want to change. With it off, the default, this opens the full walk. |
+| `/cadence:cad-config` | With the menu on, open on five groups of settings, with what this project's section and the top of your file set. Reply with a number to list a group, or say what you want to change. With it off, the default, this opens the full walk. |
 | `/cadence:cad-config --walk` | Go through the settings that have a question, up to four at a time, and stop whenever you like. Only what you change is saved. |
 | `/cadence:cad-config --roles` | Choose each role's model and effort. The first time, or with `--global`, the answers go to the top of your file and hold for every project. After that they're saved in this project's section. |
-| `/cadence:cad-config --review` | Set up outside reviewers and find their models. Add `redetect` to look for newer ones. |
-| `/cadence:cad-config --surfaces` | Revisit the project's risk surfaces. |
 | `/cadence:cad-config make reviews cheaper` | With the menu on, say what you want in a sentence. Cadence finds the settings you mean, shows each one's current value, new value and file, and writes only after you say yes. |
 | `/cadence:cad-config parallelization.enabled=false` | Set one or more settings directly. |
 
@@ -26,13 +24,13 @@ With it off, `/cadence:cad-config` opens the walk, and a sentence is answered wi
 
 ## What the menu shows
 
-`/cadence:cad-config` opens on six groups. Each line says how many settings the group holds and how many the top of your file and this project's section set. Reply with a number to list that group's settings, or with a sentence.
+`/cadence:cad-config` opens on five groups. Each line says how many settings the group holds and how many the top of your file and this project's section set. Reply with a number to list that group's settings, or with a sentence.
 
-Pick a setting and the menu shows its value in each layer (the default, the top of your file and this project's section) and which one wins. A setting that has no effect right now, such as a review tier when its gate is off, says so and why. You can still set it ahead of time. [Scope and authorization exceptions](#scope-and-authorization-exceptions) lists the settings that follow their own layer rules.
+Pick a setting and the menu shows its value in each layer (the default, the top of your file and this project's section) and which one wins. [Scope and authorization exceptions](#scope-and-authorization-exceptions) lists the settings that follow their own layer rules.
 
-Every change goes through the same preview before it's saved: the file it goes to, the value before and after, and which settings start or stop applying.
+Every change goes through the same preview before it's saved: the file it goes to, and the value before and after.
 
-A group that holds settings the menu doesn't ask about ends with an Advanced entry, and a group with none shows no such entry. Those settings show what they do instead of a question. Provider model settings in Advanced use their guided setup (`--review`) rather than being typed.
+A group that holds settings the menu doesn't ask about ends with an Advanced entry, and a group with none shows no such entry. Those settings show what they do instead of a question.
 
 ## One file, with a section for each project
 
@@ -78,7 +76,7 @@ A conversion that can't finish leaves your files as they were, and the command g
 
 ### The two-yes rule
 
-`git.guard_bypass` is on only when the top of the file and the project's section both say yes, so a repository can't turn it on for you by bringing its own file. Converting keeps that: a project's yes is kept when the top also said yes, and a yes that did nothing is left out, so a yes you add to the top later doesn't turn it on. While an old project file that says no to it is still in a checkout, that setting stays off in that checkout even when the section and the top say yes: delete the file, or change its no, to turn it on there. An outside reviewer in `review.reviewers` still has to be in the top's own list.
+`git.guard_bypass` is on only when the top of the file and the project's section both say yes, so a repository can't turn it on for you by bringing its own file. Converting keeps that: a project's yes is kept when the top also said yes, and a yes that did nothing is left out, so a yes you add to the top later doesn't turn it on. While an old project file that says no to it is still in a checkout, that setting stays off in that checkout even when the section and the top say yes: delete the file, or change its no, to turn it on there.
 
 ## Scope and authorization exceptions
 
@@ -88,7 +86,6 @@ A conversion that can't finish leaves your files as they were, and the command g
 | `database.folder` | Honored only from the top of your file, so a cloned repository can't choose where your records are kept. |
 | `git.release_files` | Counts only when the project's own section (or its old file) sets it. `config.mjs set --global` refuses it, and a value at the top of your file does nothing. |
 | `git.guard_bypass` | Must be explicitly true at the top and in the project's section to turn off the git-guard hook's push and commit rails. |
-| Outside models in `review.reviewers` | Must also be in the top's own list. Adding one there lets it review every project that lists it, and every project with no list of its own. |
 | `worktree.baseRef` | Claude Code host setting, outside the schema. Governs where subagent worktrees start. |
 
 The pages below use **repository or user-global** for ordinary settings, **repository only** for project-bound settings and **user-global only** for machine-owned settings. The checks above still apply after values have been merged.
@@ -100,7 +97,6 @@ A config that still holds a retired setting keeps working. `set` refuses to writ
 - `commit_docs` under `planning`: Cadence commits no planning record.
 - `release_branch_name` under `git`: Cadence no longer keeps a release branch name.
 - `mode` under `review`: each reviewer's findings are always checked separately.
-- `gate` under `review.triggers.risk_surface`: the risky code review is gone.
 - `stakes`: `/cadence:cad-config` offers to turn it into the role settings it stood for, and removes it.
 - `scope`, `strong_areas`, `required_jobs` and `coverage` with its `lines`, `branches`, `statements`, `include`, `exclude` and `commands`, under `testing`: Cadence has no testing policy anymore.
 - `forge_provider`, `forge_repo` and `forge_host` under `git`: Cadence takes the code host from the project's setup.
@@ -108,7 +104,8 @@ A config that still holds a retired setting keeps working. `set` refuses to writ
 - `auto_branch`, `create_tag`, `on_land_cleanup`, `issue_check` and `auto_close` under `git`: they went with the commands that landed work.
 - `backend` under `memory`: the search of old planning notes is gone.
 - `gate` under `review.triggers.plan` and `review.triggers.diff`, and `when` under `review.triggers.diff`: `/cadence:cad-next` decides when its reviews run and what happens to what they find.
-- `tier` and `effort` under `review.triggers.risk_surface`: the risky code review is gone.
+- `gate`, `tier`, `effort`, `surfaces` and `waive_routing_floor` of the risky code review, under `review.triggers`: the risky code review is gone.
+- `reviewers` under `review`, and `flagship`, `balanced` and `cheap` of each provider, under `review`: `/cadence:cad-next` uses the outside models picked when the project was set up.
 - `enabled`, `tier`, `effort` and `attempt_threshold` of the consult, under `review`: the second-model consult is gone.
 - `tier` and `effort` of the decision review, under `review`: the decision review is gone.
 

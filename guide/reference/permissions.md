@@ -6,7 +6,7 @@ Cadence sends no telemetry and keeps its records in a database on your machine. 
 
 The reviewer that ships is a Claude agent in your session. It needs no key.
 
-An outside model reviews here only when two lists name it: the one in force for the project, and the one in your own config. A repository's list can't turn one on by itself, so cloning a repo that lists `openai` changes nothing until you've added `openai` yourself. Adding it to your file lets it review every project that lists it, and every project with no list of its own. `/cadence:cad-config --review` says that before it asks.
+An outside model reviews a project only once you've picked it in the questions the project is asked at its start.
 
 | Provider | Host | Key |
 |---|---|---|
@@ -25,7 +25,7 @@ Once a model is turned on, `/cadence:cad-next` has it review each plan and each 
 |---|---|
 | `/cadence:cad-next` reviews a plan | The item's title, description and criteria, the agreed design when there is one, and the plan's tasks and choices. |
 | `/cadence:cad-next` reviews a build | The same item, the agreed design when there is one, the tasks, and the diff of everything built for it, in the repositories inside the project too. |
-| `/cadence:cad-config --review`, or setup when nobody has picked reviewers yet | Nothing from the project. The key lists the models it can use. |
+| Setup, when nobody has picked reviewers yet | Nothing from the project. The key lists the models it can use. |
 
 Every review also carries Cadence's reviewer instructions, and says which files and lines it's looking at.
 
