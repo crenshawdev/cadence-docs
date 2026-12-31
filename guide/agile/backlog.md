@@ -94,6 +94,8 @@ Only the answer is kept. When the session stops halfway, nothing was saved, not 
 
 When Claude can't find out, nothing is saved and the spike stays open. You see what it saw and what it would try next, and you're asked about that. When the spike's text changes in the meantime, you're asked again before an answer is saved. When somebody closes it, drops it or turns it into a story or a bug, the answer isn't saved and you're told why. An item that was planned or built before it became a spike can't run. Turn it back with `/cadence:cad-backlog edit <item> --story` or `--bug`.
 
+From then on Claude gets the answer when it drafts and plans the epic's other items. An item that's planned already keeps its plan.
+
 `/cadence:cad-next` with a closed spike's number shows the answer again. A closed spike is gone from the backlog and never shows up in a release. When the answer is the cause of a bug, add the fix yourself with `/cadence:cad-backlog add --bug`.
 
 ## Next
