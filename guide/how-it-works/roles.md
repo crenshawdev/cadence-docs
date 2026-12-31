@@ -8,17 +8,17 @@ The main session coordinates. Subagents do bounded jobs and return results that 
 |---|---|
 | Planner | Turn a story into an executable plan. |
 | Plan checker | Check a plan against its story when that optional pass is enabled. |
-| Executor | Implement a plan, run checks and record task commits. |
-| Reviewer | Challenge a plan, diff or decision with findings tied to evidence. |
+| Executor | Implement an item's tasks, run checks and record task commits. |
+| Reviewer | Challenge a plan or a diff with findings tied to evidence. |
 | Verifier | Check a built item against its acceptance criteria. |
 
-The planner, plan checker, executor and verifier each take one item at a time. An executor also carries out a planned `/cadence:cad-task`, and settles the clash when an item's branch can't take in its epic's by itself, or for a bug in a patch, the patch branch.
+The planner, plan checker, executor and verifier each take one item at a time. An executor also settles the clash when an item's branch can't take in its epic's by itself, or for a bug in a patch, the patch branch.
 
 These are separate contexts, not a guarantee that the judgments will be independent or correct. A fresh reviewer can miss a defect or repeat an assumption. Its findings still need grounding in the code, and behavioral claims still need evidence.
 
 ## A continuation reads the record
 
-A paused or interrupted executor doesn't need its old conversation restored. A fresh one reads the tasks and which are done from the database, with Git history establishing what was committed. An executor on a `/cadence:cad-task` plan reads the plan and its report, which it rewrites after every commit.
+A paused or interrupted executor doesn't need its old conversation restored. A fresh one reads the tasks and which are done from the database, with Git history establishing what was committed.
 
 ## Model and effort are separate choices
 

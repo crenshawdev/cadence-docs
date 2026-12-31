@@ -27,7 +27,7 @@ worth writing down.
   `@${CLAUDE_PLUGIN_ROOT}/...` line at the start of a line in that SKILL.md.
   These are the bytes the host injects **before the command's first turn**, so
   they ride every remaining turn of the run.
-- **reachable** — the eager set plus every `cadence-core/{references,templates,workflows}/<file>`
+- **reachable** — the eager set plus every `cadence-core/{references,workflows}/<file>`
   the text of the eager files names and that exists on disk. **One hop**, never
   a transitive closure. Reachable bytes are part of what the command *may* read
   at some step, not what it carries from the start: a file only the named files
@@ -85,5 +85,5 @@ and needs no re-pin.
 
 ## What this file does not carry
 
-No published run evidence. Cadence saves how each risk check and review was
+No published run evidence. Cadence saves how each review was
 settled in [its database](guide/how-it-works/records.md), with no sizes or costs.

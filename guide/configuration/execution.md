@@ -53,7 +53,7 @@ The lint command an agent runs before each commit. `null` uses the project's own
 
 **Default:** `false` · **Type:** boolean · **Scope:** repository or user-global.
 
-Turn on the `/cadence:cad-config` menu. With it on, no arguments opens six groups of settings, and you can pick a setting by number or say what you want to change in a sentence. With it off, no arguments opens the walk, and a sentence is answered with the command that turns this on. `--walk`, `key=value` and the guided flags work either way.
+Turn on the `/cadence:cad-config` menu. With it on, no arguments opens five groups of settings, and you can pick a setting by number or say what you want to change in a sentence. With it off, no arguments opens the walk, and a sentence is answered with the command that turns this on. `--walk`, `key=value` and `--roles` work either way.
 
 ### `parallelization.enabled`
 

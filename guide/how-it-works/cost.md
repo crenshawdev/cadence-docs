@@ -2,7 +2,7 @@
 
 The useful question is what it costs to finish the work with enough confidence to keep it. A cheap dispatch that creates a day of rework wasn't cheap.
 
-Cadence gives you separate choices for role models, effort, review gates and external providers. Start with the work the role has to do, then use Claude Code's own session logs to see where the spend went.
+Cadence gives you separate choices for role models, effort and external providers. Start with the work the role has to do, then use Claude Code's own session logs to see where the spend went.
 
 ## Read an actual run
 

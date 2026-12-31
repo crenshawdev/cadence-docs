@@ -32,4 +32,4 @@ When Git or a hook refuses the merge in one repository, it's undone in the other
 
 ## Next
 
-Finished items collect on the epic's branch, and the finished bugs of a patch on the patch branch. [Release](release.md) covers releasing them, which publishes the release by itself, through a request on GitHub only for now. [Finish and publish](../working/publish.md) covers everything else.
+Finished items collect on the epic's branch, and the finished bugs of a patch on the patch branch. [Release](release.md) covers releasing them, which publishes the release by itself, through a request on GitHub only for now. Any other push is your own.

@@ -21,7 +21,7 @@ The build writes `book/`, which is ignored by Git. `serve` gives you a local pre
 
 Write from the reader's task. Explain what a command does, what it changes and what the result establishes. Link to implementation details when they help; a user shouldn't need the history of an internal parser to start a project.
 
-Configuration descriptions must agree with the schema and the code that consumes the setting. A documented default isn't a promise that a workflow always takes that path: scope, authorization and overrides can change the result. `/cadence:cad-docs-verify` checks a page's claims against the code and changes nothing.
+Configuration descriptions must agree with the schema and the code that consumes the setting. A documented default isn't a promise that a workflow always takes that path: scope, authorization and overrides can change the result.
 
 ## Publishing the book
 

@@ -16,9 +16,8 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 | [Plan and build](guide/agile/build.md) | `/cad-next` | The epic's branch, or the patch branch for a bug in a patch, then the item's. | Whether the design is how you'd do it, the choices the plan leaves open, and whatever the builder is stuck on. For a rare case that puts no work and no security at risk, the planner's pick counts. |
 | [Review, check and merge](guide/agile/review.md) | `/cad-next` | The item's branch, then the epic's, or the patch branch for a bug in a patch. | Only what's still wrong after one round of fixes. |
 | [The release](guide/agile/release.md) | `/cad-release` | The branch you release, then the main one. | The version, a yes before a failed check is fixed, and after a patch whether to bring it into the working branch. |
-| [Publishing](guide/working/publish.md) | `/cad-land` | The branch you want to publish. | How to publish. And always before a tag is pushed. |
 
-All but the last use Cadence's database. A spike picked in `/cad-next` isn't planned or built: Claude says what it'll try, finds out after your yes and closes it with the answer. `/cad-release` publishes a release by itself, through a request on GitHub only for now, and `/cad-land` publishes everything else.
+They all use Cadence's database. A spike picked in `/cad-next` isn't planned or built: Claude says what it'll try, finds out after your yes and closes it with the answer. `/cad-release` publishes a release by itself, through a request on GitHub only for now, and any other push is your own.
 
 On a protected branch, Cadence asks before it commits there, unless you've set `git.on_protected` otherwise.
 
@@ -53,10 +52,6 @@ Claude Code lets a command choose an agent's model when it starts one. It doesn'
 
 The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config --roles` sets both for each role. A model name Claude Code doesn't take is dropped with a warning, and the agent runs on your session's model.
 
-![Escalation: a plan check starts at the low rung, which dispatches the cad-plan-checker file; with model.escalate_on_failure turned on, attempt two climbs to the medium rung, which is a different file, cad-plan-checker-medium.](figures/effort-ladder.svg)
-
-*With `model.escalate_on_failure` on, a second attempt runs one step above where the role starts. It's off by default, because a second attempt is usually a smaller job than the first.*
-
 ## 3. Who starts what
 
 ![/cad-next starts a planner for the plan, a plan checker and a reviewer to look at it, an executor to build it, and two reviewers and a verifier to look at what was built. Outside models you turned on review beside Claude's reviewer.](figures/spawn-map.svg)
@@ -67,16 +62,4 @@ The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config --
 
 ## 4. Reviews
 
-`/cad-next` reviews every plan and every build, whatever the gates say. These are the other commands' reviews:
-
-| Review | When | What it reads | Gate when you haven't set one |
-|---|---|---|---|
-| `plan` | `/cad-plan-review` | the plan, against what it was made from | `advisory`, or `blocking` when the plan touches a risky area |
-| `diff` | after a task | the commits | `off` |
-| `risk_surface` | after a task or a debug fix that touches a risky area | the commits | always `blocking` |
-
-`advisory` saves the findings as they were raised. `blocking` and `adjudicated` check each one against the code first. Under `blocking` the serious ones are fixed, or overridden by you with a reason. Under `adjudicated` you decide about each. [Review findings](guide/working/reviews.md) goes further, and [Reviews](guide/configuration/reviews.md) has the settings.
-
-## 5. Asking a second model
-
-When `/cad-debug` is stuck, it can offer to ask an outside model for ideas. That's off until you set `review.consult.enabled`, it asks every time, and it needs a model your own config turns on. What comes back is ideas to check. Claude isn't offered as its own second opinion.
+`/cad-next` reviews every plan and every build, and nothing turns that off. [Review, check and merge](guide/agile/review.md) goes further, and [Reviews](guide/configuration/reviews.md) has the settings.

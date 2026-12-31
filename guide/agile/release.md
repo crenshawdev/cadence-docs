@@ -72,4 +72,4 @@ With two working branches that clash, you're asked about the first. The other st
 
 ## Next
 
-A bug in the backlog that can't wait goes out as a [patch release](#patch-releases). [Finish and publish](../working/publish.md) covers everything that isn't a release.
+A bug in the backlog that can't wait goes out as a [patch release](#patch-releases). Any push that isn't a release is your own.
