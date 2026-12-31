@@ -31,7 +31,7 @@ On a protected branch, Cadence asks before it commits there, unless you've set `
 | An outside model doesn't answer | Names it and goes on. |
 | The agent is cut off | The next run goes on from the first task that isn't done. |
 | The builder can't go on | Asks you about that one thing. |
-| A test still fails, a criterion isn't met or a finding stands after the fixes | Asks you, one thing at a time. A criterion can't be left. A rare finding from a later look is dropped without asking. |
+| A test still fails, a criterion isn't met or a finding stands after the fixes | Asks you, one thing at a time. A criterion can't be left. A rare finding from a later look is dropped without asking, with the same exceptions as above. |
 | The epic's branch moved on, or the patch branch for a bug in a patch | Merges it into the item's branch first. The builder settles a clash. |
 | Git or a hook refuses the merge | Undoes it everywhere and shows what Git said. |
 
