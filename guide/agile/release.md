@@ -10,7 +10,7 @@ You run it when you decide to. `/cadence:cad-next` never starts a release. Typed
 
 ## What ships
 
-On an epic's branch, the finished items of the epics that work on it, without the bugs that go in a patch. On a patch branch, the finished bugs that go in that patch. Neither ships what has shipped before. A repository inside the project, such as `tests/`, isn't released with it, and the question names it.
+On an epic's branch, the finished items of the epics that work on it, without the spikes and the bugs that go in a patch. On a patch branch, the finished bugs that go in that patch. Neither ships what has shipped before. A repository inside the project, such as `tests/`, isn't released with it, and the question names it.
 
 ## Before it starts
 
