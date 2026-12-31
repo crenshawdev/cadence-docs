@@ -18,7 +18,7 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 | [The release](guide/agile/release.md) | `/cad-release` | The branch you release, then the main one. | The version, a yes before a failed check is fixed, and after a patch whether to bring it into the working branch. |
 | [Publishing](guide/working/publish.md) | `/cad-land` | The branch you want to publish. | How to publish. And always before a tag is pushed. |
 
-All but the last use Cadence's database. A spike can't run yet. `/cad-release` publishes a release by itself, through a request on GitHub only for now, and `/cad-land` publishes everything else.
+All but the last use Cadence's database. A spike picked in `/cad-next` isn't planned or built: Claude says what it'll try, finds out after your yes and closes it with the answer. `/cad-release` publishes a release by itself, through a request on GitHub only for now, and `/cad-land` publishes everything else.
 
 On a protected branch, Cadence asks before it commits there, unless you've set `git.on_protected` otherwise.
 

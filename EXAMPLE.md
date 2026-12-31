@@ -8,7 +8,7 @@ Say you're starting a small CLI tool. You run `/cad-agile` in its folder. The fi
 
 With the epic saved, `/cad-backlog add --story Print the result as JSON` puts work in it, one line for each item.
 
-`/cad-next` reads what those two commands save. It shows what you can start, gets what you pick refined and builds it. A spike can't run yet.
+`/cad-next` reads what those two commands save. It shows what you can start, gets what you pick refined and builds it. A spike is a question, so nothing gets built for it: Claude finds the answer, and the item is closed with it.
 
 ```
 /cad-agile         # add the epic

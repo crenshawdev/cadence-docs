@@ -80,7 +80,7 @@ Everywhere else it asks only when there's more than one possible answer. A quest
 
 Plans, results and decisions are records in a database on your machine, and only scripts save them. A refused call saves nothing. A new session reads them instead of relying on a conversation, which is why you can run `/clear` between steps. Git holds the code and its history, and no record is committed. [State and records](guide/how-it-works/records.md) says where the database is.
 
-`/cad-next` shows what you can start, as code reads it from the database, and you pick. A spike can't run yet. What you've said yes to is saved, so a run that stops partway loses none of it.
+`/cad-next` shows what you can start, as code reads it from the database, and you pick. What you've said yes to is saved, so a run that stops partway loses none of it. A spike is the exception: only its answer is saved, so one that stops partway starts over.
 
 ## Git
 

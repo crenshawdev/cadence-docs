@@ -20,7 +20,7 @@ No record is committed, so a branch or a clone doesn't carry them. Backing up th
 | Requirements | The open requirements. |
 | Backlog | The one ordered backlog and its items. |
 | Epics | An epic's record. |
-| Items | What each one says, its acceptance criteria, its tasks, the version it shipped in and, while it's started, its design and what's left to settle. |
+| Items | What each one says, its acceptance criteria, its tasks, the version it shipped in, the answer to a spike and, while it's started, its design and what's left to settle. |
 | Landings | A landing in progress, and what each run of its test command printed. |
 | Reviews | Each review's findings, the ruling on each and its write-up. |
 | Answers to findings | The findings you said no to, and the ones filed as issues. |

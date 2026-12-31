@@ -68,7 +68,7 @@ New text for the description or the criteria of a planned item deletes its desig
 
 `/cadence:cad-next` shows what you can start: the backlog in your order, with `✓` on what's ready and `▶` on what's started, and below it the open epics that have no stories yet. An item is ready once it has an acceptance criterion, and a spike always counts as ready. The top one is recommended, because it's first in your backlog. With one item started, `/cadence:cad-next` carries on with it, and with two or more the highest of those is recommended. In the terminal this opens the backlog's window, where `c` starts the selected line and the other keys work as above. Elsewhere the list is printed.
 
-Pick an item that isn't ready, or an epic with no stories, and Claude drafts it. Pick a ready story or bug and it's [planned and built](build.md). Anything else says why it can't start. A spike can't run yet. An epic that has stories names its open ones, and a catch-all takes its items one at a time with `/cadence:cad-backlog add`.
+Pick an item that isn't ready, or an epic with no stories, and Claude drafts it. Pick a ready story or bug and it's [planned and built](build.md). Pick a spike and Claude [finds the answer](#run-a-spike). Anything else says why it can't start. An epic that has stories names its open ones, and a catch-all takes its items one at a time with `/cadence:cad-backlog add`.
 
 Picking a bug asks first whether it goes in this release or in a patch release, once for each bug. "This release" builds it on its epic's branch with everything else. "A patch release" builds it on a patch branch off your main branch, so it can [go out on its own](release.md#patch-releases). The first bug for a patch asks what that branch should be called, which can't be a name an earlier patch had or an open epic's branch, and the next ones go onto it until it's released. The answer stays with the bug. To change it, drop the bug and add it again. A bug that's already being planned or built isn't asked about.
 
@@ -79,6 +79,22 @@ The first time you pick something from an epic, Cadence asks which branch the ep
 Claude reads the code and asks only what the epic, your words and the code don't answer. Then you see each story in full: its title, description and acceptance criteria. Work too big for one story is split. Say yes to save a story, no to leave it out, or say what to change and you see it again. Nothing is saved until every story has an answer.
 
 The first part of a split item keeps its number, place and type, and the others come right after it. An epic's stories go to the bottom of the backlog, in the order they have to be built.
+
+## Run a spike
+
+A spike is a question on your backlog. It skips refinement and is never planned or built, so it also runs in a folder without a Git repository. Pick one like any other item. In a repository you're put on the epic's branch first.
+
+Claude reads the question, the epic and the code, and shows what it'll try: what comes first, what each outcome would tell you and when it gives up. You're asked "Should Claude try this?":
+
+- **Yes.** Claude finds out in your session. The answer is saved with the item, the item is closed and you read the whole answer.
+- **No.** Nothing is saved, and the spike stays where it was in your backlog.
+- **Your own words.** Claude writes what it'll try again, and you're asked again.
+
+Only the answer is kept. When the session stops halfway, nothing was saved, not even your yes. Claude is told to leave the project as it was, but Cadence doesn't check that. A file left changed has to be committed or stashed before you can pick anything, and Cadence says nothing about a new one.
+
+When Claude can't find out, nothing is saved and the spike stays open. You see what it saw and what it would try next, and you're asked about that. When the spike's text changes in the meantime, you're asked again before an answer is saved. When somebody closes it, drops it or turns it into a story or a bug, the answer isn't saved and you're told why. An item that was planned or built before it became a spike can't run. Turn it back with `/cadence:cad-backlog edit <item> --story` or `--bug`.
+
+`/cadence:cad-next` with a closed spike's number shows the answer again. A closed spike is gone from the backlog and never shows up in a release. When the answer is the cause of a bug, add the fix yourself with `/cadence:cad-backlog add --bug`.
 
 ## Next
 
