@@ -22,6 +22,7 @@ The build writes `book/`, which is ignored by Git. `serve` gives you a local pre
 Write from the reader's task. Explain what a command does, what it changes and what the result establishes. Link to implementation details when they help; a user shouldn't need the history of an internal parser to start a project.
 
 Configuration descriptions must agree with the schema and the code that consumes the setting. A documented default isn't a promise that a workflow always takes that path: scope, authorization and overrides can change the result.
+
 ## Publishing the book
 
 The book is built and published from the plugin repository. Its documentation workflow clones this repository at the commit `.github/docs-pin` names, so a merged change here reaches the site when that pin moves on the plugin repository's `main`. The workflow builds pull requests that move the pin or change the workflow itself. Its deployment job is restricted to `main`; it can run after a push there or a manual dispatch on that branch. It uploads only the generated book.

@@ -8,7 +8,7 @@ The main session coordinates. Subagents do bounded jobs and return results that 
 |---|---|
 | Planner | Turn a story into an executable plan. |
 | Plan checker | Check a plan against its story when that optional pass is enabled. |
-| Executor | Implement a plan, run checks and record task commits. |
+| Executor | Implement an item's tasks, run checks and record task commits. |
 | Reviewer | Challenge a plan or a diff with findings tied to evidence. |
 | Verifier | Check a built item against its acceptance criteria. |
 
@@ -19,6 +19,7 @@ These are separate contexts, not a guarantee that the judgments will be independ
 ## A continuation reads the record
 
 A paused or interrupted executor doesn't need its old conversation restored. A fresh one reads the tasks and which are done from the database, with Git history establishing what was committed.
+
 ## Model and effort are separate choices
 
 Each role has a model setting and a starting effort setting. In Cadence's dispatch design, model selection is passed with the dispatch; effort comes from the selected agent file's frontmatter. The files share a role contract so a different effort level doesn't introduce a different set of instructions.

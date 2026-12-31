@@ -28,6 +28,7 @@ Once a model is turned on, `/cadence:cad-next` has it review each plan and each 
 | `/cadence:cad-config --review`, or setup when nobody has picked reviewers yet | Nothing from the project. The key lists the models it can use. |
 
 Every review also carries Cadence's reviewer instructions, and says which files and lines it's looking at.
+
 ### What is taken out first, and what isn't
 
 Cadence removes credentials it can recognize by their shape before anything is sent:
@@ -109,6 +110,7 @@ No Cadence command pre-approves `Bash`, so each shell command goes through Claud
 - For a spike you said yes to, whatever Claude runs to find the answer. It picks the commands, and they can run your project's code.
 
 To stop the prompts, add rules for the commands you trust with `/permissions`.
+
 ## Privacy
 
 No telemetry and no analytics. Planning records stay in the database on your machine. No record is committed, so pushing your repository doesn't send them. Records an earlier Cadence committed are still in your repository's history, and pushing that history sends them. Commands that build, test or install your project can use the network. Cadence runs inside Claude Code, so what your session sees goes wherever Claude Code sends it, under the host's policy and not this plugin's.
