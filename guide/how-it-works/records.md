@@ -30,13 +30,5 @@ Add to the backlog and order it through `/cadence:cad-backlog`. The [agile secti
 
 - Your settings, in `~/.claude/cadence/config.json`.
 - A started item's design, in `~/.claude/cadence/designs/item-12.md`. The database has the design, and this copy is only there for the window. It goes when the item is finished or dropped.
-- `.planning/records/state.json`, which says that the project is on the agile path.
-- The archives. A project that an earlier Cadence moved to the agile path has its old files in `.planning/_archive-old-path/` or `.planning/agile/_archive-4.5/`.
 
-The open release's branch is in the repository's own Git config, as `cadence.releaseBranch`.
-
-## How a review survives a stop
-
-A review that has to be settled is saved before anything is fixed or asked. It's kept under the commits or the plan it read. Once the serious findings are fixed or overridden, the ruling on each finding is saved with it. If a run stops in between, the next one finds the review unsettled and goes on from there. It doesn't pay for the review twice.
-
-See [project-record settings](../configuration/records.md) for the database folder and recall, and [permissions and data](../reference/permissions.md) for where information is read or written.
+See [project-record settings](../configuration/records.md) for the database folder, and [permissions and data](../reference/permissions.md) for where information is read or written.

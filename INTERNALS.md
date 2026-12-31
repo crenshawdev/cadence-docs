@@ -82,19 +82,11 @@ The scripts that make a decision mostly split in two. The decision is a pure fun
 
 That split is why the invariants hold. The judgment that is easy to get wrong is the part that never touches the disk and is tested to death, and the part that touches the disk is too small to hide a bug in. Prose keeps the judgment, the scripts keep the invariants, and the scripts are boring on purpose.
 
-Records are read and saved through `cadence-core/bin/lib/record-store.mjs`, by kind and ID. It runs the storage program, which is the only thing that opens the database, and `self-verify` fails a script that names a record file itself, apart from the code that moves older projects over.
+Records are read and saved by the program in `database/`, which is the only thing that opens the database.
 
-A script that writes a file under `.planning/` does it through `cadence-core/bin/lib/planning-store.mjs`, and that module defines the records folder's name and the helpers that build paths into it, though some scripts spell the name in their own paths too.
+A script that writes a file under `.planning/` does it through `cadence-core/bin/lib/planning-store.mjs`.
 
-Before a `planning.mjs` call reaches its handler, `cadence-core/bin/planning/project-gate.mjs` judges whether the call may run on this project, and a refusal names the reason and the next step.
-
-Read the code: the `*-decision.mjs` cores under `cadence-core/bin/lib` and their tests (`issue-decision.test.mjs`, `forge-decision.test.mjs`, `filing-decision.test.mjs`), which are in the cadence-tests repository (https://github.com/crenshawdev/cadence-tests), mounted at tests/.
-
-## A plan's file list
-
-A story has a list of files, and that list is what keeps two stories from editing the same file at once. It starts as refinement's estimate. Saving a plan adds every path the plan names, from the `files:` list at its top and from each task, in the same write as the plan. During the build the executor can add one more with `planning.mjs lease-check --add`, and says why in its report. That's refused only when another story being built has the file, or when the file is in a repository that a worktree doesn't hold.
-
-The `files:` list is read by a small parser of its own, `readFrontmatterList` in `cadence-core/bin/lib/planning-files.mjs`. It takes a list in brackets on one line, one path on one line, or a path on each line after a dash. An unquoted `#` starts a comment, so a path that holds one needs quotes. Anything else is reported and never guessed at. `main_tree: true` beside it keeps the story out of a worktree.
+Read the code: pure cores such as `cadence-core/bin/lib/git-segments.mjs` and `cadence-core/bin/lib/protected-branches.mjs`, and their tests (`git-segments.test.mjs`, `protected-branches.test.mjs`), which are in the cadence-tests repository (https://github.com/crenshawdev/cadence-tests), mounted at tests/.
 
 ## What a command carries
 

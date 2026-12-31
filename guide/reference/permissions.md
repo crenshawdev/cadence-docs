@@ -91,7 +91,7 @@ Cadence writes here, outside your repository's files:
 - `designs/item-12.md` in `~/.claude/cadence/`, the copy of a started item's design that its window reads. It's deleted when the item is finished or dropped.
 - `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.
-- The repository's own Git config: your name and email when setup asked for them, and `cadence.releaseBranch`.
+- The repository's own Git config: your name and email, when setup asked for them.
 - Scratch folders each run makes for itself with `mktemp -d`, in your temp folder, with copies of plans, diffs, prompts, reports and test output. Your system clears them.
 - The file `HEADROOM_CLEAR_POINT` names, when the Headroom plugin asks for it.
 
