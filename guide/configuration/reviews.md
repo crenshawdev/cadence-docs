@@ -40,8 +40,6 @@ How long a request to an outside model may go without an answer, in milliseconds
 
 The most an outside model is sent, estimated as characters divided by four. A request over it is refused before anything is sent, never cut short.
 
-The twelve model settings below are filled in by `--review`. A model name is one part, or two around a single `/`, up to 128 characters: letters, digits, `.`, `_`, `:` and `-`, with each part starting with a letter or digit.
-
 ### `review.triggers.plan.tier`
 
 **Default:** `"cheap"` · **Type:** enum · **Scope:** repository or user-global.
