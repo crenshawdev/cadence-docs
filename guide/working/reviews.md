@@ -4,7 +4,7 @@ A review is a second opinion about a particular plan, change or decision. What i
 
 ## When reviews run
 
-`/cadence:cad-next` reviews every plan and every build whatever the gates say, and you don't see its findings unless something is left after the fixes. [Review, check and merge](../agile/review.md) describes that. The rest of this page is about the other commands.
+`/cadence:cad-next` reviews every plan and every build whatever the gates say, and you don't see its findings unless something is left after the fixes. Once the item is finished you also see the ones that were dropped, each as "Dropped, because it would hardly ever happen: ...". [Review, check and merge](../agile/review.md) describes that. The rest of this page is about the other commands.
 
 | Review | What it reads | When you haven't set a gate |
 |---|---|---|

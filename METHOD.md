@@ -12,7 +12,7 @@ A story comes with acceptance criteria, and the planner's job is tasks that meet
 
 Every task says what has to become true, in which files, which existing code to use and how to tell that it's done. No check needs a person.
 
-Anything the story and the code don't settle is a choice, and it's yours. The plan checker adds the ones the planner left out. Code refuses to save the tasks, and so to build, while a choice has no ruling.
+Anything the story and the code don't settle is a choice, and it's yours, unless it's about a rare case. There the planner's pick counts, when there is one and it isn't about losing work or security. The plan checker adds the choices the planner left out. Code refuses to save the tasks, and so to build, while a choice that's yours has no ruling.
 
 ## Building
 
@@ -30,11 +30,11 @@ It stops after three failed attempts at the same check. It also stops when a pac
 
 `skills/cad-verifier-contract/SKILL.md`, `skills/cad-reviewer-contract/SKILL.md`, `cadence-core/references/how-to-write-the-code.md`
 
-The plan and the code go through the same steps. Reviewers look. Another agent tries to prove each finding wrong, and one that can't be settled holds. What holds up is fixed once without asking you, and what's still wrong after that is yours to rule on, one thing at a time. A loop that runs until two models agree mostly buys agreement.
+The plan and the code go through the same steps. Reviewers look. Another agent tries to prove each finding wrong, and one that can't be settled holds. One that holds but would hardly ever happen is dropped, unless it's about losing work or security, or goes against the page on how to write code. What's left is fixed once without asking you, and what's still wrong after that is yours to rule on, one thing at a time. A loop that runs until two models agree mostly buys agreement.
 
 The code is also read once against the page on how to write code, by a reviewer that does nothing else. Code that works can still cost whoever changes it next, and a look for bugs doesn't raise that. What holds up goes to the builder with the rest, and nobody checks whether it was fixed.
 
-The code also gets a check of each acceptance criterion, by running it or looking at it. A criterion passes when the agent has seen it hold. Code merges the item only when the check was made on exactly the commits and criteria being merged.
+The code also gets a check of each acceptance criterion, by running it or looking at it. A criterion passes when the agent has seen it hold, and one that isn't met is never dropped. Code merges the item only when the check was made on exactly the commits and criteria being merged.
 
 The other commands' reviews follow the gates you set:
 

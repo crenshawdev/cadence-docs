@@ -13,7 +13,7 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 | [Start](guide/agile/start.md) | `/cad-agile` | The branch you're on. | The setup questions in a new project, then the epic's. A yes before new text is saved. |
 | [The backlog](guide/agile/backlog.md) | `/cad-backlog` | The branch you're on. | What you left out when you add an item. A yes before an item is dropped or new text is saved. |
 | [Refinement](guide/agile/backlog.md) | `/cad-next` | The epic's branch, or the patch branch for a bug in a patch. | What to start, for each bug whether it goes in a patch release, a new patch branch's name, the epic's branch the first time, and a yes for each drafted story. |
-| [Plan and build](guide/agile/build.md) | `/cad-next` | The epic's branch, or the patch branch for a bug in a patch, then the item's. | Whether the design is how you'd do it, every choice the plan leaves open, and whatever the builder is stuck on. |
+| [Plan and build](guide/agile/build.md) | `/cad-next` | The epic's branch, or the patch branch for a bug in a patch, then the item's. | Whether the design is how you'd do it, the choices the plan leaves open, and whatever the builder is stuck on. For a rare case that puts no work and no security at risk, the planner's pick counts. |
 | [Review, check and merge](guide/agile/review.md) | `/cad-next` | The item's branch, then the epic's, or the patch branch for a bug in a patch. | Only what's still wrong after one round of fixes. |
 | [The release](guide/agile/release.md) | `/cad-release` | The branch you release, then the main one. | The version, a yes before a failed check is fixed, and after a patch whether to bring it into the working branch. |
 | [Publishing](guide/working/publish.md) | `/cad-land` | The branch you want to publish. | How to publish. And always before a tag is pushed. |
@@ -27,11 +27,11 @@ On a protected branch, Cadence asks before it commits there, unless you've set `
 | What happened | What Cadence does |
 |---|---|
 | The story is too big for one plan | Splits it and shows you the parts. |
-| A finding in the plan or the code holds up | Fixes it, without asking. |
+| A finding in the plan or the code holds up | Fixes it, without asking. A rare one is dropped, unless it's about losing work or security, or goes against the page on how to write code. |
 | An outside model doesn't answer | Names it and goes on. |
 | The agent is cut off | The next run goes on from the first task that isn't done. |
 | The builder can't go on | Asks you about that one thing. |
-| A test still fails, a criterion isn't met or a finding stands after the fixes | Asks you, one thing at a time. A criterion can't be left. |
+| A test still fails, a criterion isn't met or a finding stands after the fixes | Asks you, one thing at a time. A criterion can't be left. A rare finding from a later look is dropped without asking. |
 | The epic's branch moved on, or the patch branch for a bug in a patch | Merges it into the item's branch first. The builder settles a clash. |
 | Git or a hook refuses the merge | Undoes it everywhere and shows what Git said. |
 

@@ -32,13 +32,17 @@ With designs turned off in setup, there's no design to see. The planner writes t
 
 The planner reads the code on the epic's branch, or on the patch branch for a bug that goes in a [patch](release.md#patch-releases), and writes the tasks. Each says what has to become true, in which files, which existing code to use and how to tell that it's done. When the story is too big for one plan, Claude splits it and shows you the parts, as in refinement. Say yes and the first part is planned. Say no to the first part and the run ends, and the next one plans the story as one.
 
-The plan checker and Claude's reviewer read the plan, and so do the outside models you turned on. Another reviewer then tries to prove each finding wrong. Every finding that holds up is fixed in the plan before you see a choice. An outside model that doesn't answer is named, and the review goes on without it.
+The plan checker and Claude's reviewer read the plan, and so do the outside models you turned on. Another reviewer then tries to prove each finding wrong, the plan checker's too, and says how rare its case is. An outside model that doesn't answer is named, and the review goes on without it.
+
+A finding that holds up is dropped when it would hardly ever happen in normal use. It isn't dropped when somebody would lose work, when it's about security, when it goes against the page on how to write code, or when it would leave an acceptance criterion unmet. The planner only gets what held up and wasn't dropped, and fixes it before you see a choice. Once the item is finished you see a line for each finding that was dropped: "Dropped, because it would hardly ever happen: ...".
 
 ## Your choices
 
-Whatever the story and the code don't settle is yours to rule on. The panel shows one choice at a time, with what Claude picked, why, and the downside. Take it, take another, or say what you want in your own words. The planner changes the plan to match and the plan checker reads it again. Only new choices are asked.
+Whatever the story and the code don't settle is a choice, and it's yours to rule on unless it's about a rare case. When the case would hardly ever happen in normal use, the planner's pick counts and you aren't asked, also for a choice the plan checker added. You see a line for each of those before the build: "Rare case, so the planner's pick counts: ...". You're still asked about a rare choice when it's about losing work or about security, or when there's no pick.
 
-Nothing is built until every choice has a ruling. Closing the panel loses the answers since the last Done, and `/cadence:cad-next 12` asks again. Once the last one is in, the tasks are saved, each with your rulings under it.
+The panel shows one choice at a time, with what Claude picked, why, and the downside. Take it, take another, or say what you want in your own words. The planner changes the plan to match and the plan checker reads it again. Only new choices are asked.
+
+Nothing is built until every choice you're asked about has a ruling. Closing the panel loses the answers since the last Done, and `/cadence:cad-next 12` asks again. Once the last one is in, the tasks are saved, each with your rulings and the picks that count under it. When every choice is about a rare case whose pick counts, there's nothing to ask and the build starts by itself.
 
 ## The branch
 
