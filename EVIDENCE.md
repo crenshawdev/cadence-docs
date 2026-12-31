@@ -85,5 +85,5 @@ and needs no re-pin.
 
 ## What this file does not carry
 
-No published run evidence. Cadence saves how each risk check and review was
+No published run evidence. Cadence saves how each review was
 settled in [its database](guide/how-it-works/records.md), with no sizes or costs.

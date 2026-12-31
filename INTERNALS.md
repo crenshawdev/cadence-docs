@@ -90,18 +90,6 @@ Before a `planning.mjs` call reaches its handler, `cadence-core/bin/planning/pro
 
 Read the code: the `*-decision.mjs` cores under `cadence-core/bin/lib` and their tests (`close-decision.test.mjs`, `publish-decision.test.mjs`, `release-decision.test.mjs`), which are in the cadence-tests repository (https://github.com/crenshawdev/cadence-tests), mounted at tests/.
 
-## Workflows
-
-The plugin root has a `workflows/` directory, apart from `cadence-core/workflows/`, which holds the prose each command follows. It has the one script Claude Code's `Workflow` tool runs.
-
-**`workflows/review-panel.js`** runs one agent for each reviewer, then one checking agent for each reviewer that raised something. It runs for the risk review and for any review at the `adjudicated` gate.
-
-After a review panel, `planning.mjs workflow-run` reads the run's file and journal from Claude Code's session folder, along with the saved replies of the outside models, and puts the findings and rulings together for the session. It changes neither. Without the `Workflow` tool the session does the panel's job itself.
-
-A workflow script can't import anything, so a test holds the findings schema in `review-panel.js` equal to the one in `cadence-core/bin/review-provider.mjs`.
-
-Read the code: `workflows/review-panel.js`, `cadence-core/bin/lib/workflow-run.mjs` (reading a panel's results).
-
 ## A plan's file list
 
 A story has a list of files, and that list is what keeps two stories from editing the same file at once. It starts as refinement's estimate. Saving a plan adds every path the plan names, from the `files:` list at its top and from each task, in the same write as the plan. During the build the executor can add one more with `planning.mjs lease-check --add`, and says why in its report. That's refused only when another story being built has the file, or when the file is in a repository that a worktree doesn't hold.
@@ -114,7 +102,7 @@ A per-file byte budget tells you no command's weight. It tells you what one file
 
 There are two answers and the plugin reports both. Eager bytes are what the host injects before the command's first turn: the skill file plus everything it preloads with an `@`-include. Those bytes ride every remaining turn of the run, so they are the ones you pay for repeatedly. Reachable bytes are eager plus every reference the prose can pull in mid-run, one hop out, what the command could pull in from the files it starts with.
 
-The two rank the commands differently, and that is the point rather than a wart. Before I cut it, the /cad-land command was the heaviest in the plugin by eager bytes and the second lightest of the five I measured by reachable, because most of what it can consult it consults conditionally. Publishing one number alone would have let me claim or lose the result by choosing which spreadsheet to show. So both go in the record, and a drop in reachable is never quoted as a saving on its own: one hop is measured from the eager set, so de-preloading a file moves that file's own citations out of the count while the model still reads them at the step.
+The two rank the commands differently, and that is the point rather than a wart. Publishing one number alone would have let me claim or lose the result by choosing which spreadsheet to show. So both go in the record, and a drop in reachable is never quoted as a saving on its own: one hop is measured from the eager set, so de-preloading a file moves that file's own citations out of the count while the model still reads them at the step.
 
 Dispatch weight is the third number and it never sums with the other two. An agent file plus the contract skills it preloads lands in a fresh subagent context, not in the main thread's, so adding them together would produce a total that grows with plan count and reproduces from nothing.
 

@@ -1,16 +1,6 @@
 # Install
 
-Cadence runs inside Claude Code. You'll need Claude Code with plugin support, Node.js and Git on your path, plus the CLI for the forge that hosts your repository:
-
-| Forge | CLI |
-|---|---|
-| GitHub | `gh` |
-| GitLab | `glab` |
-| Forgejo or Gitea | `tea` |
-
-Sign in through your chosen CLI before setting up a project. Cadence uses that identity for forge operations.
-
-Two things depend on what you have. Planning a story needs Claude Code's `Workflow` tool, and without it Cadence can build what's already planned but can't plan anything new. Cadence reads CI results on GitHub Actions only, so with a testing policy on GitLab, Forgejo or Gitea, an unattended land opens the request and leaves the merge to you.
+Cadence runs inside Claude Code. You'll need Claude Code with plugin support, Node.js and Git on your path. To publish a release of a project on GitHub you also need `gh`, installed and signed in.
 
 ## Add the plugin
 
@@ -23,19 +13,13 @@ Run these commands in Claude Code:
 
 Cadence's scripts have no runtime package dependencies. Installing Cadence doesn't require an `npm install`. The project you build with it will still need its own tools and dependencies.
 
-To see the commands:
-
-```text
-/cadence:cad-help
-```
-
-This guide writes the full `/cadence:cad-` names so you can use the examples directly.
+The [command reference](../reference/commands.md) lists the commands. This guide writes the full `/cadence:cad-` names so you can use the examples directly.
 
 ## Permissions
 
-Cadence's shell commands go through Claude Code's permission checks. Your permission mode and allowed-command rules determine when it asks. An unattended workflow still needs permission to run its commands.
+Cadence's shell commands go through Claude Code's permission checks. Your permission mode and allowed-command rules determine when it asks.
 
-Two commands change a remote. `/cadence:cad-release` publishes a release by itself, through a request on GitHub only for now, and `/cadence:cad-land` publishes everything else.
+`/cadence:cad-release` publishes a release by itself, through a request on GitHub only for now. Any other push is your own.
 
 Before Cadence asks you something it sends one push notification, when Claude Code offers the tool for it, saying which command is waiting and what for.
 

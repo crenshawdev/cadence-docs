@@ -14,11 +14,6 @@
 - [Review, check and merge](agile/review.md)
 - [Release](agile/release.md)
 
-# Working with Cadence
-
-- [Review findings](working/reviews.md)
-- [Finish and publish](working/publish.md)
-
 # Testing
 
 - [Agree on a policy](testing/policy.md)

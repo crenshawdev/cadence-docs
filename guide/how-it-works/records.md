@@ -21,11 +21,8 @@ No record is committed, so a branch or a clone doesn't carry them. Backing up th
 | Backlog | The one ordered backlog and its items. |
 | Epics | An epic's record. |
 | Items | What each one says, its acceptance criteria, its tasks, the version it shipped in, the answer to a spike and, while it's started, its design and what's left to settle. |
-| Landings | A landing in progress, and what each run of its test command printed. |
 | Reviews | Each review's findings, the ruling on each and its write-up. |
 | Answers to findings | The findings you said no to, and the ones filed as issues. |
-| Risk checks | What the scan for risky areas found in a range of commits. |
-| Notes | Tasks and debug investigations. A resume after `/clear` reads them. |
 
 Add to the backlog and order it through `/cadence:cad-backlog`. The [agile section](../agile/start.md) says which step saves each record.
 
