@@ -120,7 +120,7 @@ No Cadence command pre-approves `Bash`, so each shell command goes through Claud
 - Cadence's scripts, as `node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/<script>.mjs"`.
 - `git`, and your forge CLI.
 - Your project's tests, lint and typecheck: `workflow.test_command` and `workflow.lint_command` from your own config, or the scripts your project's manifests name.
-- The check each planned task names, and the code of a `/cadence:cad-spike`.
+- The check each planned task names.
 
 To stop the prompts, add rules for the commands you trust with `/permissions`. An unattended `/cadence:cad-land` stops at the first command your settings don't approve, so set those before you turn on `git.auto_close`.
 

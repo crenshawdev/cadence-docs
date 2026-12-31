@@ -2,7 +2,7 @@
 
 Use the full `/cadence:cad-` name in Claude Code. Square brackets mean an optional argument, and angle brackets name a value you supply.
 
-`/cadence:cad-task`, `/cadence:cad-debug`, `/cadence:cad-spike`, the reviews and `/cadence:cad-land` also work in a repository with no Cadence project.
+`/cadence:cad-task`, `/cadence:cad-debug`, the reviews and `/cadence:cad-land` also work in a repository with no Cadence project.
 
 Builds and fixes commit code. No command commits a planning record: they're saved in [the database](../how-it-works/records.md). Only `/cadence:cad-land` publishes your work. The read-only ones say so below.
 
@@ -20,7 +20,6 @@ Builds and fixes commit code. No command commits a planning record: they're save
 | Command | Arguments | What it does |
 |---|---|---|
 | `/cadence:cad-task` | `[task description] [--plan]` | Does one small piece of work now, committed and checked. `--plan` writes a plan first, and Cadence also chooses that when the order of the steps matters. Work the size of a feature is refused. On an agile project a task is an urgent fix: it branches off the main branch, merges into it after you say yes, and is pulled into the open release's branch. If that pull collides, it lists the files and offers an agent or leaves them to you. Work that isn't urgent goes to `/cadence:cad-backlog add`. It pushes nothing. |
-| `/cadence:cad-spike` | `<question>` | Answers one question with a throwaway experiment. You agree on what would settle it and on a limit, in time or in tries. The verdict is saved with the spike's note. |
 
 ## Review and investigate
 
