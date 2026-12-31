@@ -52,10 +52,6 @@ Claude Code lets a command choose an agent's model when it starts one. It doesn'
 
 The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config --roles` sets both for each role. A model name Claude Code doesn't take is dropped with a warning, and the agent runs on your session's model.
 
-![Escalation: a plan check starts at the low rung, which dispatches the cad-plan-checker file; with model.escalate_on_failure turned on, attempt two climbs to the medium rung, which is a different file, cad-plan-checker-medium.](figures/effort-ladder.svg)
-
-*With `model.escalate_on_failure` on, a second attempt runs one step above where the role starts. It's off by default, because a second attempt is usually a smaller job than the first.*
-
 ## 3. Who starts what
 
 ![/cad-next starts a planner for the plan, a plan checker and a reviewer to look at it, an executor to build it, and two reviewers and a verifier to look at what was built. Outside models you turned on review beside Claude's reviewer.](figures/spawn-map.svg)

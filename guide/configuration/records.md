@@ -1,6 +1,6 @@
 # Project records
 
-Cadence keeps each project's records in a database so another session can continue from them. These settings control which folder holds the database, and recall. [State and records](../how-it-works/records.md) says what's in it.
+Cadence keeps each project's records in a database so another session can continue from them. Its setting controls which folder holds the database. [State and records](../how-it-works/records.md) says what's in it.
 
 ## Settings
 
@@ -17,11 +17,3 @@ node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/config.mjs" set --global database.f
 ```
 
 A save from another session in between would start a new database in the old folder.
-
-### `memory.backend`
-
-**Default:** `"builtin"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"none"`, `"builtin"`.
-
-`builtin` lets `/cadence:cad-debug` search the backlog, past tasks and filed findings for earlier work on the same thing. `none` turns that off.
