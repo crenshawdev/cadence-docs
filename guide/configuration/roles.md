@@ -26,7 +26,7 @@ For effort, the order is `roles.<role>.effort`, then the role's schema default. 
 
 The five effort levels are `low`, `medium`, `high`, `xhigh` and `max`. A role's effort selects an agent file carrying that effort. The effort of an outside reviewer is a separate setting on the [reviews page](reviews.md).
 
-All settings on this page can be set in either configuration layer. The older per-role model and effort keys are retired; a config that still holds one warns and names its `roles.*` replacement.
+All settings on this page can be set in either configuration layer. The older per-role model and effort keys are retired; `/cadence:cad-config` warns about a config that still holds one and names its `roles.*` replacement.
 
 ## Settings
 

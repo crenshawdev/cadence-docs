@@ -109,7 +109,7 @@ A config that still holds a retired setting keeps working. `set` refuses to writ
 - `enabled`, `tier`, `effort` and `attempt_threshold` of the consult, under `review`: the second-model consult is gone.
 - `tier` and `effort` of the decision review, under `review`: the decision review is gone.
 
-A config file that still holds a setting that went in version 7 gets a warning from `/cadence:cad-config` and `/cadence:cad-next` until it's taken out with `config.mjs unset <key>`, with `--global` for the top of the file. Cadence leaves a project's `.github/cadence/coverage-policy.json` and the CI job built from it alone: both are the project's own and go on working.
+A config file that still holds a setting that went in version 7 gets a warning from `/cadence:cad-config` until it's taken out with `config.mjs unset <key>`, with `--global` for the top of the file. Cadence leaves a project's `.github/cadence/coverage-policy.json` and the CI job built from it alone: both are the project's own and go on working.
 
 ## Inspect and change values
 
