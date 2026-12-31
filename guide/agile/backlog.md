@@ -34,7 +34,7 @@ The window needs Claude Code's fullscreen layout. Without it, on your phone and 
 /cadence:cad-backlog drop 12
 ```
 
-The place counts from 1. A move is saved at once. `drop` shows the title and asks first, because it deletes the item. When the item is planned or partly built, the question says so, and its tasks go with it. Its Git branch stays. It can't be dropped while it's being built. A line Cadence can't read changes nothing and shows the lines that work.
+The place counts from 1. A move is saved at once. `drop` shows the title and asks first, because it deletes the item. When the item is planned or partly built, the question says so, and its tasks go with it. Its Git branch stays. It can't be dropped while it's being built. Dropping the only bug of a [patch](release.md#patch-releases) also puts the repositories inside the project back on the branch they were on before. A line Cadence can't read changes nothing and shows the lines that work.
 
 ## Add an item
 
@@ -70,7 +70,11 @@ New text for the description or the criteria of a planned item deletes its desig
 
 Pick an item that isn't ready, or an epic with no stories, and Claude drafts it. Pick a ready story or bug and it's [planned and built](build.md). Anything else says why it can't start. A spike can't run yet. An epic that has stories names its open ones, and a catch-all takes its items one at a time with `/cadence:cad-backlog add`.
 
-The first time you pick something from an epic, Cadence asks which branch the epic's work goes on: the one you're on, another that exists, or a new one. It's saved with the epic, and you're on it before Claude reads the code. When that branch is gone, you're asked again. [`/cadence:cad-agile edit <epic> --branch <name>`](start.md#change-an-epic) changes it.
+Picking a bug asks first whether it goes in this release or in a patch release, once for each bug. "This release" builds it on its epic's branch with everything else. "A patch release" builds it on a patch branch off your main branch, so it can [go out on its own](release.md#patch-releases). The first bug for a patch asks what that branch should be called, which can't be a name an earlier patch had, and the next ones go onto it until it's released. The answer stays with the bug. To change it, drop the bug and add it again. A bug that's already being planned or built isn't asked about.
+
+Before a patch branch is made, main is brought up to date from the remote, in the project and in each repository inside it. No patch branch is made when a remote can't be reached, a main has commits that aren't on the remote, or a main can't be found. You're told which, nothing is saved, and the next pick asks again.
+
+The first time you pick something from an epic, Cadence asks which branch the epic's work goes on: the one you're on, another that exists, or a new one. It's saved with the epic, and you're on it before Claude reads the code. When that branch is gone, you're asked again. [`/cadence:cad-agile edit <epic> --branch <name>`](start.md#change-an-epic) changes it. A bug that goes in a patch doesn't ask for the epic's branch, because its work goes on the patch branch.
 
 Claude reads the code and asks only what the epic, your words and the code don't answer. Then you see each story in full: its title, description and acceptance criteria. Work too big for one story is split. Say yes to save a story, no to leave it out, or say what to change and you see it again. Nothing is saved until every story has an answer.
 

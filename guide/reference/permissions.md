@@ -67,6 +67,7 @@ And these go through `git`:
 
 - `/cadence:cad-release` publishes a release by itself. Once you've given the version, it pushes the main branch and the tag without asking again. For a request it pushes a branch `cadence/publish-<version>`, and removes it once the tag is there.
 - `/cadence:cad-land` pushes everything else, the way you chose. It asks before it pushes a tag.
+- `/cadence:cad-next` fetches your main branch before it makes a patch branch, in the project and in each repository inside it, and pushes nothing.
 
 ## The hooks
 
@@ -77,7 +78,7 @@ And these go through `git`:
 - It asks before a request is opened or merged with `gh`, `glab` or `tea`.
 - If a config file is damaged it asks about every push and commit.
 
-`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own program and scripts doesn't go through it: the unattended land, a release's merge and pushes, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
+`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own program and scripts doesn't go through it: the unattended land, a release's merge and pushes, the merge that brings a released patch into a working branch, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
 
 **`welcome`** runs when a session starts or resumes. It shows you `cadence-core/welcome.txt` once for each new text, and remembers the last one in the plugin's data folder. It makes no network calls.
 

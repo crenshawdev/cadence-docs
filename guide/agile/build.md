@@ -30,7 +30,7 @@ With designs turned off in setup, there's no design to see. The planner writes t
 
 ## The plan
 
-The planner reads the code on the epic's branch and writes the tasks. Each says what has to become true, in which files, which existing code to use and how to tell that it's done. When the story is too big for one plan, Claude splits it and shows you the parts, as in refinement. Say yes and the first part is planned. Say no to the first part and the run ends, and the next one plans the story as one.
+The planner reads the code on the epic's branch, or on the patch branch for a bug that goes in a [patch](release.md#patch-releases), and writes the tasks. Each says what has to become true, in which files, which existing code to use and how to tell that it's done. When the story is too big for one plan, Claude splits it and shows you the parts, as in refinement. Say yes and the first part is planned. Say no to the first part and the run ends, and the next one plans the story as one.
 
 The plan checker and Claude's reviewer read the plan, and so do the outside models you turned on. Another reviewer then tries to prove each finding wrong. Every finding that holds up is fixed in the plan before you see a choice. An outside model that doesn't answer is named, and the review goes on without it.
 
@@ -43,6 +43,8 @@ Nothing is built until every choice has a ruling. Closing the panel loses the an
 ## The branch
 
 The item is built on `cadence/12`, made off the epic's branch right before the build. A repository inside the project gets the same branch, when the project ignores its folder, as it might a separate `tests/` clone. There the branch comes off the branch with the epic's branch name. Without one it comes off the branch that repository stands on, unless that's main or master or it's on none: then a branch with the epic's branch name is made first.
+
+For a bug that goes in a patch, the patch branch takes the epic's branch's place in all of this. `cadence/12` comes off the patch branch, which comes off main in the project and in each repository inside it, and it's merged back there and not into its epic's branch.
 
 Building needs a Git repository with a commit. When `cadence/12` is there already and the item was never started, nothing starts and you're told to rename or delete it.
 
@@ -62,7 +64,7 @@ Every step is saved, so a run can stop anywhere.
 
 - `/cadence:cad-next 12` goes on with item 12. A plain `/cadence:cad-next` carries on with the one item that's started, and with two or more it shows the list with those marked `▶`.
 - It says no while a Cadence agent is working in this session, while another session in the project's folder is busy and an item is started, and when there are uncommitted changes, which it lists. On the item's own branch, what's uncommitted is the builder's, and it carries on.
-- When you come back, the epic's branch is merged into the item's branch first. A cut-off build's uncommitted work is committed before that. If the two clash, the builder settles it, keeping both sides' changes.
+- When you come back, the epic's branch, or the patch branch for a bug in a patch, is merged into the item's branch first. A cut-off build's uncommitted work is committed before that. If the two clash, the builder settles it, keeping both sides' changes.
 - With Headroom's auto-clear on, the run stops after your stories are saved, after the tasks are saved and at the end of an item, with the next command ready.
 
 In a terminal the agents run in the background, so each step ends Claude's turn and the next starts when they're back. In a `claude -p` run it waits for them, and the questions are printed.

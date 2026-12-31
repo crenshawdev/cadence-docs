@@ -6,17 +6,17 @@ A release takes what's finished on the branch you're on into your main branch un
 /cadence:cad-release v7.0.0
 ```
 
-You run it when you decide to. `/cadence:cad-next` never starts a release. Typed without a version, it asks for one, and that's the only thing it asks.
+You run it when you decide to. `/cadence:cad-next` never starts a release. Typed without a version, it asks for one. After a [patch](#patch-releases) it also asks whether to bring the patch into your working branch.
 
 ## What ships
 
-The finished items of the epics that work on the branch you're on, which haven't shipped yet. What has shipped is never in a later release. A repository inside the project, such as `tests/`, isn't released with it, and the question names it.
+On an epic's branch, the finished items of the epics that work on it, without the bugs that go in a patch. On a patch branch, the finished bugs that go in that patch. Neither ships what has shipped before. A repository inside the project, such as `tests/`, isn't released with it, and the question names it.
 
 ## Before it starts
 
 It stops before it asks anything when:
 
-- nothing on this branch is finished;
+- nothing on this branch is finished. A patch branch that has been released and has nothing new is different: the command asks whether to bring the patch into the working branch for as long as that one doesn't have it, and only stops here once it has it;
 - a Cadence agent or another session is still working;
 - something is uncommitted, or a merge is open, in the project;
 - the remote can't be reached;
@@ -50,6 +50,26 @@ When a required check fails, Claude says why and asks whether to fix it. After y
 
 Run `/cadence:cad-release` again, from any branch. It goes on with the release that isn't published yet, under its version. It merges again only when the released branch has something new or someone else's commits reached the main branch first, and takes along what you've finished since. Another version is refused until that one is out.
 
+## Patch releases
+
+A bug that can't wait goes in a patch release. [`/cadence:cad-next` asks](backlog.md#pick-what-to-start-and-refine-it) which release a bug goes in, and the bugs for a patch collect on a patch branch off your main branch.
+
+`/cadence:cad-release` on the patch branch ships the finished bugs on it as one version, and a release of the epic's branch leaves them out. A bug that's still open stays on that branch and ships the next time it's released. The repositories inside the project get the branch too, and you merge and push those yourself.
+
+Once the patch is out, you're asked whether to bring what shipped into your working branch, the branch of an epic that still has something to ship. A release whose release job failed is out too, because the tag is on the remote by then. With more than one working branch, the question names each that doesn't have the patch, and a yes does them all. You aren't asked about one that has it already.
+
+Say yes and the patch is merged in, and you're back on the branch you were on. A fix merged into the patch branch after the release waits for its own release. When the merge can't happen now, because an agent is at work, a merge is open, something isn't committed or Git refuses, you're told which, and nothing changes there. A branch that took the patch before Git refused another keeps it.
+
+After "Not now", or when you close the panel, the working branch stays as it is. `/cadence:cad-release` on the patch branch asks again for as long as it doesn't have the patch. When something new is finished on the patch branch by then, you're asked once that version is out.
+
+When the two clash, you see which files. The merge is undone before you're asked what to do:
+
+- **Have Claude settle it.** Claude opens the merge again, keeps what both sides changed, commits it and puts you back on the branch you were on. Nobody reviews that merge, so look it over yourself.
+- **I'll settle it myself.** The merge is opened again and left open on the working branch. Settle the files and commit, and it's in.
+- **Not now.** Nothing more is merged.
+
+With two working branches that clash, you're asked about the first. The other stays without the patch until you run `/cadence:cad-release` on the patch branch again.
+
 ## Next
 
-Urgent fixes between releases go through `/cadence:cad-task`, which works from the main branch. [Finish and publish](../working/publish.md) covers everything that isn't a release.
+A bug in the backlog that can't wait goes out as a [patch release](#patch-releases). [Finish and publish](../working/publish.md) covers everything that isn't a release.

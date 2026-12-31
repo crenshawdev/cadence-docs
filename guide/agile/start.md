@@ -36,7 +36,7 @@ The epic is saved after the last answer, by itself. To put work in it, [add item
 
 The flags are saved at once. A date looks like `2027-03-01`. A flag without a value, or with one Cadence can't use, asks its question, and so does a catch-all that would have no review date. `--initiative` without a number is also how you make a new initiative for the epic.
 
-`--branch` names the branch the epic's work goes on. The branch has to exist, here or in your last fetch, and it can't be main or master. The name is saved without switching. `/cadence:cad-next` switches to it the next time you pick something from the epic, and items that are already finished stay on the old one.
+`--branch` names the branch the epic's work goes on. The branch has to exist, here or in your last fetch, and it can't be main or master. The name is saved without switching. `/cadence:cad-next` switches to it the next time you pick something from the epic, and items that are already finished stay on the old one. A bug that goes in a [patch](release.md#patch-releases) stays on its patch branch, whatever branch its epic gets.
 
 For the title or the description, say what you want in your own words after the flags. Claude writes the new text, and you see the old and the new. Nothing is saved until you say yes. With nothing after the number, Claude asks what should change.
 

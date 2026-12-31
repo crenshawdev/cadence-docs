@@ -12,7 +12,7 @@ The main session coordinates. Subagents do bounded jobs and return results that 
 | Reviewer | Challenge a plan, diff or decision with findings tied to evidence. |
 | Verifier | Check a built item against its acceptance criteria. |
 
-The planner, plan checker, executor and verifier each take one item at a time. An executor also carries out a planned `/cadence:cad-task`, and settles the clash when an item's branch can't take in its epic's by itself.
+The planner, plan checker, executor and verifier each take one item at a time. An executor also carries out a planned `/cadence:cad-task`, and settles the clash when an item's branch can't take in its epic's by itself, or for a bug in a patch, the patch branch.
 
 These are separate contexts, not a guarantee that the judgments will be independent or correct. A fresh reviewer can miss a defect or repeat an assumption. Its findings still need grounding in the code, and behavioral claims still need evidence.
 

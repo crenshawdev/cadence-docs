@@ -18,7 +18,7 @@ With the epic saved, `/cad-backlog add --story Print the result as JSON` puts wo
 /cad-next 1        # approve the story, rule on the plan, and have it built
 ```
 
-**Refinement.** The first pick from an epic asks which branch the epic's work goes on, and Cadence switches to it. Claude reads the code the item touches, asks what it can't find out, and drafts the stories: what each delivers and how you'd check it. You answer each story with a yes, a no or what to change. Only the ones you said yes to are saved.
+**Refinement.** The first time you pick a story from an epic, Cadence asks which branch the epic's work goes on, and switches to it. Claude reads the code the item touches, asks what it can't find out, and drafts the stories: what each delivers and how you'd check it. You answer each story with a yes, a no or what to change. Only the ones you said yes to are saved.
 
 **The build.** When the story needs a new class or changes what one does, you first see the design in a window and say whether it's how you'd do it. The planner writes the tasks. You're asked about whatever the story and the code don't settle, such as which format the output takes. Then the item is built on a branch of its own, `cadence/1`, reviewed and checked against what you approved, and merged into the epic's branch. When something is still wrong after one round of fixes, you're asked about it.
 

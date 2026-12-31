@@ -1,6 +1,6 @@
 # Review, check and merge
 
-What was built is reviewed and checked before it reaches the epic's branch. This is the same `/cadence:cad-next` run, after [the build](build.md).
+What was built is reviewed and checked before it reaches the epic's branch, or the patch branch for a bug that goes in a [patch](release.md#patch-releases). This is the same `/cadence:cad-next` run, after [the build](build.md).
 
 ## The first look
 
@@ -24,10 +24,10 @@ After an answer that changes something, the work is looked at again, and new thi
 
 ## The merge
 
-When nothing is left, `cadence/12` is merged into the epic's branch as a merge commit, `Merge item 12: <title>`, in the repositories inside the project first. The item is closed, the merged branches are deleted and you're on the epic's branch. The last lines say where it went, what the check saw for each criterion, what you left as it is and any new files that weren't committed.
+When nothing is left, `cadence/12` is merged into the epic's branch as a merge commit, `Merge item 12: <title>`, in the repositories inside the project first. The item is closed, the merged branches are deleted and you're on the epic's branch. A bug that goes in a patch is merged into the patch branch in place of its epic's, and that's where you are afterwards. The last lines say where it went, what the check saw for each criterion, what you left as it is and any new files that weren't committed.
 
 When Git or a hook refuses the merge in one repository, it's undone in the others too and you see what Git said. The next `/cadence:cad-next 12` only merges.
 
 ## Next
 
-Finished items collect on the epic's branch. [Release](release.md) covers releasing them, which publishes the release by itself, through a request on GitHub only for now. [Finish and publish](../working/publish.md) covers everything else.
+Finished items collect on the epic's branch, and the finished bugs of a patch on the patch branch. [Release](release.md) covers releasing them, which publishes the release by itself, through a request on GitHub only for now. [Finish and publish](../working/publish.md) covers everything else.
