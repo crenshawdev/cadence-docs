@@ -32,17 +32,33 @@ With designs turned off in setup, there's no design to see. The planner writes t
 
 The planner reads the code on the epic's branch, or on the patch branch for a bug that goes in a [patch](release.md#patch-releases), and writes the tasks. Each says what has to become true, in which files, which existing code to use and how to tell that it's done. When the story is too big for one plan, Claude splits it and shows you the parts, as in refinement. Say yes and the first part is planned. Say no to the first part and the run ends, and the next one plans the story as one.
 
-The plan checker and Claude's reviewer read the plan, and so do the outside models you turned on. Another reviewer then tries to prove each finding wrong, the plan checker's too, and says how rare its case is. An outside model that doesn't answer is named, and the review goes on without it.
-
-A finding that holds up is dropped when it would hardly ever happen in normal use. It isn't dropped when somebody would lose work, when it's about security, when it goes against the page on how to write code, or when it would leave an acceptance criterion unmet. The planner only gets what held up and wasn't dropped, and fixes it before you see a choice. Once the item is finished you see a line for each finding that was dropped: "Dropped, because it would hardly ever happen: ...".
-
 ## Your choices
 
-Whatever the story and the code don't settle is a choice, and it's yours to rule on unless it's about a rare case. When the case would hardly ever happen in normal use, the planner's pick counts and you aren't asked, also for a choice the plan checker added. You see a line for each of those before the build: "Rare case, so the planner's pick counts: ...". You're still asked about a rare choice when it's about losing work or about security, or when there's no pick.
+Whatever the story and the code don't settle is a choice, and it's yours to rule on unless it's about a rare case. You're asked as soon as the planner is done, before anybody checks the plan. With nothing to ask, the check starts by itself.
 
-The panel shows one choice at a time, with what Claude picked, why, and the downside. Take it, take another, or say what you want in your own words. The planner changes the plan to match and the plan checker reads it again. Only new choices are asked.
+When the case would hardly ever happen in normal use, the planner's pick counts and you aren't asked, also for a choice the plan checker added. You see a line for each of those before the build: "Rare case, so the planner's pick counts: ...". You're still asked about a rare choice when it's about losing work or about security, or when there's no pick.
 
-Nothing is built until every choice you're asked about has a ruling. Closing the panel loses the answers since the last Done, and `/cadence:cad-next 12` asks again. Once the last one is in, the tasks are saved, each with your rulings and the picks that count under it. When every choice is about a rare case whose pick counts, there's nothing to ask and the build starts by itself.
+The panel shows one choice at a time, with what Claude picked, why, and the downside. Take it, take another, or say what you want in your own words. When an answer isn't the pick, the planner changes the plan to match, and a new question that brings up is asked right away. When you take every pick, the plan goes to the check as it is.
+
+Nothing is built until every choice you're asked about has a ruling. Closing the panel loses the answers since the last Done, and `/cadence:cad-next 12` asks again.
+
+## The check
+
+The plan that's checked has your answers in it. The plan checker and Claude's reviewer read it, and so do the outside models you turned on. Another reviewer then tries to prove each finding wrong, the plan checker's too, and says how rare its case is. An outside model that doesn't answer is named, and the review goes on without it.
+
+A finding that holds up is dropped when it would hardly ever happen in normal use. It isn't dropped when somebody would lose work, when it's about security, when it goes against the page on how to write code, or when it would leave an acceptance criterion unmet. Once the item is finished you see a line for each finding that was dropped: "Dropped, because it would hardly ever happen: ...".
+
+When the check leaves nothing to change, the tasks are saved, each with your rulings and the picks that count under it, and the build starts. Otherwise the planner fixes what held up and wasn't dropped and adds the choices it had left out, and only the plan checker looks once more.
+
+A plan is never checked a third time. What's still open after the second check, you're asked together:
+
+- Choices that came up since the first check.
+- An answer of yours that the first check showed can't work or leaves a criterion unmet, with what's wrong with it.
+- What the plan checker still finds wrong. Take what Claude would do, leave it as it is, or say what you want in your own words.
+
+Once the planner has worked your answers in, the tasks are saved and the build starts without another check. A new question that comes up then is asked first. With nothing open after the second check, the build starts right away.
+
+New text for the item or a changed design means a new plan, with two checks of its own.
 
 ## The branch
 
