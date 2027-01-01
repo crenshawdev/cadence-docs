@@ -105,6 +105,18 @@ It doesn't clear when you typed something in the chat during the step, in the te
 
 The run also goes straight on, however full the session is, while a Cadence agent works, with one of Cadence's panels or the backlog's window open, with a release on its way, and in a `claude -p` run.
 
+## The reminder to clear
+
+From 33% a message says how full the session is and suggests a `/clear`: "The session is 35% full. Consider /clear to start fresh." The next one comes each time the session is at least 10 points fuller than at the last one. It stays up for 15 seconds and never becomes part of the conversation.
+
+It comes at the end of Claude's answer, in every session that has Cadence, also in a folder without a Cadence project. After you pressed Escape, or when Claude's answer never came, it waits for the next answer.
+
+After a clear the reminders start over at 33%. They also do when the session gets back under 33% any other way, such as when Claude Code compacts it.
+
+While a Cadence agent works, the reminder waits. It comes at the end of Claude's first answer with none working anymore. When Cadence is about to clear the session itself, it doesn't come.
+
+With Headroom installed too, Cadence keeps Headroom's messages and its auto-clear from doing anything. The exception is a Headroom that your organization requires. Cadence can't switch that one off, so there you get both reminders, and its auto-clear still works when it's on.
+
 ## Next
 
 [Review, check and merge](review.md).
