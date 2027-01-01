@@ -22,9 +22,9 @@ A model Claude Code doesn't have is refused when you type it. Whether you can us
 | Role | Job | Default effort |
 |---|---|---|
 | `cad-planner` | Turn a story into an executable plan. | `high` |
-| `cad-plan-checker` | Check a plan against its story before implementation. | `low` |
-| `cad-executor` | Implement a plan and run its checks. | `high` |
-| `cad-reviewer` | Review a plan or a diff, and try to prove findings wrong. | `medium` |
+| `cad-plan-checker` | Check a plan against its story before implementation. | `high` |
+| `cad-executor` | Implement a plan and run its checks. | `medium` |
+| `cad-reviewer` | Review a plan or a diff, and try to prove findings wrong. | `high` |
 | `cad-verifier` | Check a built story against its acceptance lines. | `high` |
 
 ## Settings
@@ -49,7 +49,7 @@ The model `cad-plan-checker` runs on.
 
 ### `roles.cad-plan-checker.effort`
 
-**Default:** `low` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
+**Default:** `high` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
 
 How hard `cad-plan-checker` thinks.
 
@@ -61,7 +61,7 @@ The model `cad-executor` runs on.
 
 ### `roles.cad-executor.effort`
 
-**Default:** `high` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
+**Default:** `medium` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
 
 How hard `cad-executor` thinks.
 
@@ -73,7 +73,7 @@ The model `cad-reviewer` runs on.
 
 ### `roles.cad-reviewer.effort`
 
-**Default:** `medium` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
+**Default:** `high` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
 
 How hard `cad-reviewer` thinks.
 

@@ -38,24 +38,24 @@ The most an outside model is sent, estimated as characters divided by four. A re
 
 ### `review.triggers.plan.tier`
 
-**Default:** `cheap` · **Takes:** `flagship`, `balanced` or `cheap` · **Scope:** one project or all projects.
+**Default:** `balanced` · **Takes:** `flagship`, `balanced` or `cheap` · **Scope:** one project or all projects.
 
 Which of an outside provider's models reviews a written plan. Claude's reviewer uses its own role's model.
 
 ### `review.triggers.plan.effort`
 
-**Default:** `low` · **Takes:** `minimal`, `low`, `medium`, `high` or `xhigh` · **Scope:** one project or all projects.
+**Default:** `medium` · **Takes:** `minimal`, `low`, `medium`, `high` or `xhigh` · **Scope:** one project or all projects.
 
 How hard an outside model thinks about a written plan. Claude's reviewer uses its own role's effort.
 
 ### `review.triggers.diff.tier`
 
-**Default:** `cheap` · **Takes:** `flagship`, `balanced` or `cheap` · **Scope:** one project or all projects.
+**Default:** `balanced` · **Takes:** `flagship`, `balanced` or `cheap` · **Scope:** one project or all projects.
 
 Which of an outside provider's models reviews what was built. Claude's reviewer uses its own role's model.
 
 ### `review.triggers.diff.effort`
 
-**Default:** `minimal` · **Takes:** `minimal`, `low`, `medium`, `high` or `xhigh` · **Scope:** one project or all projects.
+**Default:** `medium` · **Takes:** `minimal`, `low`, `medium`, `high` or `xhigh` · **Scope:** one project or all projects.
 
 How hard an outside model thinks about what was built. Claude's reviewer uses its own role's effort.
