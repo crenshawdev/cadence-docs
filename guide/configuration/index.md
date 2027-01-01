@@ -1,6 +1,6 @@
 # How settings resolve
 
-You don't need to change a setting to start using Cadence. Setup asks about the choices a project needs, and every setting has a default. `/cadence:cad-config` shows the settings and changes them. It saves what you type right away, without a question and without Claude.
+You don't need to change a setting to start using Cadence. Setup asks about the choices a project needs, and every setting has a default. `/cadence:cad-config` opens the settings in a panel, and you change them there. A setting you type with its value is saved right away, without a question and without Claude.
 
 ## See your settings
 
@@ -8,13 +8,29 @@ You don't need to change a setting to start using Cadence. Setup asks about the 
 /cadence:cad-config
 ```
 
-It prints one line for each setting, with the value that counts in this project and where that comes from: `this project`, `all projects` or `Cadence`, which is the default.
+The panel opens with the tabs Plan, Build, Review and Git. Each row is one setting: its plain name, its real name beside it, its value and where that comes from, which is `this project`, `all projects` or `Cadence`, the default. What you've changed has a ● and a color, and the defaults are dim. Under the setting you're on, you read what it does and what its value means.
+
+| Key | What it does |
+|---|---|
+| Left and right | Switch tabs. |
+| Up and down | Pick a setting. |
+| Enter | Opens the setting's choices, each with a few words on what it means, or a text field when it takes something you type. Enter again saves it. |
+| `s` | Flips the switch at the top, between this project and all projects. |
+| `d` | Takes out the value you've set, so the default counts again. |
+| Escape | Closes the panel. What you've saved stays saved. |
+
+Left closes the choices without changing anything, and up or down leaves the text field. Enter on an empty text field does the same as `d`.
+
+A change counts for this project, unless the switch is on all projects. `d` also works where the switch is: when you take out this project's value, the one for all projects counts, if there is one. To take that one out, press `s` first.
+
+To open the panel on a tab or a setting, type a word from its name:
 
 ```text
-roles.cad-planner.effort: xhigh (this project)
-git.on_protected: refuse (all projects)
-git.base_branch: not set, so the remote's default branch, else main or master (Cadence)
+/cadence:cad-config review
+/cadence:cad-config git.base_branch
 ```
+
+On your phone, or anywhere else the panel can't open, the question box asks the same: the tab, the setting, and then the new value and where it counts. It changes one setting at a time. To take out one that has fixed choices, type its name with nothing after the `=`, as below.
 
 ## Which value counts
 
