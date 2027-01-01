@@ -69,9 +69,25 @@ Every step is saved, so a run can stop anywhere.
 - `/cadence:cad-next 12` goes on with item 12. A plain `/cadence:cad-next` carries on with the one item that's started, and with two or more it shows the list with those marked `▶`.
 - It says no while a Cadence agent is working in this session, while another session in the project's folder is busy and an item is started, and when there are uncommitted changes, which it lists. On the item's own branch, what's uncommitted is the builder's, and it carries on.
 - When you come back, the epic's branch, or the patch branch for a bug in a patch, is merged into the item's branch first. A cut-off build's uncommitted work is committed before that. If the two clash, the builder settles it, keeping both sides' changes.
-- With Headroom's auto-clear on, the run stops after your stories are saved, after the tasks are saved and at the end of an item, with the next command ready.
 
 In a terminal the agents run in the background, so each step ends Claude's turn and the next starts when they're back. In a `claude -p` run it waits for them, and the questions are printed.
+
+## Clearing the session
+
+A long run fills the session, and everything it needs is saved. So Cadence clears the session by itself at these places:
+
+- after your stories are saved and you picked one to start
+- after the tasks are saved
+- after the build, before its review
+- after a merge or a spike's answer
+
+It clears from 20% of the model's whole context window. Below that the run goes straight on.
+
+You see "The session was 34% full, so Cadence cleared it.", then the lines of the step again, and then `/cadence:cad-next 12` going on. After a merge or a spike's answer you see the report again and nothing starts.
+
+It doesn't clear when you typed something in the chat during the step, in the terminal or on your phone, when you pressed Escape, or when Claude's last answer never came. Then you read why and which command carries on. Answers in the panel or the question box don't count as typing, and neither does a message from a channel you connected, such as Discord.
+
+The run also goes straight on, however full the session is, while a Cadence agent works, with one of Cadence's panels or the backlog's window open, with a release on its way, and in a `claude -p` run.
 
 ## Next
 

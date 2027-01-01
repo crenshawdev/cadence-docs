@@ -97,7 +97,6 @@ Cadence writes here, outside your repository's files:
 - `welcome-shown.txt` in the plugin's data folder.
 - The repository's own Git config: your name and email, when setup asked for them.
 - Scratch folders each run makes for itself with `mktemp -d`, in your temp folder, with copies of plans, diffs, prompts, reports and test output. Your system clears them.
-- The file `HEADROOM_CLEAR_POINT` names, when the Headroom plugin asks for it.
 
 It also reads the plugin's own files, your key file during a provider call, and Claude Code's settings files to learn where worktrees start.
 
