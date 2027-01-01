@@ -80,6 +80,25 @@ When it can't go on, you're asked about that one thing: what Claude would do and
 
 The design is the exception. When the builder finds that the design itself can't work, you aren't asked that way. The item goes back to the planner, and you see the changed design with what was wrong.
 
+## Who's at work
+
+In a terminal, while Cadence's agents work, a line under the prompt shows who's at work, what the builder is doing and how full each one's context window is:
+
+```text
+⚠ cadence: Builder  task 3 of 9  ctx ███░░░░░░░ 22%
+⚠ cadence: Reviewer  ctx ██░░░░░░░░ 14% | Code rules  ctx █░░░░░░░░░ 9% | Verifier  ctx ███░░░░░░░ 27%
+```
+
+These are two examples, one during the build and one during the review. Claude Code puts the `⚠` and the plugin's name before it.
+
+When the builder isn't on a task, it says `fixing`, `settling a clash`, `committing what was left` or `test suite` in its place.
+
+The names are Planner, Plan checker, Builder, Reviewer, Code rules, Judge and Verifier. Reviewer looks for bugs, Code rules holds the code against the page on how to write code, and Judge tries to prove the findings wrong.
+
+An agent's `ctx` comes with its first answer. The line can be a second behind, and it's gone when nobody is at work. A release that shows its progress on that line comes first, with the agents behind it.
+
+VS Code doesn't have the line. Your own status line stays as it is.
+
 ## Stopping and going on
 
 Every step is saved, so a run can stop anywhere.
