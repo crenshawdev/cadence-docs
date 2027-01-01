@@ -65,17 +65,18 @@ Any other push is your own.
 
 ## The hooks
 
-**`git-guard`** runs before each Bash call and acts in every project Cadence knows, whether that's from its database or from a `.planning` folder. It asks or refuses, and never approves:
+**`git-guard`** runs before each Bash call and acts in every project Cadence knows, whether that's from its database or from a `.planning` folder. It only asks, and never refuses or approves:
 
 - It asks before a push that could reach a protected branch, or that it can't rule clear of one.
-- A commit on a protected branch, or a merge into one, follows `git.on_protected`.
 - It asks before a request is opened or merged with `gh`, `glab` or `tea`.
 
-Its settings come from Cadence's program, which reads them from the database. In a repository inside the project, such as a separate `tests/` clone, it goes by the project's settings and only asks before a push that could reach a protected branch. When that repository has a `.planning` folder of its own, it follows the project's settings for a commit and a merge there too.
+It doesn't look at commits or merges, because they stay on your machine and you can undo them. In a session that bypasses permissions it never asks at all.
 
-Sometimes it can't find out whether it's in a project or what's set there, because Cadence's program isn't there, takes too long or can't read the database. Then it asks about a push and a request and says why. In a folder with a `.planning` folder it asks about a commit or a merge too. Anywhere else those go through with a line that says they weren't checked, since it can't tell which folders are projects.
+Its settings come from Cadence's program, which reads them from the database. In a repository inside the project, such as a separate `tests/` clone, it goes by the project's settings.
 
-`git.guard_bypass`, set for the project, turns off the push and commit checks there. A merge into a protected branch and a request still ask. The hook sees only what's typed into Bash. Git that runs inside Cadence's own program and scripts doesn't go through it: a release's merge and pushes, the merge that brings a released patch into a working branch, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
+Sometimes it can't find out whether it's in a project or what's set there, because Cadence's program isn't there, takes too long or can't read the database. Then it asks about a push and a request and says why.
+
+`git.guard_bypass`, set for the project, turns off the check before a push there. A request still asks. The hook sees only what's typed into Bash. Git that runs inside Cadence's own program and scripts doesn't go through it: a release's merge and pushes, the merge that brings a released patch into a working branch, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
 
 **`welcome`** runs when a session starts or resumes. It shows you `cadence-core/welcome.txt` once for each new text, and remembers the last one in the plugin's data folder. It makes no network calls.
 

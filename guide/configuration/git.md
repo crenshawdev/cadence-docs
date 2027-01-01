@@ -19,13 +19,7 @@ An agile project runs on these branches:
 
 **Default:** `main, master` · **Takes:** one or more branch names with commas between them · **Scope:** one project or all projects.
 
-Branches where `git.on_protected` decides about commits and merges, and which a push asks about, in the project and in the repositories inside it.
-
-### `git.on_protected`
-
-**Default:** `ask` · **Takes:** `ask`, `refuse` or `allow` · **Scope:** one project or all projects.
-
-`ask` requests a decision for a commit on a protected branch or a merge into one, `refuse` blocks it and `allow` permits it. This does not authorize publishing.
+Branches a push asks about, in the project and in the repositories inside it.
 
 ### `git.base_branch`
 
@@ -37,7 +31,7 @@ The main branch: `/cadence:cad-release` merges into it, and `/cadence:cad-next` 
 
 **Default:** `false` · **Takes:** `true` or `false` · **Scope:** one project only.
 
-Turn off the git-guard hook's push and commit rails. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`, and a merge into a protected branch still follows `git.on_protected`. One yes in the project is enough, and it counts for pushes from the repositories inside it too.
+Turn off the git-guard hook's check before a push. The hook still asks before a pull or merge request is opened or merged with `gh`, `glab` or `tea`. In a session that bypasses permissions it never asks, whatever you set here. One yes in the project is enough, and it counts for pushes from the repositories inside it too.
 
 ### `git.release_files`
 

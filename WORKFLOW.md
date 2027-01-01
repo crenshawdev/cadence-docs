@@ -19,8 +19,6 @@ Run `/clear` between commands. Each one reads the records and Git back in, so a 
 
 They all use Cadence's database. A spike picked in `/cad-next` isn't planned or built: Claude says what it'll try, finds out after your yes and closes it with the answer. `/cad-release` publishes a release by itself, through a request on GitHub only for now, and any other push is your own.
 
-On a protected branch, Cadence asks before it commits there, unless you've set `git.on_protected` otherwise.
-
 ### Inside an item
 
 | What happened | What Cadence does |
