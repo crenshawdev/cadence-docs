@@ -24,7 +24,7 @@ Once a model is turned on, `/cadence:cad-next` has it review each plan and each 
 | When | What it's sent |
 |---|---|
 | `/cadence:cad-next` reviews a plan | The item's title, description and criteria, the agreed design when there is one, and the plan's tasks and choices, with your answers to those choices. |
-| `/cadence:cad-next` reviews a build | The same item, the agreed design when there is one, the tasks, and the diff of everything built for it, in the repositories inside the project too. |
+| `/cadence:cad-next` reviews a build | A review of its own for each repository that changed, the ones inside the project too. Each has the same item, the agreed design when there is one, the tasks, and the diff of what was built in that repository. A deleted file goes out by name only, without what was in it. |
 | Setup, when nobody has picked reviewers yet | Nothing from the project. The key lists the models it can use. |
 
 Every review also carries Cadence's reviewer instructions, and says which files and lines it's looking at.
