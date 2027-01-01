@@ -70,9 +70,11 @@ Building needs a Git repository with a commit. When `cadence/12` is there alread
 
 ## The build
 
-One agent builds the tasks in order, one commit for each in every repository it touches, such as `feat(12): export to CSV`. A task is closed once its commit is made. A new file that wasn't committed stops that report until it's committed, deleted or left out as not the item's, and you see the ones left out at the end.
+One agent at a time builds the tasks in order, one commit for each in every repository it touches, such as `feat(12): export to CSV`. A task is closed once its commit is made. A new file that wasn't committed stops that report until it's committed, deleted or left out as not the item's, and you see the ones left out at the end.
 
 Then it runs the project's whole test suite: `workflow.test_command` from your settings, or else the project's own test script. With tests turned off in setup, it writes none, and an existing suite still runs.
+
+When the agent reports a task, has tasks left and is at 25% of its context window or more, it stops and a fresh one builds the tasks that are left. You aren't asked anything. You see again how many tasks are done, such as "Building item 12: 3 of 9 tasks are done." The fixes and the test suite stay with the agent that's on them, however full it is.
 
 When it can't go on, you're asked about that one thing: what Claude would do and the downside. Take that or say what to do instead. You can also leave the task or the fix it's stuck on. At a clash, or with uncommitted changes that aren't its own, you can stop there instead, and everything stays as it is.
 

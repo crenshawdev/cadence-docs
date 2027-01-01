@@ -18,7 +18,7 @@ Anything the story and the code don't settle is a choice, and it's yours, unless
 
 `skills/cad-executor-contract/SKILL.md`, `database/src/branch.rs`
 
-Each item is built on a branch of its own, so the epic's branch only ever holds finished items. One agent builds the tasks in order, one commit for each.
+Each item is built on a branch of its own, so the epic's branch only ever holds finished items. One agent at a time builds the tasks in order, one commit for each. When it reports a task, has tasks left and is at 25% of its context window or more, it stops, and a fresh one builds the tasks that are left.
 
 Before it runs a task's check, it writes down what the check should print. Then it runs it and compares. A surprise counts even when the check passes, because it means something the plan assumed was wrong. Writing the prediction first is what stops a model from deciding afterwards that it expected exactly what it got. The habit comes from Andrej Karpathy's "A Recipe for Training Neural Networks".
 
