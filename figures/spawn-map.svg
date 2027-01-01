@@ -73,7 +73,7 @@
         <line class="edge" x1="250" y1="62" x2="574" y2="62" marker-end="url(#ah)" />
         <text class="lbl-mut" x="412" y="54" text-anchor="middle">writes the plan, and changes it</text>
         <line class="edge" x1="250" y1="128" x2="574" y2="128" marker-end="url(#ah)" />
-        <text class="lbl-mut" x="412" y="120" text-anchor="middle">each time the plan changes</text>
+        <text class="lbl-mut" x="412" y="120" text-anchor="middle">the plan, at most twice</text>
         <line class="edge" x1="250" y1="194" x2="574" y2="194" marker-end="url(#ah)" />
         <text class="lbl-mut" x="412" y="186" text-anchor="middle">on the item's branch</text>
         <line class="edge" x1="250" y1="260" x2="574" y2="260" marker-end="url(#ah)" />
