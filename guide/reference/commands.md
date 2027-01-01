@@ -17,4 +17,4 @@ Builds and fixes commit code. No command commits a planning record: they're save
 
 | Command | Arguments | What it does |
 |---|---|---|
-| `/cadence:cad-config` | none, or `[--global] <setting>=<value>` | Without an argument, shows every setting with the value that counts and where that comes from. With one, saves that setting for this project, or for all projects with `--global`, and takes it out again when nothing follows the `=`. It saves right away. See the [configuration reference](../configuration/index.md). |
+| `/cadence:cad-config` | none, `<tab or setting>`, or `[--global] <setting>=<value>` | Opens a panel with every setting in tabs, where you change them from the keyboard. A word such as `review` or `git.base_branch` opens it on that tab or setting. Where the panel can't open, the question box asks instead. With a value, saves that setting for this project, or for all projects with `--global`, and takes it out again when nothing follows the `=`. That saves right away. See the [configuration reference](../configuration/index.md). |
