@@ -20,54 +20,42 @@ The tiers and efforts under `review.triggers` are for outside models. The tier s
 
 ### `review.key_file`
 
-**Default:** `null` · **Type:** string or null · **Scope:** user-global only.
+**Default:** not set · **Takes:** a full path, or one that starts with `~/` · **Scope:** one project or all projects.
 
-Override the provider credential env-file path, never the key itself. `null` uses `providers.env` under the Cadence XDG config directory, normally `~/.config/cadence/providers.env`. Environment credentials take precedence.
+Where the file with the providers' keys is, never a key itself. While it isn't set, that's `providers.env` under the Cadence XDG config directory, normally `~/.config/cadence/providers.env`. Keys in the environment come first.
 
 ### `review.request_timeout_ms`
 
-**Default:** `540000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1–600000.
+**Default:** `540000` · **Takes:** a number from 1 to 600000 · **Scope:** one project or all projects.
 
 How long a request to an outside model may go without an answer, in milliseconds.
 
 ### `review.max_prompt_tokens`
 
-**Default:** `120000` · **Type:** integer · **Scope:** repository or user-global.
-
-**Range:** 1 or greater.
+**Default:** `120000` · **Takes:** a number from 1 up · **Scope:** one project or all projects.
 
 The most an outside model is sent, estimated as characters divided by four. A request over it is refused before anything is sent, never cut short.
 
 ### `review.triggers.plan.tier`
 
-**Default:** `"cheap"` · **Type:** enum · **Scope:** repository or user-global.
+**Default:** `cheap` · **Takes:** `flagship`, `balanced` or `cheap` · **Scope:** one project or all projects.
 
-**Allowed values:** `"flagship"`, `"balanced"`, `"cheap"`.
-
-External-provider model tier for reviewing a written plan. The Claude subagent uses its own role model.
+Which of an outside provider's models reviews a written plan. Claude's reviewer uses its own role's model.
 
 ### `review.triggers.plan.effort`
 
-**Default:** `"low"` · **Type:** enum · **Scope:** repository or user-global.
+**Default:** `low` · **Takes:** `minimal`, `low`, `medium`, `high` or `xhigh` · **Scope:** one project or all projects.
 
-**Allowed values:** `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`.
-
-Requested external-provider reasoning effort for reviewing a written plan. The Claude subagent uses its agent file's effort.
+How hard an outside model thinks about a written plan. Claude's reviewer uses its own role's effort.
 
 ### `review.triggers.diff.tier`
 
-**Default:** `"cheap"` · **Type:** enum · **Scope:** repository or user-global.
+**Default:** `cheap` · **Takes:** `flagship`, `balanced` or `cheap` · **Scope:** one project or all projects.
 
-**Allowed values:** `"flagship"`, `"balanced"`, `"cheap"`.
-
-External-provider model tier for reviewing a story's committed diff. The Claude subagent uses its own role model.
+Which of an outside provider's models reviews what was built. Claude's reviewer uses its own role's model.
 
 ### `review.triggers.diff.effort`
 
-**Default:** `"minimal"` · **Type:** enum · **Scope:** repository or user-global.
+**Default:** `minimal` · **Takes:** `minimal`, `low`, `medium`, `high` or `xhigh` · **Scope:** one project or all projects.
 
-**Allowed values:** `"minimal"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`.
-
-Requested external-provider reasoning effort for reviewing a story's committed diff. The Claude subagent uses its agent file's effort.
+How hard an outside model thinks about what was built. Claude's reviewer uses its own role's effort.

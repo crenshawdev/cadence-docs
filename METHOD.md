@@ -62,4 +62,4 @@ One change is one commit, with its files staged by name. `/cad-release` publishe
 
 `cadence-core/bin/self-verify.mjs`
 
-CI reads Cadence's own prompts and docs against its code. A setting, a script call or a file path that doesn't exist fails the build, and so does a prompt that grows past its recorded size, because every byte of it is paid for on every run. This catches what's wrong. It can't catch what's missing, and that still takes a person.
+CI reads Cadence's own prompts and docs against its code. A script call or a file path that doesn't exist fails the build, and so does a prompt that grows past its recorded size, because every byte of it is paid for on every run. This catches what's wrong. It can't catch what's missing, and that still takes a person.

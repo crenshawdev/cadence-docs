@@ -15,7 +15,7 @@ An outside model reviews a project only once you've picked it in the questions t
 | DeepSeek | `https://api.deepseek.com` | `DEEPSEEK_API_KEY` |
 | DeepInfra | `https://api.deepinfra.com` | `DEEPINFRA_API_KEY` |
 
-A key comes from the environment first, then from `~/.config/cadence/providers.env` (under `$XDG_CONFIG_HOME` when that's set), or the file `review.key_file` names in your own config. That means a script reads a credential off your machine. It's never printed or written to a config file, and it goes only to its own provider. If other users can read the key file, Cadence warns you.
+A key comes from the environment first, then from `~/.config/cadence/providers.env` (under `$XDG_CONFIG_HOME` when that's set), or the file `review.key_file` names in your settings. That means a script reads a credential off your machine. It's never printed or written to a config file, and it goes only to its own provider. If other users can read the key file, Cadence warns you.
 
 ### What an outside model is sent
 
@@ -70,13 +70,12 @@ Any other push is your own.
 - It asks before a push that could reach a protected branch, or that it can't rule clear of one.
 - A commit on a protected branch, or a merge into one, follows `git.on_protected`.
 - It asks before a request is opened or merged with `gh`, `glab` or `tea`.
-- If a config file is damaged it asks about every push and commit.
 
-In a repository inside the project, such as a separate `tests/` clone, it only asks before a push that could reach a protected branch.
+Its settings come from Cadence's program, which reads them from the database. In a repository inside the project, such as a separate `tests/` clone, it goes by the project's settings and only asks before a push that could reach a protected branch. When that repository has a `.planning` folder of its own, it follows the project's settings for a commit and a merge there too.
 
-Sometimes it can't find out whether it's in a project, because Cadence's program isn't there, takes too long or can't read the database. Then it asks about a push and a request and says why, and a commit or a merge goes through with a line that says it wasn't checked. That holds in any folder, since it can't tell which ones are projects.
+Sometimes it can't find out whether it's in a project or what's set there, because Cadence's program isn't there, takes too long or can't read the database. Then it asks about a push and a request and says why. In a folder with a `.planning` folder it asks about a commit or a merge too. Anywhere else those go through with a line that says they weren't checked, since it can't tell which folders are projects.
 
-`git.guard_bypass`, set at the top of your config file and in the project's section, turns off the first two. The hook sees only what's typed into Bash. Git that runs inside Cadence's own program and scripts doesn't go through it: a release's merge and pushes, the merge that brings a released patch into a working branch, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
+`git.guard_bypass`, set for the project, turns off the push and commit checks there. A merge into a protected branch and a request still ask. The hook sees only what's typed into Bash. Git that runs inside Cadence's own program and scripts doesn't go through it: a release's merge and pushes, the merge that brings a released patch into a working branch, and the branches and merges `/cadence:cad-next` makes. Nor does a `git` hidden inside another command. [INTERNALS.md](https://github.com/crenshawdev/cadence-docs/blob/main/INTERNALS.md) lists the shapes it misses.
 
 **`welcome`** runs when a session starts or resumes. It shows you `cadence-core/welcome.txt` once for each new text, and remembers the last one in the plugin's data folder. It makes no network calls.
 
@@ -90,25 +89,23 @@ Cadence uses Context7 when you have it, to look up how a library behaves. It doe
 
 Cadence writes here, outside your repository's files:
 
-- The database, `cadence.db`, in `~/.claude/cadence/` or the folder `database.folder` names. It holds every project's records.
-- `~/.claude/cadence/config.json`, or the file `CADENCE_GLOBAL_CONFIG` names, when you save a setting, yours or a project's, and when the first command in a project converts its old `.planning/config.json` into a section of it.
+- The database, `cadence.db`, in `~/.claude/cadence/`. It holds every project's records and your settings, for one project and for all of them.
 - `designs/item-12.md` in `~/.claude/cadence/`, the copy of a started item's design that its window reads. It's deleted when the item is finished or dropped.
-- `worktree.baseRef` in a Claude Code settings file you pick.
 - `welcome-shown.txt` in the plugin's data folder.
 - The repository's own Git config: your name and email, when setup asked for them.
 - Scratch folders each run makes for itself with `mktemp -d`, in your temp folder, with copies of plans, diffs, prompts, reports and test output. Your system clears them.
 
-It also reads the plugin's own files, your key file during a provider call, and Claude Code's settings files to learn where worktrees start.
+It also reads the plugin's own files and your key file during a provider call.
 
 ## Shell commands
 
-`/cadence:cad-next` and `/cadence:cad-backlog` run Cadence's own program. It runs `git` to read the repositories, make and switch branches and merge, `claude agents --json` to see whether another session is busy in the project, `node` for the outside reviews and to choose each agent's model, and itself again for the window that shows a design. Claude Code's permission check doesn't see those.
+`/cadence:cad-next`, `/cadence:cad-backlog` and `/cadence:cad-config` run Cadence's own program. It runs `git` to read the repositories, make and switch branches and merge, `claude agents --json` to see whether another session is busy in the project, `node` for the outside reviews and for a release's files when `git.release_files` is on, and itself again for the window that shows a design. Claude Code's permission check doesn't see those.
 
 No Cadence command pre-approves `Bash`, so each shell command goes through Claude Code's permission check, and your rules decide whether it asks. Claude Code sees the command Cadence runs, such as one of its scripts, and not each command that script runs inside. What they run:
 
 - Cadence's scripts, as `node "${CLAUDE_PLUGIN_ROOT}/cadence-core/bin/<script>.mjs"`.
 - `git`, and `gh`, signed in as you, for a release on GitHub.
-- Your project's tests, lint and typecheck: `workflow.test_command` and `workflow.lint_command` from your own config, or the scripts your project's manifests name.
+- Your project's tests, lint and typecheck: `workflow.test_command` and `workflow.lint_command` from your settings, or the scripts your project's manifests name.
 - The check each planned task names.
 - For a spike you said yes to, whatever Claude runs to find the answer. It picks the commands, and they can run your project's code.
 

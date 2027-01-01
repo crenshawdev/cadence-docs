@@ -19,9 +19,8 @@
 - [How settings resolve](configuration/index.md)
 - [Roles and models](configuration/roles.md)
 - [Reviews](configuration/reviews.md)
-- [Execution and parallelism](configuration/execution.md)
+- [Test and lint commands](configuration/execution.md)
 - [Git and publishing](configuration/git.md)
-- [Project records](configuration/records.md)
 
 # Reference
 
