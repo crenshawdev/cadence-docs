@@ -1,101 +1,90 @@
 # Roles and models
 
-Choose the model and starting reasoning effort for each role. You don't need to make every role equally expensive: planning, implementation and review do different jobs.
+Choose the model and the reasoning effort for each role. You don't need to make every role equally expensive: planning, implementation and review do different jobs.
 
 ```text
-/cadence:cad-config --roles
+/cadence:cad-config --global roles.cad-planner.model=opus
+/cadence:cad-config roles.cad-planner.effort=xhigh
 ```
 
-The interview explains each role before asking what it should use. The first time, its answers go to your own file and hold for every project. After that they're saved for this project only, unless you add `--global`.
+The first line counts in all your projects, and the second only in this one. [How settings resolve](index.md) has the rest.
 
-## How the choices resolve
+## Models
 
-For a model, Cadence uses `roles.<role>.model`. If it is unset, Cadence sends no model parameter and the role uses the session's model. An unsupported model name warns and also uses the session's model; it doesn't quietly select a replacement.
+`roles.<role>.model` takes `opus`, `sonnet`, `haiku`, `fable` or `session`. `session` is the word for the model your session runs on, and it's the default. A project needs the word when you've set another model for all projects and want your session's in this one.
 
-The resolver recognizes `opus`, `sonnet`, `haiku` and `fable`. The configuration accepts a string, but a string outside that set isn't dispatched as a model. Availability still depends on your Claude Code environment. Fable needs 30-day data retention and refuses some security review work, so check that before you give it the reviewer's job.
+A model Claude Code doesn't have is refused when you type it. Whether you can use the ones it has still depends on your Claude Code environment. Fable needs 30-day data retention and refuses some security review work, so check that before you give it the reviewer's job.
+
+## Efforts
+
+`roles.<role>.effort` takes `low`, `medium`, `high`, `xhigh` or `max`. It picks an agent file that carries that effort. The effort of an outside reviewer is a separate setting on the [reviews page](reviews.md).
 
 | Role | Job | Default effort |
 |---|---|---|
 | `cad-planner` | Turn a story into an executable plan. | `high` |
-| `cad-executor` | Implement a plan and run its checks. | `high` |
-| `cad-reviewer` | Review a plan or a diff. | `medium` |
-| `cad-verifier` | Check a built story against its acceptance lines. | `high` |
 | `cad-plan-checker` | Check a plan against its story before implementation. | `low` |
-
-For effort, the order is `roles.<role>.effort`, then the role's schema default. Setting the key to `null` sends it back to that default, even when your own file holds another answer. To let your own file's answer through again, remove the key with `unset`.
-
-The five effort levels are `low`, `medium`, `high`, `xhigh` and `max`. A role's effort selects an agent file carrying that effort. The effort of an outside reviewer is a separate setting on the [reviews page](reviews.md).
-
-All settings on this page can be set in either configuration layer. The older per-role model and effort keys are retired; `/cadence:cad-config` warns about a config that still holds one and names its `roles.*` replacement.
+| `cad-executor` | Implement a plan and run its checks. | `high` |
+| `cad-reviewer` | Review a plan or a diff, and try to prove findings wrong. | `medium` |
+| `cad-verifier` | Check a built story against its acceptance lines. | `high` |
 
 ## Settings
 
 ### `roles.cad-planner.model`
 
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
+**Default:** `session` · **Takes:** `opus`, `sonnet`, `haiku`, `fable` or `session` · **Scope:** one project or all projects.
 
-Model for `cad-planner`. With it unset, use the session model.
-
-### `roles.cad-verifier.model`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
-
-Model for `cad-verifier`. With it unset, use the session model.
-
-### `roles.cad-reviewer.model`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
-
-Model for `cad-reviewer`. With it unset, use the session model.
-
-### `roles.cad-executor.model`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
-
-Model for `cad-executor`. With it unset, use the session model.
-
-### `roles.cad-plan-checker.model`
-
-**Default:** `null` · **Type:** string or null · **Scope:** repository or user-global.
-
-Model for `cad-plan-checker`. With it unset, use the session model.
+The model `cad-planner` runs on.
 
 ### `roles.cad-planner.effort`
 
-**Default:** `"high"` · **Type:** enum · **Scope:** repository or user-global.
+**Default:** `high` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
 
-**Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
+How hard `cad-planner` thinks.
 
-Starting effort for `cad-planner`. See the resolution order above for `null`.
+### `roles.cad-plan-checker.model`
 
-### `roles.cad-verifier.effort`
+**Default:** `session` · **Takes:** `opus`, `sonnet`, `haiku`, `fable` or `session` · **Scope:** one project or all projects.
 
-**Default:** `"high"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
-
-Starting effort for `cad-verifier`. See the resolution order above for `null`.
-
-### `roles.cad-reviewer.effort`
-
-**Default:** `"medium"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
-
-Starting effort for `cad-reviewer`. See the resolution order above for `null`.
-
-### `roles.cad-executor.effort`
-
-**Default:** `"high"` · **Type:** enum · **Scope:** repository or user-global.
-
-**Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
-
-Starting effort for `cad-executor`. See the resolution order above for `null`.
+The model `cad-plan-checker` runs on.
 
 ### `roles.cad-plan-checker.effort`
 
-**Default:** `"low"` · **Type:** enum · **Scope:** repository or user-global.
+**Default:** `low` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
 
-**Allowed values:** `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, `null`.
+How hard `cad-plan-checker` thinks.
 
-Starting effort for `cad-plan-checker`. See the resolution order above for `null`.
+### `roles.cad-executor.model`
+
+**Default:** `session` · **Takes:** `opus`, `sonnet`, `haiku`, `fable` or `session` · **Scope:** one project or all projects.
+
+The model `cad-executor` runs on.
+
+### `roles.cad-executor.effort`
+
+**Default:** `high` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
+
+How hard `cad-executor` thinks.
+
+### `roles.cad-reviewer.model`
+
+**Default:** `session` · **Takes:** `opus`, `sonnet`, `haiku`, `fable` or `session` · **Scope:** one project or all projects.
+
+The model `cad-reviewer` runs on.
+
+### `roles.cad-reviewer.effort`
+
+**Default:** `medium` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
+
+How hard `cad-reviewer` thinks.
+
+### `roles.cad-verifier.model`
+
+**Default:** `session` · **Takes:** `opus`, `sonnet`, `haiku`, `fable` or `session` · **Scope:** one project or all projects.
+
+The model `cad-verifier` runs on.
+
+### `roles.cad-verifier.effort`
+
+**Default:** `high` · **Takes:** `low`, `medium`, `high`, `xhigh` or `max` · **Scope:** one project or all projects.
+
+How hard `cad-verifier` thinks.

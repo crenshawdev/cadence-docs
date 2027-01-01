@@ -50,7 +50,7 @@ Claude Code lets a command choose an agent's model when it starts one. It doesn'
 | `cad-reviewer` | your session's | `medium` |
 | `cad-verifier` | your session's | `high` |
 
-The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config --roles` sets both for each role. A model name Claude Code doesn't take is dropped with a warning, and the agent runs on your session's model.
+The five efforts are `low`, `medium`, `high`, `xhigh` and `max`. `/cad-config roles.cad-planner.effort=xhigh` sets one for a role, and `roles.cad-planner.model=opus` its model. A model Claude Code doesn't have is refused when you type it, and `session` is the word for your session's model.
 
 ## 3. Who starts what
 

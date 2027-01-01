@@ -4,7 +4,7 @@ Cadence keeps enough for a new session to work out what the project intended, wh
 
 ## Where the records are
 
-Every project's records are in one SQLite database, `cadence.db`. It's in `~/.claude/cadence/`, or in the folder [`database.folder`](../configuration/records.md#databasefolder) names. When that folder isn't there, such as when the drive is unplugged, Cadence stops and says so. It never starts an empty database somewhere else.
+Every project's records are in one SQLite database, `cadence.db`. It's in `~/.claude/cadence/`. When it can't be read, Cadence stops and says so.
 
 A project is known by its main folder, and a git worktree uses the same records as the main checkout.
 
@@ -18,6 +18,7 @@ No record is committed, so a branch or a clone doesn't carry them. Backing up th
 |---|---|
 | Project note | What the project is and its constraints. |
 | Requirements | The open requirements. |
+| Settings | What you set with `/cadence:cad-config`, for one project or for all of them. |
 | Backlog | The one ordered backlog and its items. |
 | Epics | An epic's record. |
 | Items | What each one says, its acceptance criteria, its tasks, the version it shipped in, the answer to a spike and, while it's started, its design and what's left to settle. |
@@ -28,7 +29,7 @@ Add to the backlog and order it through `/cadence:cad-backlog`. The [agile secti
 
 ## What is still a file
 
-- Your settings, in `~/.claude/cadence/config.json`.
+- The keys of the outside reviewers, in `~/.config/cadence/providers.env` or the file [`review.key_file`](../configuration/reviews.md#reviewkey_file) names.
 - A started item's design, in `~/.claude/cadence/designs/item-12.md`. The database has the design, and this copy is only there for the window. It goes when the item is finished or dropped.
 
-See [project-record settings](../configuration/records.md) for the database folder, and [permissions and data](../reference/permissions.md) for where information is read or written.
+See [permissions and data](../reference/permissions.md) for where information is read or written.

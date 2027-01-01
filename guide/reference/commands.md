@@ -17,4 +17,4 @@ Builds and fixes commit code. No command commits a planning record: they're save
 
 | Command | Arguments | What it does |
 |---|---|---|
-| `/cadence:cad-config` | `[<key>=<value> ...]`, `<a sentence>`, `--walk` or `--roles [--global]` | Shows and changes the settings, and shows each change before it saves. With the menu on (`workflow.config_menu=true`, off by default), no argument opens five groups, and a sentence finds the settings you mean. With it off, no argument opens the walk through every setting. `--roles` sets the model and effort of each agent. See the [configuration reference](../configuration/index.md). |
+| `/cadence:cad-config` | none, or `[--global] <setting>=<value>` | Without an argument, shows every setting with the value that counts and where that comes from. With one, saves that setting for this project, or for all projects with `--global`, and takes it out again when nothing follows the `=`. It saves right away. See the [configuration reference](../configuration/index.md). |

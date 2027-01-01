@@ -4,7 +4,7 @@ Some Cadence rules are executable checks. Others are instructions the model must
 
 | Control | What it establishes | Limit |
 |---|---|---|
-| Configuration validation | A proposed write uses known keys and allowed values. | Valid settings can still be unsuitable for the project. |
+| Setting validation | What you save with `/cadence:cad-config` is a setting Cadence has, with a value it can use. | Valid settings can still be unsuitable for the project. |
 | Plan and code review | A second reading can identify defects and unsupported assumptions. | Review is model judgment; findings need evidence and can be wrong. |
 | Automated tests | The checked behavior met the assertions in that run. | Weak assertions can pass while the requirement is wrong. |
 | CI status | The checks a release's request waits for succeeded. | Success says nothing about required behavior the checks never looked at. |
@@ -19,6 +19,6 @@ That limit matters. The hook is a workflow control, not an operating-system secu
 
 ## Documentation checks also have a boundary
 
-Cadence's self-verification checks selected links between its runtime prose and code: keys, invocations, paths, role files and byte budgets. It can catch a reference to something that doesn't exist. It can't prove that a model obeyed an instruction or that a paragraph accurately explains every behavior.
+Cadence's self-verification checks selected links between its runtime prose and code: invocations, paths, role files and byte budgets. It can catch a reference to something that doesn't exist. It can't prove that a model obeyed an instruction or that a paragraph accurately explains every behavior.
 
 A check that couldn't run must remain unresolved. Describing that limitation is part of the result.
