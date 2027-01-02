@@ -52,7 +52,7 @@ The plan that's checked has your answers in it. The plan checker and Claude's re
 
 A finding that holds up is dropped when it would hardly ever happen in normal use. It isn't dropped when somebody would lose work, when it's about security, when it goes against the page on how to write code, or when it would leave an acceptance criterion unmet. Once the item is finished you see a line for each finding that was dropped: "Dropped, because it would hardly ever happen: ...".
 
-When the check leaves nothing to change, the tasks are saved, each with your rulings and the picks that count under it, and the build starts. Otherwise the planner fixes what held up and wasn't dropped and adds the choices it had left out, and only the plan checker looks once more.
+When the check leaves nothing to change, the tasks are saved, each with your rulings and the picks that count under it, and the build starts. Otherwise the planner fixes what held up and wasn't dropped and adds the choices it had left out, and only the plan checker looks once more. It has the whole plan, but it only checks what changed since the first check and what that affects in the rest of the plan.
 
 A plan is never checked a third time, unless its design changes. What's still open after the second check, you're asked together:
 
@@ -64,7 +64,7 @@ Once the planner has worked your answers in, the tasks are saved and the build s
 
 New text for the item means a new plan, with two checks of its own.
 
-When the design changes after the plan had its first check, only the plan checker looks at the changed plan, once, also when it had been checked twice. What it still finds, you're asked about. A plan nobody had checked yet gets its normal checks.
+When the design changes after the plan had its first check, only the plan checker looks at the changed plan, once, also when it had been checked twice. It goes through the whole plan then, because the first check compared the plan with the old design. A first design that only comes after that check counts as a change too. What it still finds, you're asked about. A plan nobody had checked yet gets its normal checks.
 
 ## The branch
 
