@@ -121,6 +121,7 @@ Every step is saved, so a run can stop anywhere.
 - `/cadence:cad-next 12` goes on with item 12. A plain `/cadence:cad-next` carries on with the one item that's started, and with two or more it shows the list with those marked `▶`.
 - It says no while a Cadence agent is working in this session, while another session in the project's folder is busy and an item is started, and when there are uncommitted changes, which it lists. On the item's own branch, what's uncommitted is the builder's, and it carries on.
 - When you come back, the epic's branch, or the patch branch for a bug in a patch, is merged into the item's branch first. A cut-off build's uncommitted work is committed before that. If the two clash, the builder settles it, keeping both sides' changes.
+- An agent gets all its instructions before it starts. When Cadence can't give it those, because the database is locked for example, the agent doesn't start and you see why. Agents that were started along with it finish first, and then the run stops. `/cadence:cad-next 12` goes on from there.
 
 In a terminal the agents run in the background, so each step ends Claude's turn and the next starts when they're back. In a `claude -p` run it waits for them, and the questions are printed.
 
