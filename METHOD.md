@@ -30,7 +30,7 @@ It stops after three failed attempts at the same check. It also stops when a pac
 
 `skills/cad-verifier-contract/SKILL.md`, `skills/cad-reviewer-contract/SKILL.md`, `cadence-core/references/how-to-write-the-code.md`
 
-The plan and the code go through the same steps. Reviewers look. Another agent tries to prove each finding wrong, and one that can't be settled holds. One that holds but would hardly ever happen is dropped, unless it's about losing work or security, or goes against the page on how to write code. What's left is fixed once without asking you, and what's still wrong after that is yours to rule on, one thing at a time. A loop that runs until two models agree mostly buys agreement.
+The plan and the code go through the same steps. Reviewers look. Another agent tries to prove each finding wrong, and one that can't be settled holds. One that holds but would hardly ever happen is dropped, unless it's about losing work or security, or goes against the page on how to write code. What's left is fixed once without asking you. A plan is then checked once more, and what's still wrong is yours to rule on, one thing at a time. Code isn't reviewed again, and you're only asked when a test still fails or the builder can't get something fixed. A loop that runs until two models agree mostly buys agreement.
 
 A finding has to name a line and the failure it causes. A different way of building the same thing isn't a finding.
 

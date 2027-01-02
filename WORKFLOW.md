@@ -28,13 +28,13 @@ They all use Cadence's database. A spike picked in `/cad-next` isn't planned or 
 | An outside model doesn't answer | Names it and goes on. |
 | The agent is cut off | The next run goes on from the first task that isn't done. |
 | The builder can't go on | Asks you about that one thing. |
-| A test still fails, a criterion isn't met or a finding stands after the fixes | Asks you, one thing at a time. A criterion can't be left. A rare finding from a later look is dropped without asking, with the same exceptions as above. |
+| A test still fails after the fixes, or the builder can't get something fixed | Asks you, one thing at a time. A criterion can't be left. |
 | The epic's branch moved on, or the patch branch for a bug in a patch | Merges it into the item's branch first. The builder settles a clash. |
 | Git or a hook refuses the merge | Undoes it everywhere and shows what Git said. |
 
 > **The loop that was deliberately not built**
 >
-> Review, revise, review again until it converges. Cadence refuses it everywhere. Code is fixed once and looked at once more. After that it's your call. Loops like that burn tokens on getting two models to agree.
+> Review, revise, review again until it converges. Cadence refuses it everywhere. Code is reviewed once and fixed once. What still fails after that is your call. Loops like that burn tokens on getting two models to agree.
 
 ## 2. How hard an agent thinks
 
