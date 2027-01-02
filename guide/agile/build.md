@@ -91,7 +91,7 @@ In a terminal, while Cadence's agents work, a line under the prompt shows who's 
 
 These are two examples, one during the build and one during the review. Claude Code puts the `⚠` and the plugin's name before it.
 
-When the builder isn't on a task, it says `fixing`, `settling a clash`, `committing what was left` or `test suite` in its place.
+When the builder isn't on a task, it says `fixing`, `settling a clash`, `committing what was left` or `test suite` in its place. After its last report it has only its name and `ctx` until it's gone.
 
 The names are Planner, Plan checker, Builder, Reviewer, Code rules, Judge and Verifier. Reviewer looks for bugs, Code rules holds the code against the page on how to write code, and Judge tries to prove the findings wrong.
 
