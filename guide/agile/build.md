@@ -122,6 +122,9 @@ Every step is saved, so a run can stop anywhere.
 - It says no while a Cadence agent is working in this session, while another session in the project's folder is busy and an item is started, and when there are uncommitted changes, which it lists. On the item's own branch, what's uncommitted is the builder's, and it carries on.
 - When you come back, the epic's branch, or the patch branch for a bug in a patch, is merged into the item's branch first. A cut-off build's uncommitted work is committed before that. If the two clash, the builder settles it, keeping both sides' changes.
 - An agent gets all its instructions before it starts. When Cadence can't give it those, because the database is locked for example, the agent doesn't start and you see why. Agents that were started along with it finish first, and then the run stops. `/cadence:cad-next 12` goes on from there.
+- Cadence's agents work on [a copy of your database](../reference/permissions.md#outside-the-project), and none starts without one. When the copy can't be made, or an agent can't be pointed at it, you see why, and `/cadence:cad-next 12` tries again.
+- An agent of Cadence's that's done can be woken up with a message. After a restart of Claude Code it isn't, because Cadence doesn't know its copy anymore. You see that in the chat, and `/cadence:cad-next 12` carries on.
+- Agents of two items can't be at work at the same time. While one is, a message doesn't wake up an agent of another item, and you send it again once the first one is done. It's the same the other way around: while you have an agent of another item awake, a run's next agent doesn't start, and `/cadence:cad-next 12` goes on once that one is done.
 
 In a terminal the agents run in the background, so each step ends Claude's turn and the next starts when they're back. In a `claude -p` run it waits for them, and the questions are printed.
 

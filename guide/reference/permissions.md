@@ -92,11 +92,14 @@ Cadence writes here, outside your repository's files:
 
 - The database, `cadence.db`, in `~/.claude/cadence/`. It holds every project's records and your settings, for one project and for all of them.
 - `designs/item-12.md` in `~/.claude/cadence/`, the copy of a started item's design that its window reads. It's deleted when the item is finished or dropped.
+- `agents/item-12` in `~/.claude/cadence/`, a copy of the whole database that the item's agents work on. It's made new each time the item's agents start, and it's deleted when the item is finished or dropped.
 - `welcome-shown.txt` in the plugin's data folder.
 - The repository's own Git config: your name and email, when setup asked for them.
 - Scratch folders each run makes for itself with `mktemp -d`, in your temp folder, with copies of plans, diffs, prompts, reports and test output. Your system clears them.
 
 It also reads the plugin's own files and your key file during a provider call.
+
+When one of Cadence's agents runs a Cadence command, such as `/cadence:cad-config`, that works and says what it saved. It's saved in the copy, so your settings, your backlog and your epics stay as they were. Only what an agent hands in for its item is saved in your own database. What a command does with Git isn't kept apart, so a branch it makes or a push is real.
 
 ## Shell commands
 
@@ -111,6 +114,8 @@ No Cadence command pre-approves `Bash`, so each shell command goes through Claud
 - For a spike you said yes to, whatever Claude runs to find the answer. It picks the commands, and they can run your project's code.
 
 To stop the prompts, add rules for the commands you trust with `/permissions`.
+
+While one of Cadence's agents is at work, a command of Claude's that runs Cadence's program gets `unset CADENCE_COPY` as its first line. That keeps it on your own database and off the agents' copy. Claude Code checks each part of a command, so it can ask there even when you have a rule for the program.
 
 ## Privacy
 
