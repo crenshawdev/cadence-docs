@@ -24,7 +24,11 @@ Closing the panel saves no answer, and `/cadence:cad-next 12` shows the design a
 
 On your phone you get the design's text in the chat, without the diagram and with a line that says where it is. The window opens on your computer too, and when it can't, the run on your phone stops as well. In a `claude -p` run or another session without the panel you get the same text, and no window opens.
 
-A design that turns out wrong, while it's planned or built, comes back to you with the reason. The plan and its tasks go, and what's committed stays on the item's branch.
+A design that turns out wrong, while it's planned or built, comes back to you with the reason, and the plan waits. After your yes you read "Changing the plan of item 12.", and the planner changes the plan there was, with your answers in it and with what still had to be fixed. What's built stays built and on the item's branch, and what has to change in it becomes a new task.
+
+You're only asked what's new. What you've answered about the design, the plan or the build isn't asked again, and what you left as it is isn't brought up again. Where the design you said yes to settles something another way than you did before, the design counts. When an old answer can't work with the new design, a new question names it and says what's wrong with it. The report at the end also has what you left and what was dropped as rare before the design changed.
+
+An item whose tasks were saved before Cadence kept the plan is planned from scratch once more. What you decided and left stays.
 
 With designs turned off in setup, there's no design to see. The planner writes the tasks right away, and a builder that can't go on always asks you.
 
@@ -50,7 +54,7 @@ A finding that holds up is dropped when it would hardly ever happen in normal us
 
 When the check leaves nothing to change, the tasks are saved, each with your rulings and the picks that count under it, and the build starts. Otherwise the planner fixes what held up and wasn't dropped and adds the choices it had left out, and only the plan checker looks once more.
 
-A plan is never checked a third time. What's still open after the second check, you're asked together:
+A plan is never checked a third time, unless its design changes. What's still open after the second check, you're asked together:
 
 - Choices that came up since the first check.
 - An answer of yours that the first check showed can't work or leaves a criterion unmet, with what's wrong with it.
@@ -58,7 +62,9 @@ A plan is never checked a third time. What's still open after the second check, 
 
 Once the planner has worked your answers in, the tasks are saved and the build starts without another check. A new question that comes up then is asked first. With nothing open after the second check, the build starts right away.
 
-New text for the item or a changed design means a new plan, with two checks of its own.
+New text for the item means a new plan, with two checks of its own.
+
+When the design changes after the plan had its first check, only the plan checker looks at the changed plan, once, also when it had been checked twice. What it still finds, you're asked about. A plan nobody had checked yet gets its normal checks.
 
 ## The branch
 
@@ -78,7 +84,7 @@ When the agent reports a task, has tasks left and is at 25% of its context windo
 
 When it can't go on, you're asked about that one thing: what Claude would do and the downside. Take that or say what to do instead. You can also leave the task or the fix it's stuck on. At a clash, or with uncommitted changes that aren't its own, you can stop there instead, and everything stays as it is.
 
-The design is the exception. When the builder finds that the design itself can't work, you aren't asked that way. The item goes back to the planner, and you see the changed design with what was wrong.
+The design is the exception. When the builder finds that the design itself can't work, you aren't asked that way. The item goes back to the planner, and you see the changed design with what was wrong. After your yes the planner changes the plan, and the build goes on with the tasks that are left, such as "Building item 12: 2 of 5 tasks are done."
 
 ## Who's at work
 
