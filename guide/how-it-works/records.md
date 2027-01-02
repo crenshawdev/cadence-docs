@@ -31,5 +31,6 @@ Add to the backlog and order it through `/cadence:cad-backlog`. The [agile secti
 
 - The keys of the outside reviewers, in `~/.config/cadence/providers.env` or the file [`review.key_file`](../configuration/reviews.md#reviewkey_file) names.
 - A started item's design, in `~/.claude/cadence/designs/item-12.md`. The database has the design, and this copy is only there for the window. It goes when the item is finished or dropped.
+- The copy of the database that a started item's agents work on, in `~/.claude/cadence/agents/item-12`. What an agent tries out with Cadence's commands is only saved there. It's made new each time the item's agents start, and it goes when the item is finished or dropped.
 
 See [permissions and data](../reference/permissions.md) for where information is read or written.
