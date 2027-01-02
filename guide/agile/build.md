@@ -88,22 +88,31 @@ The design is the exception. When the builder finds that the design itself can't
 
 ## Who's at work
 
-In a terminal, while Cadence's agents work, a line under the prompt shows who's at work, what the builder is doing and how full each one's context window is:
+In a terminal, each of Cadence's agents at work has a row right above the prompt: its name, what the builder is doing, and a bar and a percent for how full its context window is. This is one during the build:
 
 ```text
-⚠ cadence: Builder  task 3 of 9  ctx ███░░░░░░░ 22%
-⚠ cadence: Reviewer  ctx ██░░░░░░░░ 14% | Code rules  ctx █░░░░░░░░░ 9% | Verifier  ctx ███░░░░░░░ 27%
+Builder     task 3 of 9  ████░░░░░░  32%
 ```
 
-These are two examples, one during the build and one during the review. Claude Code puts the `⚠` and the plugin's name before it.
+And these are three during the review:
 
-When the builder isn't on a task, it says `fixing`, `settling a clash`, `committing what was left` or `test suite` in its place. After its last report it has only its name and `ctx` until it's gone.
+```text
+Reviewer                 ██░░░░░░░░  14%
+Code rules               █░░░░░░░░░   9%
+Verifier                 ███░░░░░░░  27%
+```
+
+The bar and the percent are green below 50%, yellow from 50% and red from 75%. They come with an agent's first answer.
+
+The builder's row is right within a second after each of its reports. When the builder isn't on a task, it says `fixing`, `settling a clash`, `committing what was left` or `test suite` in its place. After its last report it has only its name, the bar and the percent until it's gone.
 
 The names are Planner, Plan checker, Builder, Reviewer, Code rules, Judge and Verifier. Reviewer looks for bugs, Code rules holds the code against the page on how to write code, and Judge tries to prove the findings wrong.
 
-An agent's `ctx` comes with its first answer. The line can be a second behind, and it's gone when nobody is at work. A release that shows its progress on that line comes first, with the agents behind it.
+A row goes within a second once its agent is done. To fold the rows away, click the `[-]` at the right end or press ctrl+x ctrl+a.
 
-VS Code doesn't have the line. Your own status line stays as it is.
+When your phone is connected to a session in the terminal, the rows show there too. A session in VS Code or `claude -p` doesn't have them.
+
+The line under the prompt is only there for a release whose panel can't be drawn. Your own status line stays as it is.
 
 ## Stopping and going on
 
